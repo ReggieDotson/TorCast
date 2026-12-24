@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Secrets & environment
+.env
+.env.*
+*.pem
+*.key
+secrets/
+
+# Local data caches & outputs
+cache/
+outputs/
+*.grib2
+*.grib2.idx
+*.nc
+*.hdf5
+*.h5
+*.tif
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/

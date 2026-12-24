@@ -1,0 +1,16 @@
+# Core offline inference & verification
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+lightgbm>=4.0
+joblib>=1.3
+pyarrow>=14.0
+
+# Live NOAA data pulls & map rendering (optional for offline --sample test)
+requests>=2.31
+h5py>=3.10
+eccodes>=1.6
+shapely>=2.0
+geopandas>=0.14
+matplotlib>=3.8

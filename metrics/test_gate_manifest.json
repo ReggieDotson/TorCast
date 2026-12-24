@@ -1,0 +1,44 @@
+{
+  "gate_thr": 0.0012,
+  "test_total_hours": 17538,
+  "test_total_cells": 4612494,
+  "test_active_hours": 3737,
+  "test_active_pct": 21.308,
+  "by_year": {
+    "2024": {
+      "total_hours": 8784,
+      "active_hours": 2086,
+      "y_1_6h_pos": 622,
+      "y_1_6h_cap": 609,
+      "y_1_6h_cap_pct": 97.91,
+      "y_1_2h_pos": 131,
+      "y_1_2h_cap": 130,
+      "y_1_2h_cap_pct": 99.237,
+      "y_2_6h_pos": 500,
+      "y_2_6h_cap": 488,
+      "y_2_6h_cap_pct": 97.6
+    },
+    "2025": {
+      "total_hours": 8754,
+      "active_hours": 1651,
+      "y_1_6h_pos": 882,
+      "y_1_6h_cap": 837,
+      "y_1_6h_cap_pct": 94.898,
+      "y_1_2h_pos": 191,
+      "y_1_2h_cap": 177,
+      "y_1_2h_cap_pct": 92.67,
+      "y_2_6h_pos": 710,
+      "y_2_6h_cap": 678,
+      "y_2_6h_cap_pct": 95.493
+    }
+  },
+  "capture_y_1_2h_cap": 307,
+  "capture_y_1_2h_tot": 322,
+  "capture_y_1_2h_pct": 95.342,
+  "capture_y_2_6h_cap": 1166,
+  "capture_y_2_6h_tot": 1210,
+  "capture_y_2_6h_pct": 96.364,
+  "capture_y_1_6h_cap": 1446,
+  "capture_y_1_6h_tot": 1504,
+  "capture_y_1_6h_pct": 96.144
+}
