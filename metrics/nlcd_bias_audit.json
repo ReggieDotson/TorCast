@@ -1,0 +1,3283 @@
+{
+  "years": "2001-2023 (2024-2025 LOCKED)",
+  "n_tornadoes_in_cells": 3883,
+  "subset_counts": {
+    "all_2001_2023": 3883,
+    "ef0_ef1": 3217,
+    "ef2_plus": 641,
+    "daytime_12_24z": 2200,
+    "nighttime_00_12z": 1683,
+    "ef0_ef1_day": 1869,
+    "ef0_ef1_night": 1348,
+    "ef2_plus_day": 318,
+    "ef2_plus_night": 323,
+    "yr_2001_2011": 1890,
+    "yr_2012_2023": 1993
+  },
+  "n_cells_all": 263,
+  "n_cells_frac_ge_0.5": 234,
+  "controls": "lat, lon (OLS residualized)",
+  "partial_corr_all_263_log1p": {
+    "c_imp21_mean": {
+      "all_2001_2023": {
+        "pearson_r": 0.2671,
+        "pearson_p": 1.1317400262066798e-05,
+        "spearman_rho": 0.326,
+        "spearman_p": 6.268875929063866e-08
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.2624,
+        "pearson_p": 1.628221777794649e-05,
+        "spearman_rho": 0.3119,
+        "spearman_p": 2.4267483280247154e-07
+      },
+      "ef2_plus": {
+        "pearson_r": 0.1476,
+        "pearson_p": 0.016579864226944553,
+        "spearman_rho": 0.1652,
+        "spearman_p": 0.007260764895004412
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.2013,
+        "pearson_p": 0.0010291194666547491,
+        "spearman_rho": 0.2637,
+        "spearman_p": 1.4649492225709233e-05
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.2724,
+        "pearson_p": 7.435732979336479e-06,
+        "spearman_rho": 0.2971,
+        "spearman_p": 9.27754727246109e-07
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.182,
+        "pearson_p": 0.003055345302717559,
+        "spearman_rho": 0.2502,
+        "spearman_p": 4.0533652292814055e-05
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.2783,
+        "pearson_p": 4.580832746777988e-06,
+        "spearman_rho": 0.2851,
+        "spearman_p": 2.6166506550274054e-06
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.1768,
+        "pearson_p": 0.004027553069525208,
+        "spearman_rho": 0.1496,
+        "spearman_p": 0.015159397355312841
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.0923,
+        "pearson_p": 0.13531095043200775,
+        "spearman_rho": 0.1263,
+        "spearman_p": 0.040613800169014905
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.2782,
+        "pearson_p": 4.625049442925377e-06,
+        "spearman_rho": 0.3161,
+        "spearman_p": 1.6407435026986972e-07
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.1651,
+        "pearson_p": 0.007288964057312339,
+        "spearman_rho": 0.2236,
+        "spearman_p": 0.0002575755882048411
+      }
+    },
+    "c_imp21_p90": {
+      "all_2001_2023": {
+        "pearson_r": 0.2065,
+        "pearson_p": 0.0007558272852763175,
+        "spearman_rho": 0.1916,
+        "spearman_p": 0.0017989775156015946
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.2009,
+        "pearson_p": 0.0010510019754270453,
+        "spearman_rho": 0.1627,
+        "spearman_p": 0.0081898756442864
+      },
+      "ef2_plus": {
+        "pearson_r": 0.1224,
+        "pearson_p": 0.047385602258435223,
+        "spearman_rho": 0.0767,
+        "spearman_p": 0.21477276786951846
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.1445,
+        "pearson_p": 0.01904020308031762,
+        "spearman_rho": 0.1255,
+        "spearman_p": 0.04193821186564769
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.2224,
+        "pearson_p": 0.0002779103998326537,
+        "spearman_rho": 0.2011,
+        "spearman_p": 0.001043474051515267
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.1237,
+        "pearson_p": 0.04505549828008901,
+        "spearman_rho": 0.1007,
+        "spearman_p": 0.10318103024796632
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.229,
+        "pearson_p": 0.00017930045049829236,
+        "spearman_rho": 0.2167,
+        "spearman_p": 0.00040061220597191455
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.1501,
+        "pearson_p": 0.014856371404013611,
+        "spearman_rho": 0.0654,
+        "spearman_p": 0.29072625617849396
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.0761,
+        "pearson_p": 0.21891169881082334,
+        "spearman_rho": 0.0606,
+        "spearman_p": 0.32746298068115653
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.2246,
+        "pearson_p": 0.0002411285971322923,
+        "spearman_rho": 0.2034,
+        "spearman_p": 0.0009102270847370348
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.1218,
+        "pearson_p": 0.04847500782986306,
+        "spearman_rho": 0.1087,
+        "spearman_p": 0.07853622887647085
+      }
+    },
+    "c_imp21_p99": {
+      "all_2001_2023": {
+        "pearson_r": 0.3162,
+        "pearson_p": 1.621422397894359e-07,
+        "spearman_rho": 0.316,
+        "spearman_p": 1.648954477449437e-07
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.3215,
+        "pearson_p": 9.764704324446481e-08,
+        "spearman_rho": 0.3147,
+        "spearman_p": 1.861181962036936e-07
+      },
+      "ef2_plus": {
+        "pearson_r": 0.1452,
+        "pearson_p": 0.01844533383152633,
+        "spearman_rho": 0.1357,
+        "spearman_p": 0.027744052378167836
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.2711,
+        "pearson_p": 8.232034291516404e-06,
+        "spearman_rho": 0.2725,
+        "spearman_p": 7.343259673146669e-06
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.2884,
+        "pearson_p": 1.979223498821745e-06,
+        "spearman_rho": 0.2723,
+        "spearman_p": 7.453977826892865e-06
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.2714,
+        "pearson_p": 8.039924231636206e-06,
+        "spearman_rho": 0.2629,
+        "spearman_p": 1.5609024728236934e-05
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.2953,
+        "pearson_p": 1.0892725325376372e-06,
+        "spearman_rho": 0.2676,
+        "spearman_p": 1.0882225380019994e-05
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.1578,
+        "pearson_p": 0.01035347617245307,
+        "spearman_rho": 0.1535,
+        "spearman_p": 0.01267454275335063
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.0991,
+        "pearson_p": 0.10874936680586979,
+        "spearman_rho": 0.0868,
+        "spearman_p": 0.16058622689936283
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.2939,
+        "pearson_p": 1.2308304418968778e-06,
+        "spearman_rho": 0.2945,
+        "spearman_p": 1.1606257342636535e-06
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.2225,
+        "pearson_p": 0.0002765701442119954,
+        "spearman_rho": 0.2279,
+        "spearman_p": 0.00019294289861323944
+      }
+    },
+    "c_imp21_gt20_frac": {
+      "all_2001_2023": {
+        "pearson_r": 0.2728,
+        "pearson_p": 7.193462916702004e-06,
+        "spearman_rho": 0.3113,
+        "spearman_p": 2.5753189776856943e-07
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.269,
+        "pearson_p": 9.728623832098603e-06,
+        "spearman_rho": 0.2981,
+        "spearman_p": 8.523923062086105e-07
+      },
+      "ef2_plus": {
+        "pearson_r": 0.1474,
+        "pearson_p": 0.016759746954002015,
+        "spearman_rho": 0.1568,
+        "spearman_p": 0.010885862324161786
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.2072,
+        "pearson_p": 0.0007232697299750625,
+        "spearman_rho": 0.2551,
+        "spearman_p": 2.8271159180781113e-05
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.2775,
+        "pearson_p": 4.885619020214611e-06,
+        "spearman_rho": 0.2807,
+        "spearman_p": 3.7642226297427837e-06
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.1886,
+        "pearson_p": 0.002132549506565598,
+        "spearman_rho": 0.2412,
+        "spearman_p": 7.784868513482088e-05
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.2843,
+        "pearson_p": 2.7996241854032192e-06,
+        "spearman_rho": 0.2698,
+        "spearman_p": 9.11796252914692e-06
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.1761,
+        "pearson_p": 0.004176794053616689,
+        "spearman_rho": 0.1469,
+        "spearman_p": 0.017126144489611514
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.0921,
+        "pearson_p": 0.13642389557026285,
+        "spearman_rho": 0.1137,
+        "spearman_p": 0.06566182483808274
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.2807,
+        "pearson_p": 3.7696164731427194e-06,
+        "spearman_rho": 0.2975,
+        "spearman_p": 8.95392068584944e-07
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.1729,
+        "pearson_p": 0.0049380347827459705,
+        "spearman_rho": 0.218,
+        "spearman_p": 0.00036980197842417957
+      }
+    },
+    "c_imp21_gt50_frac": {
+      "all_2001_2023": {
+        "pearson_r": 0.2316,
+        "pearson_p": 0.00015133390984485145,
+        "spearman_rho": 0.2938,
+        "spearman_p": 1.2361555914330471e-06
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.2272,
+        "pearson_p": 0.00020282892236737524,
+        "spearman_rho": 0.277,
+        "spearman_p": 5.111629107455142e-06
+      },
+      "ef2_plus": {
+        "pearson_r": 0.1257,
+        "pearson_p": 0.04161697725219819,
+        "spearman_rho": 0.1383,
+        "spearman_p": 0.024916726285002248
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.1704,
+        "pearson_p": 0.005591703399005391,
+        "spearman_rho": 0.2296,
+        "spearman_p": 0.00017265378000427887
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.2416,
+        "pearson_p": 7.5623319727384e-05,
+        "spearman_rho": 0.2693,
+        "spearman_p": 9.462804925603479e-06
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.1507,
+        "pearson_p": 0.014415660796963697,
+        "spearman_rho": 0.2137,
+        "spearman_p": 0.0004830637063891916
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.2489,
+        "pearson_p": 4.486012788530178e-05,
+        "spearman_rho": 0.2622,
+        "spearman_p": 1.6548783561099737e-05
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.1601,
+        "pearson_p": 0.009286569912081898,
+        "spearman_rho": 0.1301,
+        "spearman_p": 0.034979403036233835
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.0756,
+        "pearson_p": 0.2219193225687714,
+        "spearman_rho": 0.1073,
+        "spearman_p": 0.082336299170069
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.2534,
+        "pearson_p": 3.22149366212935e-05,
+        "spearman_rho": 0.3048,
+        "spearman_p": 4.6655112393917055e-07
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.1285,
+        "pearson_p": 0.037277676113474045,
+        "spearman_rho": 0.1784,
+        "spearman_p": 0.0036965258541366997
+      }
+    },
+    "c_imp_growth_11_21": {
+      "all_2001_2023": {
+        "pearson_r": 0.2876,
+        "pearson_p": 2.1151457299753e-06,
+        "spearman_rho": 0.3071,
+        "spearman_p": 3.7925592520346214e-07
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.2922,
+        "pearson_p": 1.4243101457349194e-06,
+        "spearman_rho": 0.2875,
+        "spearman_p": 2.128649009322329e-06
+      },
+      "ef2_plus": {
+        "pearson_r": 0.1306,
+        "pearson_p": 0.03422171906957319,
+        "spearman_rho": 0.1353,
+        "spearman_p": 0.028252582657655862
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.213,
+        "pearson_p": 0.0005064384263427895,
+        "spearman_rho": 0.2356,
+        "spearman_p": 0.00011438812299476563
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.2878,
+        "pearson_p": 2.0788914409696913e-06,
+        "spearman_rho": 0.2768,
+        "spearman_p": 5.194269336669528e-06
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.2033,
+        "pearson_p": 0.0009118451140675023,
+        "spearman_rho": 0.2165,
+        "spearman_p": 0.0004044324197516755
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.3029,
+        "pearson_p": 5.551880581314924e-07,
+        "spearman_rho": 0.2686,
+        "spearman_p": 1.0002338576037117e-05
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.1511,
+        "pearson_p": 0.014200895471839312,
+        "spearman_rho": 0.1162,
+        "spearman_p": 0.05988008917352735
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.0729,
+        "pearson_p": 0.23901044016408893,
+        "spearman_rho": 0.1172,
+        "spearman_p": 0.057726646988347376
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.2812,
+        "pearson_p": 3.6041887653047976e-06,
+        "spearman_rho": 0.3336,
+        "spearman_p": 2.9452600720315893e-08
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.1947,
+        "pearson_p": 0.0015060455396544927,
+        "spearman_rho": 0.1765,
+        "spearman_p": 0.004089971471674577
+      }
+    },
+    "c_imp_growth_01_21": {
+      "all_2001_2023": {
+        "pearson_r": 0.2865,
+        "pearson_p": 2.3268481736213068e-06,
+        "spearman_rho": 0.3048,
+        "spearman_p": 4.650731715770916e-07
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.2868,
+        "pearson_p": 2.2593383014332616e-06,
+        "spearman_rho": 0.2874,
+        "spearman_p": 2.1448223990808123e-06
+      },
+      "ef2_plus": {
+        "pearson_r": 0.1431,
+        "pearson_p": 0.02024279516601561,
+        "spearman_rho": 0.1382,
+        "spearman_p": 0.02496626113563338
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.2093,
+        "pearson_p": 0.0006363330805514479,
+        "spearman_rho": 0.2179,
+        "spearman_p": 0.0003719230071412017
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.2974,
+        "pearson_p": 9.059163342527098e-07,
+        "spearman_rho": 0.2972,
+        "spearman_p": 9.192129545804234e-07
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.1988,
+        "pearson_p": 0.0011927998712987996,
+        "spearman_rho": 0.2059,
+        "spearman_p": 0.0007834757264178505
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.3059,
+        "pearson_p": 4.2022121564233547e-07,
+        "spearman_rho": 0.2845,
+        "spearman_p": 2.736201600285725e-06
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.1568,
+        "pearson_p": 0.01088705632589135,
+        "spearman_rho": 0.1067,
+        "spearman_p": 0.08425642295704674
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.0979,
+        "pearson_p": 0.11321668681552727,
+        "spearman_rho": 0.1387,
+        "spearman_p": 0.024440407675123774
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.2944,
+        "pearson_p": 1.1703678814086427e-06,
+        "spearman_rho": 0.3161,
+        "spearman_p": 1.6363463595216855e-07
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.1806,
+        "pearson_p": 0.003287148324422927,
+        "spearman_rho": 0.1899,
+        "spearman_p": 0.0019810394280492497
+      }
+    },
+    "c_dev_open_low_frac": {
+      "all_2001_2023": {
+        "pearson_r": 0.3595,
+        "pearson_p": 1.9216342757201743e-09,
+        "spearman_rho": 0.4212,
+        "spearman_p": 9.884796427465399e-13
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.3557,
+        "pearson_p": 2.909898116128221e-09,
+        "spearman_rho": 0.4164,
+        "spearman_p": 1.878962897274307e-12
+      },
+      "ef2_plus": {
+        "pearson_r": 0.2019,
+        "pearson_p": 0.0009949773948683125,
+        "spearman_rho": 0.2253,
+        "spearman_p": 0.00022912867979751984
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.2748,
+        "pearson_p": 6.120746653667587e-06,
+        "spearman_rho": 0.3455,
+        "spearman_p": 8.643150414571655e-09
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.3508,
+        "pearson_p": 4.946088479870278e-09,
+        "spearman_rho": 0.3842,
+        "spearman_p": 1.1170793961599027e-10
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.2606,
+        "pearson_p": 1.8599143409045245e-05,
+        "spearman_rho": 0.338,
+        "spearman_p": 1.8880191162852916e-08
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.3553,
+        "pearson_p": 3.039316106369041e-09,
+        "spearman_rho": 0.3704,
+        "spearman_p": 5.659484877365326e-10
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.2176,
+        "pearson_p": 0.00037812583611772225,
+        "spearman_rho": 0.2108,
+        "spearman_p": 0.0005787563696838529
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.1355,
+        "pearson_p": 0.028007598730783748,
+        "spearman_rho": 0.1654,
+        "spearman_p": 0.007195620674176524
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.344,
+        "pearson_p": 1.0120834497368828e-08,
+        "spearman_rho": 0.3784,
+        "spearman_p": 2.2240829517696587e-10
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.2595,
+        "pearson_p": 2.0279046050946758e-05,
+        "spearman_rho": 0.3315,
+        "spearman_p": 3.648445136124e-08
+      }
+    },
+    "c_dev_med_high_frac": {
+      "all_2001_2023": {
+        "pearson_r": 0.2316,
+        "pearson_p": 0.00015133390984485145,
+        "spearman_rho": 0.2938,
+        "spearman_p": 1.2361555914330471e-06
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.2272,
+        "pearson_p": 0.00020282892236737524,
+        "spearman_rho": 0.277,
+        "spearman_p": 5.111629107455142e-06
+      },
+      "ef2_plus": {
+        "pearson_r": 0.1257,
+        "pearson_p": 0.04161697725219819,
+        "spearman_rho": 0.1383,
+        "spearman_p": 0.024916726285002248
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.1704,
+        "pearson_p": 0.005591703399005391,
+        "spearman_rho": 0.2296,
+        "spearman_p": 0.00017265378000427887
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.2416,
+        "pearson_p": 7.5623319727384e-05,
+        "spearman_rho": 0.2693,
+        "spearman_p": 9.462804925603479e-06
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.1507,
+        "pearson_p": 0.014415660796963697,
+        "spearman_rho": 0.2137,
+        "spearman_p": 0.0004830637063891916
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.2489,
+        "pearson_p": 4.486012788530178e-05,
+        "spearman_rho": 0.2622,
+        "spearman_p": 1.6548783561099737e-05
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.1601,
+        "pearson_p": 0.009286569912081898,
+        "spearman_rho": 0.1301,
+        "spearman_p": 0.034979403036233835
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.0756,
+        "pearson_p": 0.2219193225687714,
+        "spearman_rho": 0.1073,
+        "spearman_p": 0.082336299170069
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.2534,
+        "pearson_p": 3.22149366212935e-05,
+        "spearman_rho": 0.3048,
+        "spearman_p": 4.6655112393917055e-07
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.1285,
+        "pearson_p": 0.037277676113474045,
+        "spearman_rho": 0.1784,
+        "spearman_p": 0.0036965258541366997
+      }
+    },
+    "c_non_green_frac": {
+      "all_2001_2023": {
+        "pearson_r": 0.3128,
+        "pearson_p": 2.221966225879874e-07,
+        "spearman_rho": 0.3761,
+        "spearman_p": 2.924140378609326e-10
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.3095,
+        "pearson_p": 3.0317437264487404e-07,
+        "spearman_rho": 0.3702,
+        "spearman_p": 5.76830281482318e-10
+      },
+      "ef2_plus": {
+        "pearson_r": 0.1735,
+        "pearson_p": 0.004782859386462627,
+        "spearman_rho": 0.1895,
+        "spearman_p": 0.002025769161934918
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.2346,
+        "pearson_p": 0.00012253896116114205,
+        "spearman_rho": 0.3023,
+        "spearman_p": 5.843704748281172e-07
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.3142,
+        "pearson_p": 1.9465697527816528e-07,
+        "spearman_rho": 0.3475,
+        "spearman_p": 7.050682789992064e-09
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.2192,
+        "pearson_p": 0.00034180888294186765,
+        "spearman_rho": 0.2948,
+        "spearman_p": 1.1383032176371368e-06
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.32,
+        "pearson_p": 1.1319477151515831e-07,
+        "spearman_rho": 0.3354,
+        "spearman_p": 2.4591468815232047e-08
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.1944,
+        "pearson_p": 0.0015358395430005959,
+        "spearman_rho": 0.1738,
+        "spearman_p": 0.004699477176490519
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.1166,
+        "pearson_p": 0.059071314319629635,
+        "spearman_rho": 0.1479,
+        "spearman_p": 0.016412670938062254
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.3128,
+        "pearson_p": 2.2233887033220822e-07,
+        "spearman_rho": 0.3529,
+        "spearman_p": 3.956612113563863e-09
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.2101,
+        "pearson_p": 0.0006065358092520059,
+        "spearman_rho": 0.278,
+        "spearman_p": 4.711002627458916e-06
+      }
+    },
+    "c_forest_green_frac": {
+      "all_2001_2023": {
+        "pearson_r": 0.0233,
+        "pearson_p": 0.7067980529605195,
+        "spearman_rho": -0.0109,
+        "spearman_p": 0.8603448843515612
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.0006,
+        "pearson_p": 0.9920822793867403,
+        "spearman_rho": -0.0185,
+        "spearman_p": 0.7651415176562464
+      },
+      "ef2_plus": {
+        "pearson_r": 0.0992,
+        "pearson_p": 0.10862865337237768,
+        "spearman_rho": 0.0923,
+        "spearman_p": 0.1353884782649683
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.0322,
+        "pearson_p": 0.6035940706615227,
+        "spearman_rho": 0.025,
+        "spearman_p": 0.6865593857523404
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.0044,
+        "pearson_p": 0.9429439161794866,
+        "spearman_rho": -0.0476,
+        "spearman_p": 0.44166152359110444
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.0177,
+        "pearson_p": 0.7746410051908215,
+        "spearman_rho": 0.0242,
+        "spearman_p": 0.695882268491879
+      },
+      "ef0_ef1_night": {
+        "pearson_r": -0.0172,
+        "pearson_p": 0.7817839509096568,
+        "spearman_rho": -0.0543,
+        "spearman_p": 0.38005994007758426
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.0799,
+        "pearson_p": 0.19675124626083018,
+        "spearman_rho": 0.0973,
+        "spearman_p": 0.11539347565265377
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.0717,
+        "pearson_p": 0.24641976975700752,
+        "spearman_rho": 0.0534,
+        "spearman_p": 0.3881097993801701
+      },
+      "yr_2001_2011": {
+        "pearson_r": -0.0567,
+        "pearson_p": 0.35968879998888104,
+        "spearman_rho": -0.0701,
+        "spearman_p": 0.2570599603254715
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.1137,
+        "pearson_p": 0.06564088510844208,
+        "spearman_rho": 0.0685,
+        "spearman_p": 0.2680556415089964
+      }
+    },
+    "c_cropland_frac": {
+      "all_2001_2023": {
+        "pearson_r": -0.1838,
+        "pearson_p": 0.0027679815755026617,
+        "spearman_rho": -0.191,
+        "spearman_p": 0.0018615701751573091
+      },
+      "ef0_ef1": {
+        "pearson_r": -0.1764,
+        "pearson_p": 0.004100405467259052,
+        "spearman_rho": -0.1946,
+        "spearman_p": 0.0015197396486408537
+      },
+      "ef2_plus": {
+        "pearson_r": -0.1141,
+        "pearson_p": 0.06470759107573364,
+        "spearman_rho": -0.1314,
+        "spearman_p": 0.03311325776602301
+      },
+      "daytime_12_24z": {
+        "pearson_r": -0.1611,
+        "pearson_p": 0.00886598557199112,
+        "spearman_rho": -0.193,
+        "spearman_p": 0.0016637599194205346
+      },
+      "nighttime_00_12z": {
+        "pearson_r": -0.162,
+        "pearson_p": 0.008471479827306517,
+        "spearman_rho": -0.1309,
+        "spearman_p": 0.033902785139788526
+      },
+      "ef0_ef1_day": {
+        "pearson_r": -0.1393,
+        "pearson_p": 0.023875705232962688,
+        "spearman_rho": -0.1809,
+        "spearman_p": 0.0032334606897903577
+      },
+      "ef0_ef1_night": {
+        "pearson_r": -0.1782,
+        "pearson_p": 0.0037399707442409263,
+        "spearman_rho": -0.1471,
+        "spearman_p": 0.01694067012654105
+      },
+      "ef2_plus_day": {
+        "pearson_r": -0.1824,
+        "pearson_p": 0.0029928763784690077,
+        "spearman_rho": -0.1681,
+        "spearman_p": 0.006268359929511337
+      },
+      "ef2_plus_night": {
+        "pearson_r": -0.0288,
+        "pearson_p": 0.6424953017565426,
+        "spearman_rho": -0.0249,
+        "spearman_p": 0.6882210423462979
+      },
+      "yr_2001_2011": {
+        "pearson_r": -0.0805,
+        "pearson_p": 0.19286146768625775,
+        "spearman_rho": -0.087,
+        "spearman_p": 0.15928765370388082
+      },
+      "yr_2012_2023": {
+        "pearson_r": -0.2559,
+        "pearson_p": 2.6644715931580314e-05,
+        "spearman_rho": -0.2488,
+        "spearman_p": 4.509172225551788e-05
+      }
+    },
+    "c_water_nlcd_frac": {
+      "all_2001_2023": {
+        "pearson_r": -0.1781,
+        "pearson_p": 0.0037648266307016877,
+        "spearman_rho": -0.1287,
+        "spearman_p": 0.03698580865506692
+      },
+      "ef0_ef1": {
+        "pearson_r": -0.1469,
+        "pearson_p": 0.017161148825428203,
+        "spearman_rho": -0.1008,
+        "spearman_p": 0.10297472379498145
+      },
+      "ef2_plus": {
+        "pearson_r": -0.2113,
+        "pearson_p": 0.0005622175588526404,
+        "spearman_rho": -0.1225,
+        "spearman_p": 0.04725798691436843
+      },
+      "daytime_12_24z": {
+        "pearson_r": -0.1632,
+        "pearson_p": 0.008015353504680455,
+        "spearman_rho": -0.1165,
+        "spearman_p": 0.05913719189158663
+      },
+      "nighttime_00_12z": {
+        "pearson_r": -0.129,
+        "pearson_p": 0.03649460816541624,
+        "spearman_rho": -0.1106,
+        "spearman_p": 0.07338952169044288
+      },
+      "ef0_ef1_day": {
+        "pearson_r": -0.1455,
+        "pearson_p": 0.018205688609911383,
+        "spearman_rho": -0.1101,
+        "spearman_p": 0.0747443191060154
+      },
+      "ef0_ef1_night": {
+        "pearson_r": -0.091,
+        "pearson_p": 0.14091170457336202,
+        "spearman_rho": -0.1043,
+        "spearman_p": 0.09134245649873185
+      },
+      "ef2_plus_day": {
+        "pearson_r": -0.1509,
+        "pearson_p": 0.014328457592172996,
+        "spearman_rho": -0.0464,
+        "spearman_p": 0.4534653730864974
+      },
+      "ef2_plus_night": {
+        "pearson_r": -0.1612,
+        "pearson_p": 0.008827074603255916,
+        "spearman_rho": -0.1523,
+        "spearman_p": 0.013431114863799411
+      },
+      "yr_2001_2011": {
+        "pearson_r": -0.1451,
+        "pearson_p": 0.01851270641474598,
+        "spearman_rho": -0.084,
+        "spearman_p": 0.17451118431485602
+      },
+      "yr_2012_2023": {
+        "pearson_r": -0.1717,
+        "pearson_p": 0.0052339217963826715,
+        "spearman_rho": -0.1666,
+        "spearman_p": 0.006768875329766174
+      }
+    },
+    "c_large_water_frac": {
+      "all_2001_2023": {
+        "pearson_r": -0.1723,
+        "pearson_p": 0.005085725907184144,
+        "spearman_rho": -0.1228,
+        "spearman_p": 0.04660749488345512
+      },
+      "ef0_ef1": {
+        "pearson_r": -0.1408,
+        "pearson_p": 0.022380841873410825,
+        "spearman_rho": -0.0919,
+        "spearman_p": 0.1372121183851852
+      },
+      "ef2_plus": {
+        "pearson_r": -0.2124,
+        "pearson_p": 0.0005255175205069977,
+        "spearman_rho": -0.1237,
+        "spearman_p": 0.04504337642238729
+      },
+      "daytime_12_24z": {
+        "pearson_r": -0.1614,
+        "pearson_p": 0.008719690959958556,
+        "spearman_rho": -0.1194,
+        "spearman_p": 0.05310286439380908
+      },
+      "nighttime_00_12z": {
+        "pearson_r": -0.1211,
+        "pearson_p": 0.04977840782880401,
+        "spearman_rho": -0.0959,
+        "spearman_p": 0.12062438859210801
+      },
+      "ef0_ef1_day": {
+        "pearson_r": -0.1426,
+        "pearson_p": 0.020710408586171576,
+        "spearman_rho": -0.1075,
+        "spearman_p": 0.08187691005290004
+      },
+      "ef0_ef1_night": {
+        "pearson_r": -0.083,
+        "pearson_p": 0.17970470086443577,
+        "spearman_rho": -0.0895,
+        "spearman_p": 0.14761199038800585
+      },
+      "ef2_plus_day": {
+        "pearson_r": -0.1551,
+        "pearson_p": 0.011768555292911737,
+        "spearman_rho": -0.0559,
+        "spearman_p": 0.3662529830990387
+      },
+      "ef2_plus_night": {
+        "pearson_r": -0.158,
+        "pearson_p": 0.010260070937922671,
+        "spearman_rho": -0.1417,
+        "spearman_p": 0.02156191634501752
+      },
+      "yr_2001_2011": {
+        "pearson_r": -0.1449,
+        "pearson_p": 0.018726825819334308,
+        "spearman_rho": -0.0889,
+        "spearman_p": 0.15065812181927626
+      },
+      "yr_2012_2023": {
+        "pearson_r": -0.1626,
+        "pearson_p": 0.008248766335278854,
+        "spearman_rho": -0.1483,
+        "spearman_p": 0.016115614787916715
+      }
+    },
+    "c_dist_large_water_km": {
+      "all_2001_2023": {
+        "pearson_r": 0.1446,
+        "pearson_p": 0.01897488451497997,
+        "spearman_rho": 0.0991,
+        "spearman_p": 0.10873621308228547
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.1335,
+        "pearson_p": 0.03049075840491599,
+        "spearman_rho": 0.0987,
+        "spearman_p": 0.11029616854880668
+      },
+      "ef2_plus": {
+        "pearson_r": 0.1268,
+        "pearson_p": 0.0399609249126091,
+        "spearman_rho": 0.1018,
+        "spearman_p": 0.09942680916307815
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.0912,
+        "pearson_p": 0.14032436699466252,
+        "spearman_rho": 0.0705,
+        "spearman_p": 0.2548817727838725
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.1512,
+        "pearson_p": 0.01409798339068163,
+        "spearman_rho": 0.1281,
+        "spearman_p": 0.03791166780704813
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.0933,
+        "pearson_p": 0.13126394887977866,
+        "spearman_rho": 0.0766,
+        "spearman_p": 0.21576260732186778
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.1374,
+        "pearson_p": 0.025857158929128782,
+        "spearman_rho": 0.1151,
+        "spearman_p": 0.06240260879287248
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.0705,
+        "pearson_p": 0.2543084947716045,
+        "spearman_rho": 0.0488,
+        "spearman_p": 0.430502226434055
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.1257,
+        "pearson_p": 0.04170077135259368,
+        "spearman_rho": 0.11,
+        "spearman_p": 0.07493549599450688
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.0897,
+        "pearson_p": 0.14702862163406205,
+        "spearman_rho": 0.044,
+        "spearman_p": 0.4770538179014245
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.1562,
+        "pearson_p": 0.01116675630224118,
+        "spearman_rho": 0.1418,
+        "spearman_p": 0.021439166487706735
+      }
+    },
+    "c_log_dist_large_water": {
+      "all_2001_2023": {
+        "pearson_r": 0.1505,
+        "pearson_p": 0.014582482029487647,
+        "spearman_rho": 0.1099,
+        "spearman_p": 0.0752855493893141
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.1371,
+        "pearson_p": 0.026159531851663052,
+        "spearman_rho": 0.1027,
+        "spearman_p": 0.09640148291601852
+      },
+      "ef2_plus": {
+        "pearson_r": 0.1236,
+        "pearson_p": 0.045134020955366914,
+        "spearman_rho": 0.1041,
+        "spearman_p": 0.09200958154664156
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.1032,
+        "pearson_p": 0.09480039834982125,
+        "spearman_rho": 0.0794,
+        "spearman_p": 0.19943213691785858
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.1447,
+        "pearson_p": 0.018872761929691336,
+        "spearman_rho": 0.1322,
+        "spearman_p": 0.032040812813358334
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.0998,
+        "pearson_p": 0.10622164415071703,
+        "spearman_rho": 0.0843,
+        "spearman_p": 0.17273785196424465
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.1314,
+        "pearson_p": 0.03312691087500785,
+        "spearman_rho": 0.1161,
+        "spearman_p": 0.06001611781310948
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.0772,
+        "pearson_p": 0.21194018034152606,
+        "spearman_rho": 0.039,
+        "spearman_p": 0.5284674570329436
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.1182,
+        "pearson_p": 0.05562252529834527,
+        "spearman_rho": 0.1097,
+        "spearman_p": 0.07579982494719441
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.112,
+        "pearson_p": 0.06987463678209034,
+        "spearman_rho": 0.061,
+        "spearman_p": 0.32466496829694047
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.1497,
+        "pearson_p": 0.015083504800941934,
+        "spearman_rho": 0.1516,
+        "spearman_p": 0.013847472185537984
+      }
+    },
+    "c_water_edge_density": {
+      "all_2001_2023": {
+        "pearson_r": -0.2234,
+        "pearson_p": 0.00026038773747445216,
+        "spearman_rho": -0.1065,
+        "spearman_p": 0.08475367699115013
+      },
+      "ef0_ef1": {
+        "pearson_r": -0.2107,
+        "pearson_p": 0.0005840327847064859,
+        "spearman_rho": -0.1127,
+        "spearman_p": 0.06804686336948408
+      },
+      "ef2_plus": {
+        "pearson_r": -0.1284,
+        "pearson_p": 0.03741875838546385,
+        "spearman_rho": -0.0596,
+        "spearman_p": 0.33559635213426214
+      },
+      "daytime_12_24z": {
+        "pearson_r": -0.1716,
+        "pearson_p": 0.005273719174854417,
+        "spearman_rho": -0.081,
+        "spearman_p": 0.1903504299216671
+      },
+      "nighttime_00_12z": {
+        "pearson_r": -0.1861,
+        "pearson_p": 0.002445354819575828,
+        "spearman_rho": -0.118,
+        "spearman_p": 0.05588008425848409
+      },
+      "ef0_ef1_day": {
+        "pearson_r": -0.1728,
+        "pearson_p": 0.004942857677697053,
+        "spearman_rho": -0.1019,
+        "spearman_p": 0.09913191801952069
+      },
+      "ef0_ef1_night": {
+        "pearson_r": -0.168,
+        "pearson_p": 0.006326245201840304,
+        "spearman_rho": -0.1073,
+        "spearman_p": 0.08245384165214333
+      },
+      "ef2_plus_day": {
+        "pearson_r": -0.0805,
+        "pearson_p": 0.19288074787132328,
+        "spearman_rho": -0.0039,
+        "spearman_p": 0.9504293038141323
+      },
+      "ef2_plus_night": {
+        "pearson_r": -0.1257,
+        "pearson_p": 0.041635152408749085,
+        "spearman_rho": -0.0966,
+        "spearman_p": 0.11797749945900617
+      },
+      "yr_2001_2011": {
+        "pearson_r": -0.1169,
+        "pearson_p": 0.058263573145414,
+        "spearman_rho": -0.0447,
+        "spearman_p": 0.47075370541463796
+      },
+      "yr_2012_2023": {
+        "pearson_r": -0.2621,
+        "pearson_p": 1.6677909253347774e-05,
+        "spearman_rho": -0.1829,
+        "spearman_p": 0.0029057503722304777
+      }
+    },
+    "c_upstream_water_SW120": {
+      "all_2001_2023": {
+        "pearson_r": -0.147,
+        "pearson_p": 0.017073724119626887,
+        "spearman_rho": -0.221,
+        "spearman_p": 0.00030461802671450793
+      },
+      "ef0_ef1": {
+        "pearson_r": -0.1107,
+        "pearson_p": 0.07297108654683077,
+        "spearman_rho": -0.1725,
+        "spearman_p": 0.005015809934187774
+      },
+      "ef2_plus": {
+        "pearson_r": -0.2673,
+        "pearson_p": 1.1066993940181501e-05,
+        "spearman_rho": -0.269,
+        "spearman_p": 9.729274191762253e-06
+      },
+      "daytime_12_24z": {
+        "pearson_r": -0.1473,
+        "pearson_p": 0.016829950940484867,
+        "spearman_rho": -0.2311,
+        "spearman_p": 0.0001557773134541092
+      },
+      "nighttime_00_12z": {
+        "pearson_r": -0.1139,
+        "pearson_p": 0.0650658584448327,
+        "spearman_rho": -0.168,
+        "spearman_p": 0.006309895249096059
+      },
+      "ef0_ef1_day": {
+        "pearson_r": -0.1227,
+        "pearson_p": 0.0469054112656281,
+        "spearman_rho": -0.1936,
+        "spearman_p": 0.0016046319205089104
+      },
+      "ef0_ef1_night": {
+        "pearson_r": -0.0584,
+        "pearson_p": 0.34536864848223625,
+        "spearman_rho": -0.1399,
+        "spearman_p": 0.02322895222113623
+      },
+      "ef2_plus_day": {
+        "pearson_r": -0.1922,
+        "pearson_p": 0.0017405934441875846,
+        "spearman_rho": -0.2086,
+        "spearman_p": 0.0006634202061530931
+      },
+      "ef2_plus_night": {
+        "pearson_r": -0.2289,
+        "pearson_p": 0.00018067720317048046,
+        "spearman_rho": -0.2149,
+        "spearman_p": 0.0004496977845745979
+      },
+      "yr_2001_2011": {
+        "pearson_r": -0.1353,
+        "pearson_p": 0.02824538790686694,
+        "spearman_rho": -0.1614,
+        "spearman_p": 0.008755107041170206
+      },
+      "yr_2012_2023": {
+        "pearson_r": -0.128,
+        "pearson_p": 0.037967688316370464,
+        "spearman_rho": -0.2296,
+        "spearman_p": 0.00017243218079992378
+      }
+    },
+    "c_upstream_imp_SW120": {
+      "all_2001_2023": {
+        "pearson_r": -0.0789,
+        "pearson_p": 0.20208756788497725,
+        "spearman_rho": -0.1021,
+        "spearman_p": 0.09844580870710376
+      },
+      "ef0_ef1": {
+        "pearson_r": -0.0492,
+        "pearson_p": 0.4270459981010077,
+        "spearman_rho": -0.0719,
+        "spearman_p": 0.24545734221174303
+      },
+      "ef2_plus": {
+        "pearson_r": -0.1233,
+        "pearson_p": 0.04582874633860392,
+        "spearman_rho": -0.1092,
+        "spearman_p": 0.07696961096895488
+      },
+      "daytime_12_24z": {
+        "pearson_r": -0.055,
+        "pearson_p": 0.3741958791904339,
+        "spearman_rho": -0.0709,
+        "spearman_p": 0.2516495275108957
+      },
+      "nighttime_00_12z": {
+        "pearson_r": -0.1109,
+        "pearson_p": 0.07250174434263035,
+        "spearman_rho": -0.0949,
+        "spearman_p": 0.12480612186436842
+      },
+      "ef0_ef1_day": {
+        "pearson_r": -0.0206,
+        "pearson_p": 0.7394269498141731,
+        "spearman_rho": -0.0273,
+        "spearman_p": 0.6594262126824553
+      },
+      "ef0_ef1_night": {
+        "pearson_r": -0.0952,
+        "pearson_p": 0.12353540970790244,
+        "spearman_rho": -0.1016,
+        "spearman_p": 0.10021141495840563
+      },
+      "ef2_plus_day": {
+        "pearson_r": -0.1469,
+        "pearson_p": 0.017161466675202987,
+        "spearman_rho": -0.1503,
+        "spearman_p": 0.014709010682159318
+      },
+      "ef2_plus_night": {
+        "pearson_r": -0.0429,
+        "pearson_p": 0.48831000982539763,
+        "spearman_rho": -0.0252,
+        "spearman_p": 0.684421828530002
+      },
+      "yr_2001_2011": {
+        "pearson_r": -0.094,
+        "pearson_p": 0.12844337781783735,
+        "spearman_rho": -0.0653,
+        "spearman_p": 0.2917370059403914
+      },
+      "yr_2012_2023": {
+        "pearson_r": -0.0562,
+        "pearson_p": 0.3638719849046082,
+        "spearman_rho": -0.0895,
+        "spearman_p": 0.14764794083546023
+      }
+    },
+    "c_urban_rural_imp_contrast": {
+      "all_2001_2023": {
+        "pearson_r": 0.2565,
+        "pearson_p": 2.5472416105650346e-05,
+        "spearman_rho": 0.1875,
+        "spearman_p": 0.0022603348837065725
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.2471,
+        "pearson_p": 5.1057507405086917e-05,
+        "spearman_rho": 0.1625,
+        "spearman_p": 0.008266953587402068
+      },
+      "ef2_plus": {
+        "pearson_r": 0.1436,
+        "pearson_p": 0.01984321933721306,
+        "spearman_rho": 0.1068,
+        "spearman_p": 0.08388069752405106
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.1889,
+        "pearson_p": 0.002091112214739216,
+        "spearman_rho": 0.1396,
+        "spearman_p": 0.02360558138725809
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.2573,
+        "pearson_p": 2.3902791035770065e-05,
+        "spearman_rho": 0.212,
+        "spearman_p": 0.0005375258416375738
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.1676,
+        "pearson_p": 0.006436758355497758,
+        "spearman_rho": 0.1167,
+        "spearman_p": 0.05865430531028026
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.2556,
+        "pearson_p": 2.725837557310237e-05,
+        "spearman_rho": 0.1969,
+        "spearman_p": 0.0013309169691835701
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.1576,
+        "pearson_p": 0.010499997777501281,
+        "spearman_rho": 0.0919,
+        "spearman_p": 0.13731980833603968
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.0975,
+        "pearson_p": 0.11465992088990055,
+        "spearman_rho": 0.0888,
+        "spearman_p": 0.15087424888351259
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.2907,
+        "pearson_p": 1.6188561154315633e-06,
+        "spearman_rho": 0.2286,
+        "spearman_p": 0.00018403887972316387
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.1265,
+        "pearson_p": 0.040412507592862745,
+        "spearman_rho": 0.0913,
+        "spearman_p": 0.1397887373164566
+      }
+    },
+    "c_urban_rural_ng_contrast": {
+      "all_2001_2023": {
+        "pearson_r": 0.2874,
+        "pearson_p": 2.147627459989128e-06,
+        "spearman_rho": 0.2246,
+        "spearman_p": 0.0002409156610776567
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.278,
+        "pearson_p": 4.707230562792786e-06,
+        "spearman_rho": 0.2046,
+        "spearman_p": 0.0008434925685904962
+      },
+      "ef2_plus": {
+        "pearson_r": 0.161,
+        "pearson_p": 0.008889015505502017,
+        "spearman_rho": 0.1224,
+        "spearman_p": 0.047338477149339586
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.2145,
+        "pearson_p": 0.00046128623917681663,
+        "spearman_rho": 0.1885,
+        "spearman_p": 0.0021362468237950544
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.28,
+        "pearson_p": 4.000038013931122e-06,
+        "spearman_rho": 0.23,
+        "spearman_p": 0.00016833172230529213
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.1938,
+        "pearson_p": 0.001585144728219551,
+        "spearman_rho": 0.1679,
+        "spearman_p": 0.0063539818278815505
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.2773,
+        "pearson_p": 5.0038105066538705e-06,
+        "spearman_rho": 0.2132,
+        "spearman_p": 0.0005006354664634348
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.1728,
+        "pearson_p": 0.0049548064679102765,
+        "spearman_rho": 0.1118,
+        "spearman_p": 0.07029534545694124
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.1063,
+        "pearson_p": 0.08522161209133663,
+        "spearman_rho": 0.0937,
+        "spearman_p": 0.12954330653928833
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.3085,
+        "pearson_p": 3.31363892983246e-07,
+        "spearman_rho": 0.256,
+        "spearman_p": 2.6361796888762745e-05
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.1603,
+        "pearson_p": 0.009225039617701844,
+        "spearman_rho": 0.1292,
+        "spearman_p": 0.03623343027586019
+      }
+    }
+  },
+  "partial_corr_interior_frac_ge_0.5_rate": {
+    "c_imp21_mean": {
+      "all_2001_2023": {
+        "pearson_r": 0.2644,
+        "pearson_p": 4.203188077674327e-05,
+        "spearman_rho": 0.3274,
+        "spearman_p": 3.014056163772805e-07
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.2572,
+        "pearson_p": 6.870594437671049e-05,
+        "spearman_rho": 0.3051,
+        "spearman_p": 1.967779169290126e-06
+      },
+      "ef2_plus": {
+        "pearson_r": 0.1447,
+        "pearson_p": 0.026871403344458356,
+        "spearman_rho": 0.1672,
+        "spearman_p": 0.010392954499566348
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.1868,
+        "pearson_p": 0.004138587709430298,
+        "spearman_rho": 0.2503,
+        "spearman_p": 0.00010865144797804603
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.28,
+        "pearson_p": 1.3738502211695237e-05,
+        "spearman_rho": 0.3093,
+        "spearman_p": 1.4038265150354817e-06
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.1639,
+        "pearson_p": 0.012067772144597262,
+        "spearman_rho": 0.2306,
+        "spearman_p": 0.00037468553005801157
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.2887,
+        "pearson_p": 7.164359065510622e-06,
+        "spearman_rho": 0.2954,
+        "spearman_p": 4.27978416542502e-06
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.173,
+        "pearson_p": 0.007981626351768698,
+        "spearman_rho": 0.1781,
+        "spearman_p": 0.006291788206561368
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.0814,
+        "pearson_p": 0.21488118261773897,
+        "spearman_rho": 0.1165,
+        "spearman_p": 0.07525676006908023
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.2749,
+        "pearson_p": 2.0017564733951258e-05,
+        "spearman_rho": 0.3252,
+        "spearman_p": 3.6406586831780295e-07
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.162,
+        "pearson_p": 0.013106005343436445,
+        "spearman_rho": 0.2139,
+        "spearman_p": 0.0009920740856148955
+      }
+    },
+    "c_imp21_p90": {
+      "all_2001_2023": {
+        "pearson_r": 0.1963,
+        "pearson_p": 0.0025649582064924893,
+        "spearman_rho": 0.1772,
+        "spearman_p": 0.006566916395357546
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.191,
+        "pearson_p": 0.0033562235993380876,
+        "spearman_rho": 0.1464,
+        "spearman_p": 0.02515518428316526
+      },
+      "ef2_plus": {
+        "pearson_r": 0.1035,
+        "pearson_p": 0.11436673983478574,
+        "spearman_rho": 0.0674,
+        "spearman_p": 0.3044957450013079
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.1205,
+        "pearson_p": 0.0657053650748029,
+        "spearman_rho": 0.0885,
+        "spearman_p": 0.17749708972447573
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.2305,
+        "pearson_p": 0.00037725535073017034,
+        "spearman_rho": 0.2108,
+        "spearman_p": 0.0011816013036601734
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.0988,
+        "pearson_p": 0.13196173105667358,
+        "spearman_rho": 0.0707,
+        "spearman_p": 0.2817254873386227
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.2404,
+        "pearson_p": 0.00020580564839009892,
+        "spearman_rho": 0.2181,
+        "spearman_p": 0.0007806687060913401
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.1276,
+        "pearson_p": 0.05128558195570864,
+        "spearman_rho": 0.0626,
+        "spearman_p": 0.34045039240670616
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.0606,
+        "pearson_p": 0.35584418589848177,
+        "spearman_rho": 0.0511,
+        "spearman_p": 0.4369981294591493
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.209,
+        "pearson_p": 0.0013005121869763567,
+        "spearman_rho": 0.1915,
+        "spearman_p": 0.0032690133526790837
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.1194,
+        "pearson_p": 0.06819966512485694,
+        "spearman_rho": 0.0986,
+        "spearman_p": 0.13263794977683085
+      }
+    },
+    "c_imp21_p99": {
+      "all_2001_2023": {
+        "pearson_r": 0.3383,
+        "pearson_p": 1.1292660830061425e-07,
+        "spearman_rho": 0.3307,
+        "spearman_p": 2.2464503059894686e-07
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.3405,
+        "pearson_p": 9.226056858935122e-08,
+        "spearman_rho": 0.3224,
+        "spearman_p": 4.6426931750734793e-07
+      },
+      "ef2_plus": {
+        "pearson_r": 0.1658,
+        "pearson_p": 0.0110588203228797,
+        "spearman_rho": 0.1488,
+        "spearman_p": 0.02280626204859358
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.2877,
+        "pearson_p": 7.709848025754935e-06,
+        "spearman_rho": 0.2759,
+        "spearman_p": 1.8567385370713985e-05
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.2972,
+        "pearson_p": 3.7013669580905796e-06,
+        "spearman_rho": 0.2891,
+        "spearman_p": 6.959282720325874e-06
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.2861,
+        "pearson_p": 8.721827206228302e-06,
+        "spearman_rho": 0.2619,
+        "spearman_p": 4.994903735519021e-05
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.3056,
+        "pearson_p": 1.893972499289832e-06,
+        "spearman_rho": 0.2749,
+        "spearman_p": 1.9976219646398952e-05
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.1795,
+        "pearson_p": 0.005896281796045628,
+        "spearman_rho": 0.178,
+        "spearman_p": 0.006342154525653569
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.1,
+        "pearson_p": 0.12712713671967663,
+        "spearman_rho": 0.0901,
+        "spearman_p": 0.16950236073239944
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.322,
+        "pearson_p": 4.819534585175621e-07,
+        "spearman_rho": 0.3244,
+        "spearman_p": 3.918317232874118e-07
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.2237,
+        "pearson_p": 0.0005646534755712987,
+        "spearman_rho": 0.2236,
+        "spearman_p": 0.000570268924243963
+      }
+    },
+    "c_imp21_gt20_frac": {
+      "all_2001_2023": {
+        "pearson_r": 0.2688,
+        "pearson_p": 3.093362598274527e-05,
+        "spearman_rho": 0.3092,
+        "spearman_p": 1.4069690308429853e-06
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.2631,
+        "pearson_p": 4.6109366454622223e-05,
+        "spearman_rho": 0.2886,
+        "spearman_p": 7.22991172920567e-06
+      },
+      "ef2_plus": {
+        "pearson_r": 0.1436,
+        "pearson_p": 0.028070765303287903,
+        "spearman_rho": 0.1567,
+        "spearman_p": 0.0164054189630552
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.1914,
+        "pearson_p": 0.003282415842242223,
+        "spearman_rho": 0.236,
+        "spearman_p": 0.00026977804859701284
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.284,
+        "pearson_p": 1.0243148797251754e-05,
+        "spearman_rho": 0.2934,
+        "spearman_p": 4.993864114477263e-06
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.17,
+        "pearson_p": 0.009178318485882107,
+        "spearman_rho": 0.2166,
+        "spearman_p": 0.0008505087041455197
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.2937,
+        "pearson_p": 4.886999244127163e-06,
+        "spearman_rho": 0.2813,
+        "spearman_p": 1.2489613122925296e-05
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.171,
+        "pearson_p": 0.008761340592348281,
+        "spearman_rho": 0.1738,
+        "spearman_p": 0.007709558460001493
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.0813,
+        "pearson_p": 0.2150909659072187,
+        "spearman_rho": 0.1028,
+        "spearman_p": 0.11674804517757062
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.2761,
+        "pearson_p": 1.828190781883106e-05,
+        "spearman_rho": 0.3065,
+        "spearman_p": 1.7596904433725285e-06
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.169,
+        "pearson_p": 0.009602644242564583,
+        "spearman_rho": 0.2044,
+        "spearman_p": 0.0016684436540562245
+      }
+    },
+    "c_imp21_gt50_frac": {
+      "all_2001_2023": {
+        "pearson_r": 0.2392,
+        "pearson_p": 0.00022140653523943066,
+        "spearman_rho": 0.2995,
+        "spearman_p": 3.0977409239034097e-06
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.2305,
+        "pearson_p": 0.00037684931046389196,
+        "spearman_rho": 0.2748,
+        "spearman_p": 2.0128256060386037e-05
+      },
+      "ef2_plus": {
+        "pearson_r": 0.1338,
+        "pearson_p": 0.040785373370559395,
+        "spearman_rho": 0.1483,
+        "spearman_p": 0.02327015174084689
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.1655,
+        "pearson_p": 0.011221106531632222,
+        "spearman_rho": 0.2196,
+        "spearman_p": 0.0007197471259180611
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.257,
+        "pearson_p": 6.993068933009579e-05,
+        "spearman_rho": 0.2881,
+        "spearman_p": 7.51373141463261e-06
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.141,
+        "pearson_p": 0.031073070293268314,
+        "spearman_rho": 0.1969,
+        "spearman_p": 0.002484351008587922
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.2642,
+        "pearson_p": 4.2628065752209286e-05,
+        "spearman_rho": 0.2789,
+        "spearman_p": 1.4875541156318769e-05
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.1649,
+        "pearson_p": 0.011538685693938565,
+        "spearman_rho": 0.1604,
+        "spearman_p": 0.014002392073581624
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.0719,
+        "pearson_p": 0.273525069504881,
+        "spearman_rho": 0.1046,
+        "spearman_p": 0.1104801424768953
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.2589,
+        "pearson_p": 6.124663563425187e-05,
+        "spearman_rho": 0.3162,
+        "spearman_p": 7.895212320150991e-07
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.1333,
+        "pearson_p": 0.0415526148543456,
+        "spearman_rho": 0.1752,
+        "spearman_p": 0.007211746239704594
+      }
+    },
+    "c_imp_growth_11_21": {
+      "all_2001_2023": {
+        "pearson_r": 0.2887,
+        "pearson_p": 7.146033359015762e-06,
+        "spearman_rho": 0.3135,
+        "spearman_p": 9.91979091130847e-07
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.2928,
+        "pearson_p": 5.21980658840531e-06,
+        "spearman_rho": 0.2905,
+        "spearman_p": 6.266286092727525e-06
+      },
+      "ef2_plus": {
+        "pearson_r": 0.125,
+        "pearson_p": 0.05629587844934702,
+        "spearman_rho": 0.1384,
+        "spearman_p": 0.0343810149029971
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.1983,
+        "pearson_p": 0.002307577904975396,
+        "spearman_rho": 0.2148,
+        "spearman_p": 0.0009428731359476378
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.3021,
+        "pearson_p": 2.5049691892734223e-06,
+        "spearman_rho": 0.3088,
+        "spearman_p": 1.4577236322846742e-06
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.1873,
+        "pearson_p": 0.004030958700505338,
+        "spearman_rho": 0.1922,
+        "spearman_p": 0.003153502613867387
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.3211,
+        "pearson_p": 5.193078734752883e-07,
+        "spearman_rho": 0.2992,
+        "spearman_p": 3.1631210185825415e-06
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.1465,
+        "pearson_p": 0.02502322447633925,
+        "spearman_rho": 0.1323,
+        "spearman_p": 0.04319563972933639
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.0611,
+        "pearson_p": 0.3521964501083152,
+        "spearman_rho": 0.1042,
+        "spearman_p": 0.11204125756217892
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.2779,
+        "pearson_p": 1.6022647756264178e-05,
+        "spearman_rho": 0.3435,
+        "spearman_p": 6.972116712753175e-08
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.1919,
+        "pearson_p": 0.0032068218673735245,
+        "spearman_rho": 0.1741,
+        "spearman_p": 0.007587424353479808
+      }
+    },
+    "c_imp_growth_01_21": {
+      "all_2001_2023": {
+        "pearson_r": 0.2912,
+        "pearson_p": 5.925786454675303e-06,
+        "spearman_rho": 0.3145,
+        "spearman_p": 9.071839077709495e-07
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.2891,
+        "pearson_p": 6.955944576035954e-06,
+        "spearman_rho": 0.29,
+        "spearman_p": 6.470738362809854e-06
+      },
+      "ef2_plus": {
+        "pearson_r": 0.1436,
+        "pearson_p": 0.02801763575673996,
+        "spearman_rho": 0.1548,
+        "spearman_p": 0.0178035479854513
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.1978,
+        "pearson_p": 0.0023644963335716796,
+        "spearman_rho": 0.2021,
+        "spearman_p": 0.0018914749278232566
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.3151,
+        "pearson_p": 8.622705191729443e-07,
+        "spearman_rho": 0.3302,
+        "spearman_p": 2.341341716181583e-07
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.1838,
+        "pearson_p": 0.004785499093134968,
+        "spearman_rho": 0.1822,
+        "spearman_p": 0.005183151640633654
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.3267,
+        "pearson_p": 3.179829146314619e-07,
+        "spearman_rho": 0.3161,
+        "spearman_p": 7.969214296026947e-07
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.1575,
+        "pearson_p": 0.015868583773483186,
+        "spearman_rho": 0.1381,
+        "spearman_p": 0.03468492340741622
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.0888,
+        "pearson_p": 0.1758928474402668,
+        "spearman_rho": 0.1383,
+        "spearman_p": 0.03448083175527367
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.2945,
+        "pearson_p": 4.570122489342339e-06,
+        "spearman_rho": 0.3367,
+        "spearman_p": 1.312301462700427e-07
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.1815,
+        "pearson_p": 0.005351272642164125,
+        "spearman_rho": 0.1857,
+        "spearman_p": 0.00437294310272481
+      }
+    },
+    "c_dev_open_low_frac": {
+      "all_2001_2023": {
+        "pearson_r": 0.3371,
+        "pearson_p": 1.2608078327774682e-07,
+        "spearman_rho": 0.4056,
+        "spearman_p": 1.10864306608668e-10
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.3332,
+        "pearson_p": 1.7888685414368014e-07,
+        "spearman_rho": 0.3946,
+        "spearman_p": 3.861683901247731e-10
+      },
+      "ef2_plus": {
+        "pearson_r": 0.1718,
+        "pearson_p": 0.008433469747022181,
+        "spearman_rho": 0.2003,
+        "spearman_p": 0.0020794496345469663
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.239,
+        "pearson_p": 0.00022403003620817362,
+        "spearman_rho": 0.321,
+        "spearman_p": 5.223494296718426e-07
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.3483,
+        "pearson_p": 4.4744705219082104e-08,
+        "spearman_rho": 0.371,
+        "spearman_p": 4.759792734003009e-09
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.2207,
+        "pearson_p": 0.0006754717759100908,
+        "spearman_rho": 0.3062,
+        "spearman_p": 1.8019395417252828e-06
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.362,
+        "pearson_p": 1.1843295060901816e-08,
+        "spearman_rho": 0.3606,
+        "spearman_p": 1.3608065208324715e-08
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.1968,
+        "pearson_p": 0.002499010891167283,
+        "spearman_rho": 0.2243,
+        "spearman_p": 0.0005452015730316472
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.1031,
+        "pearson_p": 0.1157018313972371,
+        "spearman_rho": 0.1283,
+        "spearman_p": 0.04990587899099713
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.3256,
+        "pearson_p": 3.513132096465228e-07,
+        "spearman_rho": 0.3729,
+        "spearman_p": 3.92085255095522e-09
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.2374,
+        "pearson_p": 0.00024732084440742824,
+        "spearman_rho": 0.3074,
+        "spearman_p": 1.638919873263139e-06
+      }
+    },
+    "c_dev_med_high_frac": {
+      "all_2001_2023": {
+        "pearson_r": 0.2392,
+        "pearson_p": 0.00022140653523943066,
+        "spearman_rho": 0.2995,
+        "spearman_p": 3.0977409239034097e-06
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.2305,
+        "pearson_p": 0.00037684931046389196,
+        "spearman_rho": 0.2748,
+        "spearman_p": 2.0128256060386037e-05
+      },
+      "ef2_plus": {
+        "pearson_r": 0.1338,
+        "pearson_p": 0.040785373370559395,
+        "spearman_rho": 0.1483,
+        "spearman_p": 0.02327015174084689
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.1655,
+        "pearson_p": 0.011221106531632222,
+        "spearman_rho": 0.2196,
+        "spearman_p": 0.0007197471259180611
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.257,
+        "pearson_p": 6.993068933009579e-05,
+        "spearman_rho": 0.2881,
+        "spearman_p": 7.51373141463261e-06
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.141,
+        "pearson_p": 0.031073070293268314,
+        "spearman_rho": 0.1969,
+        "spearman_p": 0.002484351008587922
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.2642,
+        "pearson_p": 4.2628065752209286e-05,
+        "spearman_rho": 0.2789,
+        "spearman_p": 1.4875541156318769e-05
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.1649,
+        "pearson_p": 0.011538685693938565,
+        "spearman_rho": 0.1604,
+        "spearman_p": 0.014002392073581624
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.0719,
+        "pearson_p": 0.273525069504881,
+        "spearman_rho": 0.1046,
+        "spearman_p": 0.1104801424768953
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.2589,
+        "pearson_p": 6.124663563425187e-05,
+        "spearman_rho": 0.3162,
+        "spearman_p": 7.895212320150991e-07
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.1333,
+        "pearson_p": 0.0415526148543456,
+        "spearman_rho": 0.1752,
+        "spearman_p": 0.007211746239704594
+      }
+    },
+    "c_non_green_frac": {
+      "all_2001_2023": {
+        "pearson_r": 0.3046,
+        "pearson_p": 2.0515954625228284e-06,
+        "spearman_rho": 0.3775,
+        "spearman_p": 2.4265834558531966e-09
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.2989,
+        "pearson_p": 3.2328978922035526e-06,
+        "spearman_rho": 0.3638,
+        "spearman_p": 9.878996354350358e-09
+      },
+      "ef2_plus": {
+        "pearson_r": 0.1612,
+        "pearson_p": 0.013535494191006907,
+        "spearman_rho": 0.1862,
+        "spearman_p": 0.00426061593115023
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.2129,
+        "pearson_p": 0.0010491795278117129,
+        "spearman_rho": 0.2922,
+        "spearman_p": 5.476466749977561e-06
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.3209,
+        "pearson_p": 5.275946136892469e-07,
+        "spearman_rho": 0.3512,
+        "spearman_p": 3.36900309294866e-08
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.1928,
+        "pearson_p": 0.0030587974684130386,
+        "spearman_rho": 0.2773,
+        "spearman_p": 1.680867161507893e-05
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.3313,
+        "pearson_p": 2.1318373237303444e-07,
+        "spearman_rho": 0.3396,
+        "spearman_p": 1.0022289105363416e-07
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.1846,
+        "pearson_p": 0.004609733117403866,
+        "spearman_rho": 0.201,
+        "spearman_p": 0.0020041102721621985
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.0976,
+        "pearson_p": 0.13667482362152789,
+        "spearman_rho": 0.1277,
+        "spearman_p": 0.05101390478498066
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.3056,
+        "pearson_p": 1.898767058761061e-06,
+        "spearman_rho": 0.3638,
+        "spearman_p": 9.873453885418306e-09
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.2006,
+        "pearson_p": 0.002050182382054789,
+        "spearman_rho": 0.2664,
+        "spearman_p": 3.6543288986276816e-05
+      }
+    },
+    "c_forest_green_frac": {
+      "all_2001_2023": {
+        "pearson_r": -0.1152,
+        "pearson_p": 0.07875950041137571,
+        "spearman_rho": -0.1381,
+        "spearman_p": 0.034800407937417545
+      },
+      "ef0_ef1": {
+        "pearson_r": -0.1328,
+        "pearson_p": 0.0424458297127911,
+        "spearman_rho": -0.1336,
+        "spearman_p": 0.041192756981351566
+      },
+      "ef2_plus": {
+        "pearson_r": -0.0036,
+        "pearson_p": 0.9565163313672885,
+        "spearman_rho": -0.0037,
+        "spearman_p": 0.9546752926598476
+      },
+      "daytime_12_24z": {
+        "pearson_r": -0.0717,
+        "pearson_p": 0.27454772511765596,
+        "spearman_rho": -0.0633,
+        "spearman_p": 0.33511284730164886
+      },
+      "nighttime_00_12z": {
+        "pearson_r": -0.1321,
+        "pearson_p": 0.04343379483065967,
+        "spearman_rho": -0.1877,
+        "spearman_p": 0.003966792676471921
+      },
+      "ef0_ef1_day": {
+        "pearson_r": -0.0846,
+        "pearson_p": 0.19731231317666487,
+        "spearman_rho": -0.0563,
+        "spearman_p": 0.39162478452825233
+      },
+      "ef0_ef1_night": {
+        "pearson_r": -0.1424,
+        "pearson_p": 0.029425007355254034,
+        "spearman_rho": -0.1822,
+        "spearman_p": 0.0051700421596885555
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.0213,
+        "pearson_p": 0.7458098377189496,
+        "spearman_rho": 0.0337,
+        "spearman_p": 0.6083209037979783
+      },
+      "ef2_plus_night": {
+        "pearson_r": -0.0026,
+        "pearson_p": 0.9678924862258519,
+        "spearman_rho": -0.0125,
+        "spearman_p": 0.8486751701635106
+      },
+      "yr_2001_2011": {
+        "pearson_r": -0.1733,
+        "pearson_p": 0.007876294860478665,
+        "spearman_rho": -0.184,
+        "spearman_p": 0.004740360171938716
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.0004,
+        "pearson_p": 0.9952016795541034,
+        "spearman_rho": -0.0295,
+        "spearman_p": 0.653361831598885
+      }
+    },
+    "c_cropland_frac": {
+      "all_2001_2023": {
+        "pearson_r": -0.0723,
+        "pearson_p": 0.2706159946935589,
+        "spearman_rho": -0.0716,
+        "spearman_p": 0.2756197261646668
+      },
+      "ef0_ef1": {
+        "pearson_r": -0.0621,
+        "pearson_p": 0.34408568086064684,
+        "spearman_rho": -0.0755,
+        "spearman_p": 0.25005890666575825
+      },
+      "ef2_plus": {
+        "pearson_r": -0.0651,
+        "pearson_p": 0.3211419807681162,
+        "spearman_rho": -0.0679,
+        "spearman_p": 0.30066656690490656
+      },
+      "daytime_12_24z": {
+        "pearson_r": -0.0883,
+        "pearson_p": 0.178441993178245,
+        "spearman_rho": -0.1022,
+        "spearman_p": 0.11909394742404321
+      },
+      "nighttime_00_12z": {
+        "pearson_r": -0.0403,
+        "pearson_p": 0.5398496110231037,
+        "spearman_rho": -0.0135,
+        "spearman_p": 0.8375133424703723
+      },
+      "ef0_ef1_day": {
+        "pearson_r": -0.0614,
+        "pearson_p": 0.3500612243465314,
+        "spearman_rho": -0.0932,
+        "spearman_p": 0.15525021069082218
+      },
+      "ef0_ef1_night": {
+        "pearson_r": -0.0604,
+        "pearson_p": 0.3574651430581647,
+        "spearman_rho": -0.0321,
+        "spearman_p": 0.6256921688532767
+      },
+      "ef2_plus_day": {
+        "pearson_r": -0.1681,
+        "pearson_p": 0.009991050754631168,
+        "spearman_rho": -0.1422,
+        "spearman_p": 0.029683736604627364
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.0201,
+        "pearson_p": 0.7602592032250339,
+        "spearman_rho": 0.0213,
+        "spearman_p": 0.7463656619989514
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.0083,
+        "pearson_p": 0.8999118749309557,
+        "spearman_rho": 0.0089,
+        "spearman_p": 0.8919689638331687
+      },
+      "yr_2012_2023": {
+        "pearson_r": -0.1662,
+        "pearson_p": 0.01086648472605076,
+        "spearman_rho": -0.1564,
+        "spearman_p": 0.016637820511288336
+      }
+    },
+    "c_water_nlcd_frac": {
+      "all_2001_2023": {
+        "pearson_r": 0.0344,
+        "pearson_p": 0.600746061251714,
+        "spearman_rho": 0.0116,
+        "spearman_p": 0.8604382185817446
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.0377,
+        "pearson_p": 0.5663646841763642,
+        "spearman_rho": -0.0058,
+        "spearman_p": 0.9301354613500201
+      },
+      "ef2_plus": {
+        "pearson_r": 0.043,
+        "pearson_p": 0.5125564555464068,
+        "spearman_rho": 0.0423,
+        "spearman_p": 0.5200840718952356
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.0542,
+        "pearson_p": 0.40884329492437016,
+        "spearman_rho": 0.0248,
+        "spearman_p": 0.7062309402229973
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.0292,
+        "pearson_p": 0.6565394044231654,
+        "spearman_rho": 0.0089,
+        "spearman_p": 0.8923632948554312
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.0446,
+        "pearson_p": 0.4974921494455213,
+        "spearman_rho": -0.0126,
+        "spearman_p": 0.8474582407897326
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.0511,
+        "pearson_p": 0.43651948889125386,
+        "spearman_rho": 0.0235,
+        "spearman_p": 0.721054712195489
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.0939,
+        "pearson_p": 0.15219805379388807,
+        "spearman_rho": 0.0997,
+        "spearman_p": 0.1283335929608299
+      },
+      "ef2_plus_night": {
+        "pearson_r": -0.0972,
+        "pearson_p": 0.1383174060388399,
+        "spearman_rho": -0.0486,
+        "spearman_p": 0.45976173416969024
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.085,
+        "pearson_p": 0.19527203673453963,
+        "spearman_rho": 0.0591,
+        "spearman_p": 0.3680652828953077
+      },
+      "yr_2012_2023": {
+        "pearson_r": -0.0151,
+        "pearson_p": 0.818593186550486,
+        "spearman_rho": -0.063,
+        "spearman_p": 0.3374832425343295
+      }
+    },
+    "c_large_water_frac": {
+      "all_2001_2023": {
+        "pearson_r": 0.0442,
+        "pearson_p": 0.501214370008384,
+        "spearman_rho": 0.0018,
+        "spearman_p": 0.9777576010053111
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.0481,
+        "pearson_p": 0.4642994617544652,
+        "spearman_rho": -0.0032,
+        "spearman_p": 0.961272094991682
+      },
+      "ef2_plus": {
+        "pearson_r": 0.0353,
+        "pearson_p": 0.5908844804648831,
+        "spearman_rho": -0.0075,
+        "spearman_p": 0.9093997583054597
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.0543,
+        "pearson_p": 0.4079498909100855,
+        "spearman_rho": -0.0075,
+        "spearman_p": 0.9087332657886302
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.0471,
+        "pearson_p": 0.47326910746339396,
+        "spearman_rho": 0.0291,
+        "spearman_p": 0.6583272436667875
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.0484,
+        "pearson_p": 0.4613981616974022,
+        "spearman_rho": -0.0263,
+        "spearman_p": 0.6891528084535783
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.07,
+        "pearson_p": 0.2860248420780128,
+        "spearman_rho": 0.0577,
+        "spearman_p": 0.3793305599527698
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.0806,
+        "pearson_p": 0.21948939079991991,
+        "spearman_rho": 0.0384,
+        "spearman_p": 0.5593892687442695
+      },
+      "ef2_plus_night": {
+        "pearson_r": -0.0949,
+        "pearson_p": 0.14804482488946608,
+        "spearman_rho": -0.051,
+        "spearman_p": 0.43784079917777213
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.081,
+        "pearson_p": 0.21674941417281576,
+        "spearman_rho": 0.0399,
+        "spearman_p": 0.5435552856999742
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.0075,
+        "pearson_p": 0.9088453518870045,
+        "spearman_rho": -0.0588,
+        "spearman_p": 0.37044968814189866
+      }
+    },
+    "c_dist_large_water_km": {
+      "all_2001_2023": {
+        "pearson_r": 0.069,
+        "pearson_p": 0.29348419524183483,
+        "spearman_rho": 0.0229,
+        "spearman_p": 0.7278530700637194
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.0631,
+        "pearson_p": 0.33677972750342383,
+        "spearman_rho": 0.0308,
+        "spearman_p": 0.6387206003372166
+      },
+      "ef2_plus": {
+        "pearson_r": 0.0434,
+        "pearson_p": 0.5091075838697321,
+        "spearman_rho": 0.0285,
+        "spearman_p": 0.6648192012538362
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.0197,
+        "pearson_p": 0.7644476892154543,
+        "spearman_rho": -0.0061,
+        "spearman_p": 0.9266022599035674
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.083,
+        "pearson_p": 0.2059235734766617,
+        "spearman_rho": 0.0576,
+        "spearman_p": 0.38032270580954436
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.0283,
+        "pearson_p": 0.6667201215430891,
+        "spearman_rho": 0.0146,
+        "spearman_p": 0.8247079921143708
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.073,
+        "pearson_p": 0.2662680437683561,
+        "spearman_rho": 0.0526,
+        "spearman_p": 0.4227823161283375
+      },
+      "ef2_plus_day": {
+        "pearson_r": -0.0001,
+        "pearson_p": 0.9986845121598203,
+        "spearman_rho": -0.0212,
+        "spearman_p": 0.7474885222220038
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.0794,
+        "pearson_p": 0.22649898532882942,
+        "spearman_rho": 0.0771,
+        "spearman_p": 0.2400708335239176
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.0166,
+        "pearson_p": 0.8004834172868788,
+        "spearman_rho": -0.0346,
+        "spearman_p": 0.5982592517474632
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.0895,
+        "pearson_p": 0.17235819895856916,
+        "spearman_rho": 0.0781,
+        "spearman_p": 0.2342611453115464
+      }
+    },
+    "c_log_dist_large_water": {
+      "all_2001_2023": {
+        "pearson_r": 0.0502,
+        "pearson_p": 0.4448131258755561,
+        "spearman_rho": 0.0301,
+        "spearman_p": 0.6470996236326418
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.0531,
+        "pearson_p": 0.4185383168825818,
+        "spearman_rho": 0.0364,
+        "spearman_p": 0.5794378958308176
+      },
+      "ef2_plus": {
+        "pearson_r": -0.0071,
+        "pearson_p": 0.9133880837985829,
+        "spearman_rho": 0.0189,
+        "spearman_p": 0.7739042137218847
+      },
+      "daytime_12_24z": {
+        "pearson_r": -0.0043,
+        "pearson_p": 0.9474660079236782,
+        "spearman_rho": 0.0059,
+        "spearman_p": 0.9281874971263461
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.0688,
+        "pearson_p": 0.2948537584416537,
+        "spearman_rho": 0.0493,
+        "spearman_p": 0.45336459728545125
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.0063,
+        "pearson_p": 0.9238412375543827,
+        "spearman_rho": 0.0285,
+        "spearman_p": 0.6650160068556485
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.0714,
+        "pearson_p": 0.27668188744002725,
+        "spearman_rho": 0.0396,
+        "spearman_p": 0.5469017402068989
+      },
+      "ef2_plus_day": {
+        "pearson_r": -0.031,
+        "pearson_p": 0.6374423773582116,
+        "spearman_rho": -0.035,
+        "spearman_p": 0.5937403343094483
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.048,
+        "pearson_p": 0.46528814345100783,
+        "spearman_rho": 0.0635,
+        "spearman_p": 0.333502793228201
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.0043,
+        "pearson_p": 0.9475273356341444,
+        "spearman_rho": -0.0219,
+        "spearman_p": 0.7385207373306588
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.07,
+        "pearson_p": 0.2862590540177845,
+        "spearman_rho": 0.0859,
+        "spearman_p": 0.19015986294033255
+      }
+    },
+    "c_water_edge_density": {
+      "all_2001_2023": {
+        "pearson_r": -0.0782,
+        "pearson_p": 0.2333896017062815,
+        "spearman_rho": -0.0087,
+        "spearman_p": 0.8951356192578258
+      },
+      "ef0_ef1": {
+        "pearson_r": -0.0777,
+        "pearson_p": 0.23638699739399893,
+        "spearman_rho": -0.033,
+        "spearman_p": 0.6156149464430719
+      },
+      "ef2_plus": {
+        "pearson_r": 0.0138,
+        "pearson_p": 0.8334767991611419,
+        "spearman_rho": 0.05,
+        "spearman_p": 0.44607978621217675
+      },
+      "daytime_12_24z": {
+        "pearson_r": -0.0242,
+        "pearson_p": 0.7123099184833551,
+        "spearman_rho": 0.0031,
+        "spearman_p": 0.9622487927225795
+      },
+      "nighttime_00_12z": {
+        "pearson_r": -0.0783,
+        "pearson_p": 0.23301297207060687,
+        "spearman_rho": -0.011,
+        "spearman_p": 0.867542415722079
+      },
+      "ef0_ef1_day": {
+        "pearson_r": -0.0337,
+        "pearson_p": 0.6083931552772792,
+        "spearman_rho": -0.0359,
+        "spearman_p": 0.585219989991361
+      },
+      "ef0_ef1_night": {
+        "pearson_r": -0.0738,
+        "pearson_p": 0.26058039706538894,
+        "spearman_rho": -0.0008,
+        "spearman_p": 0.9902164215277316
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.0305,
+        "pearson_p": 0.6429355293502117,
+        "spearman_rho": 0.0927,
+        "spearman_p": 0.15741245361730485
+      },
+      "ef2_plus_night": {
+        "pearson_r": -0.0432,
+        "pearson_p": 0.5104308501488165,
+        "spearman_rho": -0.0294,
+        "spearman_p": 0.6545348578884123
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.0074,
+        "pearson_p": 0.9106391070496392,
+        "spearman_rho": 0.0413,
+        "spearman_p": 0.5292342839699189
+      },
+      "yr_2012_2023": {
+        "pearson_r": -0.1383,
+        "pearson_p": 0.034457525452926456,
+        "spearman_rho": -0.0876,
+        "spearman_p": 0.18164676071166438
+      }
+    },
+    "c_upstream_water_SW120": {
+      "all_2001_2023": {
+        "pearson_r": -0.1121,
+        "pearson_p": 0.08698062780759167,
+        "spearman_rho": -0.1556,
+        "spearman_p": 0.01723856289861416
+      },
+      "ef0_ef1": {
+        "pearson_r": -0.082,
+        "pearson_p": 0.21129525502873078,
+        "spearman_rho": -0.1148,
+        "spearman_p": 0.07967122326485482
+      },
+      "ef2_plus": {
+        "pearson_r": -0.1995,
+        "pearson_p": 0.002167614138864867,
+        "spearman_rho": -0.2002,
+        "spearman_p": 0.0020847890266770925
+      },
+      "daytime_12_24z": {
+        "pearson_r": -0.1192,
+        "pearson_p": 0.06863292460267355,
+        "spearman_rho": -0.1678,
+        "spearman_p": 0.010120387718831265
+      },
+      "nighttime_00_12z": {
+        "pearson_r": -0.0752,
+        "pearson_p": 0.2519761019406946,
+        "spearman_rho": -0.1072,
+        "spearman_p": 0.10200707566302328
+      },
+      "ef0_ef1_day": {
+        "pearson_r": -0.094,
+        "pearson_p": 0.15179274623864292,
+        "spearman_rho": -0.1387,
+        "spearman_p": 0.033896545310257216
+      },
+      "ef0_ef1_night": {
+        "pearson_r": -0.0326,
+        "pearson_p": 0.6202170465999466,
+        "spearman_rho": -0.0824,
+        "spearman_p": 0.20937728705947134
+      },
+      "ef2_plus_day": {
+        "pearson_r": -0.1487,
+        "pearson_p": 0.022905650501141635,
+        "spearman_rho": -0.1607,
+        "spearman_p": 0.013833919246698688
+      },
+      "ef2_plus_night": {
+        "pearson_r": -0.1757,
+        "pearson_p": 0.0070421025089044565,
+        "spearman_rho": -0.1613,
+        "spearman_p": 0.013501203248092845
+      },
+      "yr_2001_2011": {
+        "pearson_r": -0.0778,
+        "pearson_p": 0.23570537631585664,
+        "spearman_rho": -0.0884,
+        "spearman_p": 0.17791671889409236
+      },
+      "yr_2012_2023": {
+        "pearson_r": -0.1061,
+        "pearson_p": 0.10547894615525792,
+        "spearman_rho": -0.1767,
+        "spearman_p": 0.0067454693572049215
+      }
+    },
+    "c_upstream_imp_SW120": {
+      "all_2001_2023": {
+        "pearson_r": -0.0037,
+        "pearson_p": 0.9546540261644357,
+        "spearman_rho": -0.0256,
+        "spearman_p": 0.6963494446259135
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.0171,
+        "pearson_p": 0.7949025483918838,
+        "spearman_rho": -0.0015,
+        "spearman_p": 0.981678962698176
+      },
+      "ef2_plus": {
+        "pearson_r": -0.0636,
+        "pearson_p": 0.3327587154692502,
+        "spearman_rho": -0.0645,
+        "spearman_p": 0.32599153435857264
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.0037,
+        "pearson_p": 0.9549553629509567,
+        "spearman_rho": -0.012,
+        "spearman_p": 0.8549887880202245
+      },
+      "nighttime_00_12z": {
+        "pearson_r": -0.0238,
+        "pearson_p": 0.7174890776589464,
+        "spearman_rho": -0.0296,
+        "spearman_p": 0.6525700054516419
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.0259,
+        "pearson_p": 0.6939943844637477,
+        "spearman_rho": 0.0184,
+        "spearman_p": 0.7798694058905705
+      },
+      "ef0_ef1_night": {
+        "pearson_r": -0.0127,
+        "pearson_p": 0.8470180465071109,
+        "spearman_rho": -0.0392,
+        "spearman_p": 0.5507154896001928
+      },
+      "ef2_plus_day": {
+        "pearson_r": -0.0961,
+        "pearson_p": 0.1429237806283216,
+        "spearman_rho": -0.1138,
+        "spearman_p": 0.08234206280994748
+      },
+      "ef2_plus_night": {
+        "pearson_r": -0.0006,
+        "pearson_p": 0.9932300338623389,
+        "spearman_rho": -0.0064,
+        "spearman_p": 0.9221425230463967
+      },
+      "yr_2001_2011": {
+        "pearson_r": -0.0088,
+        "pearson_p": 0.8940053727497416,
+        "spearman_rho": 0.0054,
+        "spearman_p": 0.9340892827252874
+      },
+      "yr_2012_2023": {
+        "pearson_r": -0.0162,
+        "pearson_p": 0.8056261127187687,
+        "spearman_rho": -0.0374,
+        "spearman_p": 0.5689603638211623
+      }
+    },
+    "c_urban_rural_imp_contrast": {
+      "all_2001_2023": {
+        "pearson_r": 0.214,
+        "pearson_p": 0.0009855986299532047,
+        "spearman_rho": 0.136,
+        "spearman_p": 0.0375599207355384
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.2058,
+        "pearson_p": 0.0015532919534230014,
+        "spearman_rho": 0.113,
+        "spearman_p": 0.08462417807341802
+      },
+      "ef2_plus": {
+        "pearson_r": 0.1021,
+        "pearson_p": 0.11938765472184158,
+        "spearman_rho": 0.0666,
+        "spearman_p": 0.31045300364421163
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.1424,
+        "pearson_p": 0.029425466900021915,
+        "spearman_rho": 0.0876,
+        "spearman_p": 0.18189996663266741
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.2255,
+        "pearson_p": 0.0005096018695281285,
+        "spearman_rho": 0.1864,
+        "spearman_p": 0.004212526448578332
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.124,
+        "pearson_p": 0.05816713833294794,
+        "spearman_rho": 0.0832,
+        "spearman_p": 0.20489547763023885
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.2258,
+        "pearson_p": 0.000501091333953166,
+        "spearman_rho": 0.1577,
+        "spearman_p": 0.01577221856086961
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.1139,
+        "pearson_p": 0.08209987095130858,
+        "spearman_rho": 0.0458,
+        "spearman_p": 0.4856939442182661
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.0687,
+        "pearson_p": 0.2955459278068266,
+        "spearman_rho": 0.0826,
+        "spearman_p": 0.20811698579973936
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.2562,
+        "pearson_p": 7.340506108991578e-05,
+        "spearman_rho": 0.1862,
+        "spearman_p": 0.004271238137663182
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.0908,
+        "pearson_p": 0.16634695126299504,
+        "spearman_rho": 0.0573,
+        "spearman_p": 0.38294240589083967
+      }
+    },
+    "c_urban_rural_ng_contrast": {
+      "all_2001_2023": {
+        "pearson_r": 0.2393,
+        "pearson_p": 0.00021964442237459107,
+        "spearman_rho": 0.1606,
+        "spearman_p": 0.013931742656941411
+      },
+      "ef0_ef1": {
+        "pearson_r": 0.2329,
+        "pearson_p": 0.00032654655009260167,
+        "spearman_rho": 0.1442,
+        "spearman_p": 0.027422791887414356
+      },
+      "ef2_plus": {
+        "pearson_r": 0.107,
+        "pearson_p": 0.10257703275449513,
+        "spearman_rho": 0.0654,
+        "spearman_p": 0.31930542519044486
+      },
+      "daytime_12_24z": {
+        "pearson_r": 0.1573,
+        "pearson_p": 0.016050908272675565,
+        "spearman_rho": 0.1216,
+        "spearman_p": 0.06323021521376897
+      },
+      "nighttime_00_12z": {
+        "pearson_r": 0.2504,
+        "pearson_p": 0.00010815501933369713,
+        "spearman_rho": 0.1942,
+        "spearman_p": 0.002846493660185457
+      },
+      "ef0_ef1_day": {
+        "pearson_r": 0.141,
+        "pearson_p": 0.03104133879640068,
+        "spearman_rho": 0.1185,
+        "spearman_p": 0.07041654643161926
+      },
+      "ef0_ef1_night": {
+        "pearson_r": 0.2522,
+        "pearson_p": 9.629651097783798e-05,
+        "spearman_rho": 0.1677,
+        "spearman_p": 0.010172423004811101
+      },
+      "ef2_plus_day": {
+        "pearson_r": 0.1172,
+        "pearson_p": 0.07355751439456186,
+        "spearman_rho": 0.0545,
+        "spearman_p": 0.4062919440194239
+      },
+      "ef2_plus_night": {
+        "pearson_r": 0.0698,
+        "pearson_p": 0.2874931472636715,
+        "spearman_rho": 0.0712,
+        "spearman_p": 0.2782045766673969
+      },
+      "yr_2001_2011": {
+        "pearson_r": 0.2678,
+        "pearson_p": 3.317004577174123e-05,
+        "spearman_rho": 0.2059,
+        "spearman_p": 0.001537806877624373
+      },
+      "yr_2012_2023": {
+        "pearson_r": 0.1188,
+        "pearson_p": 0.06973791229316678,
+        "spearman_rho": 0.077,
+        "spearman_p": 0.2405580545087131
+      }
+    }
+  },
+  "ef01_vs_ef2_diff_summary": [
+    {
+      "feature": "c_imp21_mean",
+      "r_all": 0.2671,
+      "r_ef01": 0.2624,
+      "p_ef01": 1.628221777794649e-05,
+      "r_ef2": 0.1476,
+      "p_ef2": 0.016579864226944553,
+      "r_day": 0.2013,
+      "r_night": 0.2724,
+      "r_ef01_int": 0.2572,
+      "r_ef2_int": 0.1447,
+      "ef2_to_ef01_ratio": 0.562
+    },
+    {
+      "feature": "c_imp21_p90",
+      "r_all": 0.2065,
+      "r_ef01": 0.2009,
+      "p_ef01": 0.0010510019754270453,
+      "r_ef2": 0.1224,
+      "p_ef2": 0.047385602258435223,
+      "r_day": 0.1445,
+      "r_night": 0.2224,
+      "r_ef01_int": 0.191,
+      "r_ef2_int": 0.1035,
+      "ef2_to_ef01_ratio": 0.609
+    },
+    {
+      "feature": "c_imp21_p99",
+      "r_all": 0.3162,
+      "r_ef01": 0.3215,
+      "p_ef01": 9.764704324446481e-08,
+      "r_ef2": 0.1452,
+      "p_ef2": 0.01844533383152633,
+      "r_day": 0.2711,
+      "r_night": 0.2884,
+      "r_ef01_int": 0.3405,
+      "r_ef2_int": 0.1658,
+      "ef2_to_ef01_ratio": 0.452
+    },
+    {
+      "feature": "c_imp21_gt20_frac",
+      "r_all": 0.2728,
+      "r_ef01": 0.269,
+      "p_ef01": 9.728623832098603e-06,
+      "r_ef2": 0.1474,
+      "p_ef2": 0.016759746954002015,
+      "r_day": 0.2072,
+      "r_night": 0.2775,
+      "r_ef01_int": 0.2631,
+      "r_ef2_int": 0.1436,
+      "ef2_to_ef01_ratio": 0.548
+    },
+    {
+      "feature": "c_imp21_gt50_frac",
+      "r_all": 0.2316,
+      "r_ef01": 0.2272,
+      "p_ef01": 0.00020282892236737524,
+      "r_ef2": 0.1257,
+      "p_ef2": 0.04161697725219819,
+      "r_day": 0.1704,
+      "r_night": 0.2416,
+      "r_ef01_int": 0.2305,
+      "r_ef2_int": 0.1338,
+      "ef2_to_ef01_ratio": 0.553
+    },
+    {
+      "feature": "c_imp_growth_11_21",
+      "r_all": 0.2876,
+      "r_ef01": 0.2922,
+      "p_ef01": 1.4243101457349194e-06,
+      "r_ef2": 0.1306,
+      "p_ef2": 0.03422171906957319,
+      "r_day": 0.213,
+      "r_night": 0.2878,
+      "r_ef01_int": 0.2928,
+      "r_ef2_int": 0.125,
+      "ef2_to_ef01_ratio": 0.447
+    },
+    {
+      "feature": "c_imp_growth_01_21",
+      "r_all": 0.2865,
+      "r_ef01": 0.2868,
+      "p_ef01": 2.2593383014332616e-06,
+      "r_ef2": 0.1431,
+      "p_ef2": 0.02024279516601561,
+      "r_day": 0.2093,
+      "r_night": 0.2974,
+      "r_ef01_int": 0.2891,
+      "r_ef2_int": 0.1436,
+      "ef2_to_ef01_ratio": 0.499
+    },
+    {
+      "feature": "c_dev_open_low_frac",
+      "r_all": 0.3595,
+      "r_ef01": 0.3557,
+      "p_ef01": 2.909898116128221e-09,
+      "r_ef2": 0.2019,
+      "p_ef2": 0.0009949773948683125,
+      "r_day": 0.2748,
+      "r_night": 0.3508,
+      "r_ef01_int": 0.3332,
+      "r_ef2_int": 0.1718,
+      "ef2_to_ef01_ratio": 0.568
+    },
+    {
+      "feature": "c_dev_med_high_frac",
+      "r_all": 0.2316,
+      "r_ef01": 0.2272,
+      "p_ef01": 0.00020282892236737524,
+      "r_ef2": 0.1257,
+      "p_ef2": 0.04161697725219819,
+      "r_day": 0.1704,
+      "r_night": 0.2416,
+      "r_ef01_int": 0.2305,
+      "r_ef2_int": 0.1338,
+      "ef2_to_ef01_ratio": 0.553
+    },
+    {
+      "feature": "c_non_green_frac",
+      "r_all": 0.3128,
+      "r_ef01": 0.3095,
+      "p_ef01": 3.0317437264487404e-07,
+      "r_ef2": 0.1735,
+      "p_ef2": 0.004782859386462627,
+      "r_day": 0.2346,
+      "r_night": 0.3142,
+      "r_ef01_int": 0.2989,
+      "r_ef2_int": 0.1612,
+      "ef2_to_ef01_ratio": 0.561
+    },
+    {
+      "feature": "c_forest_green_frac",
+      "r_all": 0.0233,
+      "r_ef01": 0.0006,
+      "p_ef01": 0.9920822793867403,
+      "r_ef2": 0.0992,
+      "p_ef2": 0.10862865337237768,
+      "r_day": 0.0322,
+      "r_night": 0.0044,
+      "r_ef01_int": -0.1328,
+      "r_ef2_int": -0.0036,
+      "ef2_to_ef01_ratio": null
+    },
+    {
+      "feature": "c_cropland_frac",
+      "r_all": -0.1838,
+      "r_ef01": -0.1764,
+      "p_ef01": 0.004100405467259052,
+      "r_ef2": -0.1141,
+      "p_ef2": 0.06470759107573364,
+      "r_day": -0.1611,
+      "r_night": -0.162,
+      "r_ef01_int": -0.0621,
+      "r_ef2_int": -0.0651,
+      "ef2_to_ef01_ratio": 0.647
+    },
+    {
+      "feature": "c_water_nlcd_frac",
+      "r_all": -0.1781,
+      "r_ef01": -0.1469,
+      "p_ef01": 0.017161148825428203,
+      "r_ef2": -0.2113,
+      "p_ef2": 0.0005622175588526404,
+      "r_day": -0.1632,
+      "r_night": -0.129,
+      "r_ef01_int": 0.0377,
+      "r_ef2_int": 0.043,
+      "ef2_to_ef01_ratio": 1.438
+    },
+    {
+      "feature": "c_large_water_frac",
+      "r_all": -0.1723,
+      "r_ef01": -0.1408,
+      "p_ef01": 0.022380841873410825,
+      "r_ef2": -0.2124,
+      "p_ef2": 0.0005255175205069977,
+      "r_day": -0.1614,
+      "r_night": -0.1211,
+      "r_ef01_int": 0.0481,
+      "r_ef2_int": 0.0353,
+      "ef2_to_ef01_ratio": 1.509
+    },
+    {
+      "feature": "c_dist_large_water_km",
+      "r_all": 0.1446,
+      "r_ef01": 0.1335,
+      "p_ef01": 0.03049075840491599,
+      "r_ef2": 0.1268,
+      "p_ef2": 0.0399609249126091,
+      "r_day": 0.0912,
+      "r_night": 0.1512,
+      "r_ef01_int": 0.0631,
+      "r_ef2_int": 0.0434,
+      "ef2_to_ef01_ratio": 0.95
+    },
+    {
+      "feature": "c_log_dist_large_water",
+      "r_all": 0.1505,
+      "r_ef01": 0.1371,
+      "p_ef01": 0.026159531851663052,
+      "r_ef2": 0.1236,
+      "p_ef2": 0.045134020955366914,
+      "r_day": 0.1032,
+      "r_night": 0.1447,
+      "r_ef01_int": 0.0531,
+      "r_ef2_int": -0.0071,
+      "ef2_to_ef01_ratio": 0.902
+    },
+    {
+      "feature": "c_water_edge_density",
+      "r_all": -0.2234,
+      "r_ef01": -0.2107,
+      "p_ef01": 0.0005840327847064859,
+      "r_ef2": -0.1284,
+      "p_ef2": 0.03741875838546385,
+      "r_day": -0.1716,
+      "r_night": -0.1861,
+      "r_ef01_int": -0.0777,
+      "r_ef2_int": 0.0138,
+      "ef2_to_ef01_ratio": 0.609
+    },
+    {
+      "feature": "c_upstream_water_SW120",
+      "r_all": -0.147,
+      "r_ef01": -0.1107,
+      "p_ef01": 0.07297108654683077,
+      "r_ef2": -0.2673,
+      "p_ef2": 1.1066993940181501e-05,
+      "r_day": -0.1473,
+      "r_night": -0.1139,
+      "r_ef01_int": -0.082,
+      "r_ef2_int": -0.1995,
+      "ef2_to_ef01_ratio": 2.415
+    },
+    {
+      "feature": "c_upstream_imp_SW120",
+      "r_all": -0.0789,
+      "r_ef01": -0.0492,
+      "p_ef01": 0.4270459981010077,
+      "r_ef2": -0.1233,
+      "p_ef2": 0.04582874633860392,
+      "r_day": -0.055,
+      "r_night": -0.1109,
+      "r_ef01_int": 0.0171,
+      "r_ef2_int": -0.0636,
+      "ef2_to_ef01_ratio": null
+    },
+    {
+      "feature": "c_urban_rural_imp_contrast",
+      "r_all": 0.2565,
+      "r_ef01": 0.2471,
+      "p_ef01": 5.1057507405086917e-05,
+      "r_ef2": 0.1436,
+      "p_ef2": 0.01984321933721306,
+      "r_day": 0.1889,
+      "r_night": 0.2573,
+      "r_ef01_int": 0.2058,
+      "r_ef2_int": 0.1021,
+      "ef2_to_ef01_ratio": 0.581
+    },
+    {
+      "feature": "c_urban_rural_ng_contrast",
+      "r_all": 0.2874,
+      "r_ef01": 0.278,
+      "p_ef01": 4.707230562792786e-06,
+      "r_ef2": 0.161,
+      "p_ef2": 0.008889015505502017,
+      "r_day": 0.2145,
+      "r_night": 0.28,
+      "r_ef01_int": 0.2329,
+      "r_ef2_int": 0.107,
+      "ef2_to_ef01_ratio": 0.579
+    }
+  ],
+  "ef2_share_vs_nlcd_cells_ge5": {
+    "c_imp21_mean": {
+      "pearson_r": -0.0036,
+      "pearson_p": 0.9563178809613203,
+      "spearman_rho": -0.0292,
+      "spearman_p": 0.6563475102180368
+    },
+    "c_imp21_p90": {
+      "pearson_r": 0.0116,
+      "pearson_p": 0.8603940705685114,
+      "spearman_rho": -0.0259,
+      "spearman_p": 0.6930002140166129
+    },
+    "c_imp21_p99": {
+      "pearson_r": -0.0521,
+      "pearson_p": 0.4275086858888647,
+      "spearman_rho": -0.05,
+      "spearman_p": 0.44610535021970543
+    },
+    "c_imp21_gt20_frac": {
+      "pearson_r": -0.0104,
+      "pearson_p": 0.8740711881479567,
+      "spearman_rho": -0.0287,
+      "spearman_p": 0.6617561482485708
+    },
+    "c_imp21_gt50_frac": {
+      "pearson_r": 0.0007,
+      "pearson_p": 0.9913535909722319,
+      "spearman_rho": -0.0393,
+      "spearman_p": 0.5497536954707104
+    },
+    "c_imp_growth_11_21": {
+      "pearson_r": -0.0576,
+      "pearson_p": 0.38032019684502855,
+      "spearman_rho": -0.0399,
+      "spearman_p": 0.5434322387313767
+    },
+    "c_imp_growth_01_21": {
+      "pearson_r": -0.0344,
+      "pearson_p": 0.6007672738463277,
+      "spearman_rho": -0.0298,
+      "spearman_p": 0.6506896942478465
+    },
+    "c_dev_open_low_frac": {
+      "pearson_r": -0.0173,
+      "pearson_p": 0.7918863869935824,
+      "spearman_rho": -0.0279,
+      "spearman_p": 0.6712738487119488
+    },
+    "c_dev_med_high_frac": {
+      "pearson_r": 0.0007,
+      "pearson_p": 0.9913535909722319,
+      "spearman_rho": -0.0393,
+      "spearman_p": 0.5497536954707104
+    },
+    "c_non_green_frac": {
+      "pearson_r": -0.0126,
+      "pearson_p": 0.8484811917712878,
+      "spearman_rho": -0.0405,
+      "spearman_p": 0.5373916287435191
+    },
+    "c_forest_green_frac": {
+      "pearson_r": 0.0846,
+      "pearson_p": 0.19704150955160607,
+      "spearman_rho": 0.0929,
+      "spearman_p": 0.1564626505974243
+    },
+    "c_cropland_frac": {
+      "pearson_r": 0.0156,
+      "pearson_p": 0.8120585858358983,
+      "spearman_rho": 0.0359,
+      "spearman_p": 0.5852101839589791
+    },
+    "c_water_nlcd_frac": {
+      "pearson_r": -0.1317,
+      "pearson_p": 0.04420218049714371,
+      "spearman_rho": -0.0568,
+      "spearman_p": 0.3869277663074858
+    },
+    "c_large_water_frac": {
+      "pearson_r": -0.1374,
+      "pearson_p": 0.035691996524185074,
+      "spearman_rho": -0.0777,
+      "spearman_p": 0.23668530271974533
+    },
+    "c_dist_large_water_km": {
+      "pearson_r": 0.0571,
+      "pearson_p": 0.38416403290088774,
+      "spearman_rho": 0.0345,
+      "spearman_p": 0.599468232623024
+    },
+    "c_log_dist_large_water": {
+      "pearson_r": 0.0725,
+      "pearson_p": 0.26928209269281445,
+      "spearman_rho": 0.0441,
+      "spearman_p": 0.5018662902662214
+    },
+    "c_water_edge_density": {
+      "pearson_r": -0.0318,
+      "pearson_p": 0.6289392700098235,
+      "spearman_rho": 0.0325,
+      "spearman_p": 0.6205692130787513
+    },
+    "c_upstream_water_SW120": {
+      "pearson_r": -0.1798,
+      "pearson_p": 0.005810238370685371,
+      "spearman_rho": -0.1888,
+      "spearman_p": 0.0037413985916100283
+    },
+    "c_upstream_imp_SW120": {
+      "pearson_r": -0.0542,
+      "pearson_p": 0.409356331304593,
+      "spearman_rho": -0.0673,
+      "spearman_p": 0.3055812137253289
+    },
+    "c_urban_rural_imp_contrast": {
+      "pearson_r": 0.0297,
+      "pearson_p": 0.6516990232702148,
+      "spearman_rho": 0.0296,
+      "spearman_p": 0.6528167667390833
+    },
+    "c_urban_rural_ng_contrast": {
+      "pearson_r": 0.0222,
+      "pearson_p": 0.7353334023450259,
+      "spearman_rho": 0.0138,
+      "spearman_p": 0.8338294898226095
+    }
+  }
+}
