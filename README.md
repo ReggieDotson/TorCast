@@ -1,5 +1,7 @@
 # TorCast
 
+> **Live Interactive Heatmap & Demo:** [**vectorworx.io/torcast**](https://vectorworx.io/torcast) (MLOps overview & March 15, 2025 outbreak demo) · [**vectorworx.io/torcast/live**](https://vectorworx.io/torcast/live) (Live 30-minute MS/AL/TN nowcast)
+
 **Open-source probabilistic tornado nowcasting (1–6 hr and 1–2 hr) trained entirely on public NOAA weather, radar, satellite, and terrain data.**
 
 > **⚠️ Experimental Research Disclaimer — Not an Official Warning System**  
