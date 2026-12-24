@@ -80,6 +80,16 @@ To pull live public ASOS observations, NWS warning metadata, and AWS S3 object m
 python scripts/live_nowcast.py --time 2025-03-15T21:00Z --output-dir outputs/live_sample --dry-run
 ```
 
+### 3b. Run the 30-minute live nowcast
+Install the live extras, then score the latest available UTC hour from public NOAA/IEM/AWS feeds:
+
+```bash
+pip install -r requirements-live.txt
+python scripts/run_live_inference.py --output-dir /tmp/torcast-live
+```
+
+This writes `latest.json` (263 MS/AL/TN cells) and `latest-heatmap.png`. The GitHub Actions workflow `.github/workflows/live-nowcast.yml` repeats that job every 30 minutes and publishes both files to the orphan `live-data` branch.
+
 ### 4. Use TorCast in Python
 ```python
 import pandas as pd
@@ -124,6 +134,7 @@ TorCast/
 ├── LICENSE-WEIGHTS.md                 # CC-BY-4.0 (trained weights, static tables, docs)
 ├── pyproject.toml                     # Installable Python package (torcast)
 ├── requirements.txt
+├── requirements-live.txt
 ├── models/
 │   ├── torcast_1_6h_p4_4.joblib       # Frozen 1–6 hr champion (P4_4, 622 features, 7.2 MB)
 │   ├── torcast_1_2h_p4_0.joblib       # Frozen 1–2 hr champion (P4_0, 577 features, 10.6 MB)
@@ -131,7 +142,8 @@ TorCast/
 ├── src/torcast/                       # Inference, calibration, grid helpers, live feed client
 ├── scripts/
 │   ├── predict.py                     # Offline inference & parity verification CLI
-│   └── live_nowcast.py                # Live public NOAA feed check & manifest puller
+│   ├── live_nowcast.py                # Live public NOAA feed check & manifest puller
+│   └── run_live_inference.py          # 30-minute live NOAA nowcast runner
 ├── data/static/                       # 263-cell grid, terrain, NLCD, station/HRRR lookups, ≤2021 priors
 ├── examples/                          # Real 2-hour sample fixture + reference predictions
 ├── docs/
