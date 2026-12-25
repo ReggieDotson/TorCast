@@ -11,7 +11,7 @@
 
 ---
 
-## Plain-English Executive Summary: What TorCast Is & What It Achieves
+## What TorCast Is & What It Achieves
 
 ### What Problem Does TorCast Solve?
 Tornadoes are notoriously rare and hard to pinpoint ahead of time. TorCast takes a map of **Mississippi, Alabama, and Tennessee** divided into **263 equal-size grid squares** (each 40 km × 40 km, or roughly 25 miles × 25 miles). Every hour, it reads publicly available weather data — surface stations, high-resolution computer weather analyses (HRRR), lightning flashes seen from space (GOES-16/19), Doppler radar rotation tracks (MRMS), active NWS warning polygons, and local terrain/water maps — and outputs a **calibrated tornado probability** for every square over the next **1–2 hours** and **1–6 hours**.
