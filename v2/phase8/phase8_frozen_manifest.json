@@ -1,0 +1,138 @@
+{
+  "protocol": "TorCast v2 Phase 8 \u2014 Strictly Causal Marginal-Day Base-Rate & Regime Calibration",
+  "fit_cohort": "STRICTLY_TIER1_2017_2023_54d_ZERO_TIER2_TIER3",
+  "frozen_winfr14_coefs": {
+    "features": [
+      "logit(p_tab_raw)",
+      "logit_sp_cnn",
+      "log1p(100 * w_fr14_past1h)"
+    ],
+    "w_tab": 0.640212,
+    "w_sp": 0.323411,
+    "w_lfr14": 0.094428,
+    "intercept": 0.028937,
+    "C": 0.5,
+    "lookback_s": 3600,
+    "ewma_halflife_s": 270
+  },
+  "loyo_winfr14_coefs": {
+    "2017": {
+      "w_tab": 0.65026,
+      "w_sp": 0.31082,
+      "w_lfr14": 0.06495,
+      "intercept": 0.10044
+    },
+    "2018": {
+      "w_tab": 0.66822,
+      "w_sp": 0.29501,
+      "w_lfr14": 0.115,
+      "intercept": -0.04224
+    },
+    "2019": {
+      "w_tab": 0.61527,
+      "w_sp": 0.32785,
+      "w_lfr14": 0.10612,
+      "intercept": -0.04763
+    },
+    "2020": {
+      "w_tab": 0.62876,
+      "w_sp": 0.34907,
+      "w_lfr14": 0.08293,
+      "intercept": 0.06394
+    },
+    "2021": {
+      "w_tab": 0.64722,
+      "w_sp": 0.31079,
+      "w_lfr14": 0.11046,
+      "intercept": -0.0689
+    },
+    "2022": {
+      "w_tab": 0.65572,
+      "w_sp": 0.3262,
+      "w_lfr14": 0.09921,
+      "intercept": 0.14198
+    },
+    "2023": {
+      "w_tab": 0.60263,
+      "w_sp": 0.34587,
+      "w_lfr14": 0.11307,
+      "intercept": -0.03701
+    }
+  },
+  "policies": {
+    "P8A_WinFr14_Uncon": {
+      "stream": "p_winfr_ewma",
+      "uniform_cfg": [
+        0.15,
+        0.13,
+        0.38,
+        2
+      ]
+    },
+    "P7D_Regime_Bal": {
+      "stream": "p_fus_ewma",
+      "gate": "w_fr14_1h >= 0.02",
+      "cfg_hi": [
+        0.14,
+        0.11,
+        0.36,
+        2
+      ],
+      "cfg_lo": [
+        0.2,
+        0.17,
+        0.42,
+        2
+      ]
+    },
+    "P8B_Regime_Bal": {
+      "stream": "p_winfr_ewma",
+      "gate": "w_fr14_1h >= 0.02",
+      "cfg_hi": [
+        0.14,
+        0.11,
+        0.36,
+        2
+      ],
+      "cfg_lo": [
+        0.2,
+        0.17,
+        0.42,
+        2
+      ]
+    },
+    "P8C_Regime_SafeV": {
+      "stream": "p_winfr_ewma",
+      "gate": "(w_fr14_1h >= 0.02) | (h_stp_max >= 1.5)",
+      "cfg_hi": [
+        0.14,
+        0.11,
+        0.36,
+        2
+      ],
+      "cfg_lo": [
+        0.22,
+        0.18,
+        0.38,
+        3
+      ]
+    },
+    "P8D_Regime_Strict": {
+      "stream": "p_winfr_ewma",
+      "gate": "w_fr14_1h >= 0.03",
+      "cfg_hi": [
+        0.14,
+        0.11,
+        0.36,
+        2
+      ],
+      "cfg_lo": [
+        0.24,
+        0.2,
+        0.4,
+        3
+      ]
+    }
+  },
+  "tier3_status": "NOW_SEEN_DIAGNOSTIC_REFERENCE_UNLOCKED_PHASE_7E"
+}

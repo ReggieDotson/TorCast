@@ -7,10 +7,13 @@
 TorCast ships as two complementary research products:
 
 - **TorCast v1 — Live 30-Minute Operational Grid Model.** A frozen 263-cell MS/AL/TN nowcaster that publishes 1–2 hr and 1–6 hr tornado probabilities every 30 minutes. This is the live site above.
-- **TorCast v2 — Storm-Scale NEXRAD Research (Phases 1–7).** A locked 2024–2025 blind-test archive that tracks individual rotating storms and draws warning-scale cones. Full methods, scripts, JSON, and figures are in [`v2/`](v2/README.md). v2 is **not** the live operational feed.
+- **TorCast v2 — Storm-Scale NEXRAD Research (Phases 1–8).** A locked 2024–2025 blind-test archive that tracks individual rotating storms and draws warning-scale cones. Full methods, scripts, JSON, and figures are in [`v2/`](v2/README.md). v2 is **not** the live operational feed.
 
 > **⚠️ Experimental Research Disclaimer — Not an Official Warning System**  
 > TorCast is an independent, open-source research project designed for scientific experimentation and situational awareness. It is **not** an official forecast product and must **never** be used as a substitute for official **NOAA/NWS/SPC** watches, warnings, or emergency management instructions. For life-safety decisions, always rely on [weather.gov](https://www.weather.gov/) and [spc.noaa.gov](https://www.spc.noaa.gov/).
+
+> **📖 PhD-Caliber Research Monograph & Defensive Prior-Art Release (Dec 26, 2026):**  
+> Read [**`docs/TORCAST_DISSERTATION_AND_PRIOR_ART.md`**](docs/TORCAST_DISSERTATION_AND_PRIOR_ART.md) — full Phases 1–8 methods, equations, SHA-256 hashes, **Phase 8 marginal-day calibration** ([`v2/phase8/`](v2/phase8/README.md)), **exact missed-tornado EF/size audit** (**33/33 EF3+ caught**; 97–99% of OOS misses are weak EFU/EF0/EF1), and the **Dual-Model Live Shadow A/B Testing Architecture** (`7D` High-Recall + `P8A` Low-False-Alarm sharing one frozen CNN/tabular backbone). Published freely as prior art under **MIT** (code) and **CC-BY-4.0** (weights, figures, manuscript).
 
 ![TorCast Locked 2024–2025 Blind Test Evaluation](plots/test_2024_2025_evaluation.png)
 

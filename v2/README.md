@@ -1,4 +1,4 @@
-# TorCast v2 — Storm-Scale NEXRAD Research (Phases 1–7)
+# TorCast v2 — Storm-Scale NEXRAD Research (Phases 1–8)
 
 > **Live TorCast v1 heatmap:** [vectorworx.io/torcast](https://vectorworx.io/torcast) · [vectorworx.io/torcast/live](https://vectorworx.io/torcast/live)  
 > TorCast v2 is a **research archive**. The live 30-minute operational product remains **TorCast v1** (263-cell MS/AL/TN grid). v2 is **not** an official warning system.
@@ -7,6 +7,17 @@
 
 ---
 
+## TorCast v2 Phase 8 — Marginal-Day Calibration, Missed-Tornado Size Audit & Dual-Model A/B Architecture (26 December 2026)
+
+Full monograph & enabling defensive prior-art disclosure: [**`../docs/TORCAST_DISSERTATION_AND_PRIOR_ART.md`**](../docs/TORCAST_DISSERTATION_AND_PRIOR_ART.md) · Phase 8 artifacts: [`phase8/`](phase8/README.md).
+
+- **Smooth causal live base-rate prior (`P8A_WinFr14_Uncon`):** Fit strictly on Tier 1 (`w_tab=0.640212, w_sp=0.323411, w_lfr14=0.094428, b=0.028937`). On Tier 2 OOS outbreaks: **CSI_r = 0.4109** vs. NWS Initial **0.3831**, with **statistically significantly lower FAR (52.0% vs. 58.2%, *p* = 0.0340 centered bootstrap)**. On Tier 3 now-seen diagnostic marginal days: **−27.3% warning burden** vs. 7D (*p* = 0.0034), FAR **71.3% → 67.4%**, CSI_r **0.2332 → 0.2444** (vs. NWS Initial **0.3025**). On Combined 58-day OOS (306 tor): **CSI_r = 0.3538 vs. NWS 0.3570** (*p* = 0.9220), FAR **56.7% vs. 60.3%**.
+- **Exact missed-tornado EF & physical size audit:** Both `7D` and `P8A` caught **33/33 (100%) EF3+ tornadoes across Tiers 1–3**. On Combined OOS (306 tor), **88/89 (98.9%)** of `7D` misses and **101/104 (97.1%)** of `P8A` misses are weak EFU/EF0/EF1 (median finalized path **2.70 mi × 150 yd**; 91 prelim 2026 reports excluded from length/width stats).
+- **Dual-Model Live Shadow A/B Testing Architecture:** Both frozen models—**Model A (`7D_Fus_EWMA_Uncon`, High-Recall / Life-Safety)** and **Model B (`P8A_WinFr14_Uncon`, Low-False-Alarm / Marginal-Calibrated)**—will run side-by-side in 2027 live shadow A/B testing sharing the exact same frozen 18-ch Spatial CNN + 162-feature tabular backbone at near-zero extra compute.
+
+![TorCast v2 Phase 8 marginal-day calibration scorecard](phase8/phase8_marginal_calibration.png)
+
+---
 ## TorCast v2 Phase 7A–7E Checkpoint (26 December 2026)
 
 Full study, scripts, hash-locked manifests, frozen weights, and figures: [`phase7/`](phase7/README.md). This checkpoint is published as open-science defensive prior art (MIT code, CC-BY-4.0 weights and documentation).
