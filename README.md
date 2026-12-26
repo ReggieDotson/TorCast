@@ -2,12 +2,47 @@
 
 > **Live Interactive Heatmap & Demo:** [**vectorworx.io/torcast**](https://vectorworx.io/torcast) (MLOps overview & March 15, 2025 outbreak demo) · [**vectorworx.io/torcast/live**](https://vectorworx.io/torcast/live) (Live 30-minute MS/AL/TN nowcast)
 
-**Open-source probabilistic tornado nowcasting (1–6 hr and 1–2 hr) trained entirely on public NOAA weather, radar, satellite, and terrain data.**
+**Open-source probabilistic tornado nowcasting trained entirely on public NOAA weather, radar, satellite, and terrain data.**
+
+TorCast ships as two complementary research products:
+
+- **TorCast v1 — Live 30-Minute Operational Grid Model.** A frozen 263-cell MS/AL/TN nowcaster that publishes 1–2 hr and 1–6 hr tornado probabilities every 30 minutes. This is the live site above.
+- **TorCast v2 — Storm-Scale NEXRAD Research (Phases 1–6).** A locked 2024–2025 blind-test archive that tracks individual rotating storms and draws warning-scale cones. Full methods, scripts, JSON, and figures are in [`v2/`](v2/README.md). v2 is **not** the live operational feed.
 
 > **⚠️ Experimental Research Disclaimer — Not an Official Warning System**  
 > TorCast is an independent, open-source research project designed for scientific experimentation and situational awareness. It is **not** an official forecast product and must **never** be used as a substitute for official **NOAA/NWS/SPC** watches, warnings, or emergency management instructions. For life-safety decisions, always rely on [weather.gov](https://www.weather.gov/) and [spc.noaa.gov](https://www.spc.noaa.gov/).
 
 ![TorCast Locked 2024–2025 Blind Test Evaluation](plots/test_2024_2025_evaluation.png)
+
+---
+
+## TorCast v2 Scorecard vs. Official NWS Tornado Warnings
+
+Plain-English result from the locked 2024–2025 storm-scale blind test (15 days, 205 tornadoes, 30 EF2+, 337 official NWS `TO.W` warnings). Full methodology is in [`v2/README.md`](v2/README.md).
+
+**Where TorCast v2 beat the NWS.** Phase 6 headline cones had a lower false-alarm rate than NWS initial polygons (**56.3%** vs **58.8%**), a much smaller median first cone (**349 km²** vs **1,076 km²**), **22.1%** less warned area-time than the full NWS warning union, and only **174** episodes versus **337** official warnings. Predicted risk also showed **zero urban bias** (NLCD `r = −0.026`, residual `+0.0013`).
+
+**Where we tied.** The Phase 6 fixed-cone ablation scored **0.378 CSI**, a dead tie with NWS initial polygons at **0.378**, with **54.2%** FAR and **17.6 min** median lead.
+
+**Where the NWS still leads.** Official warnings still catch more tornadoes (**87.8%** union POD vs Phase 6 headline **66.3%**), including **30/30** EF2+ events (Phase 6 headline **26/30**). Full NWS union CSI remains higher (**0.456** vs **0.358**), with longer typical lead (**22.0 min**) and fewer false-alarm episodes on the 4 non-tornadic test days (**2** vs **3**).
+
+| System | TD POD | EF2+ POD | FAR | CSI (track) | Lead | Init / union km² | km²-hr | Episodes |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **NWS TO.W Union** | **87.8%** | **30/30** | **51.3%** | **0.456** | **22.0m** | 1,076 / — | 723,752 | 337 |
+| **NWS TO.W Init** | 82.0% | 29/30 | 58.8% | 0.378 | 17.0m | 1,076 / — | 271,478 | 337 |
+| v2 P1 MRMS | 27.3% | 13/30 | 91.1% | 0.072 | 10.5m | 700 / — | 145,200 | 662 |
+| v2 P2 NEXRAD | 56.6% | 22/30 | 70.0% | 0.244 | 17.3m | 492 / 1,236 | 377,288 | 520 |
+| v2 P3 multi-radar | 71.2% | 27/30 | 64.7% | 0.309 | 19.1m | 842 / 1,794 | 508,864 | 516 |
+| v2 P4 fluid + SVS | 62.4% | 22/30 | 58.9% | 0.330 | 16.1m | 496 / 2,060 | 495,404 | 192 |
+| v2 P5 Meta | 63.4% | 24/30 | 59.0% | 0.3315 | 16.1m | 494 / 2,113 | 514,762 | 161 |
+| **v2 P6 Headline** | 66.3% | 26/30 | **56.3%** | **0.358 (0.409)** | 16.3m | **349 / 2,127** | **563,807** | **174** |
+| *v2 P6 FixedCone* | *68.3%* | *27/30* | *54.2%* | *0.378 (0.432)* | *17.6m* | *453 / 2,490* | *647,527* | *168* |
+
+![TorCast v2 Phase 6 vs Official NWS](v2/phase6_loyo_ensemble/plots/v2_phase6_vs_nws_breakthrough.png)
+
+![TorCast v2 Phase 6 outbreak maps](v2/phase6_loyo_ensemble/plots/v2_phase6_outbreak_maps.png)
+
+The live operational product remains **TorCast v1** at [vectorworx.io/torcast/live](https://vectorworx.io/torcast/live).
 
 ---
 
@@ -153,7 +188,8 @@ TorCast/
 │   └── DATA_PROVENANCE.md             # Complete public endpoint, coverage, and gap audit
 ├── metrics/                           # Machine-readable test, validation, inventory & bias JSONs
 ├── plots/                             # Blind test, Phase 4, and Phase 3 evaluation charts
-└── research/                          # Sanitized reproducible Phase 1a–4 & blind-test scripts
+├── research/                          # Sanitized reproducible Phase 1a–4 & blind-test scripts
+└── v2/                                # TorCast v2 Phases 1–6 storm-scale NEXRAD research
 ```
 
 ---
@@ -163,9 +199,10 @@ TorCast/
 - **[Full Scientific Report (`docs/REPORT.md`)](docs/REPORT.md):** Complete methodology, anti-leakage protocol, 5-day block bootstrap tests, outbreak case studies, full feature inventory, and spotter-bias audit.
 - **[Model Card (`MODEL_CARD.md`)](MODEL_CARD.md):** Intended/out-of-scope uses, fairness/reporting bias notes, calibration details, and versioned model specs.
 - **[Data Provenance (`docs/DATA_PROVENANCE.md`)](docs/DATA_PROVENANCE.md):** Every verified NOAA/IEM/AWS/USGS/Copernicus endpoint, temporal coverage, and archive gap.
+- **[TorCast v2 Research Archive (`v2/README.md`)](v2/README.md):** Storm-scale Phases 1–6 methods, locked 2024–2025 NWS benchmark, plots, and per-phase scripts/results.
 
 ## Licensing
 
 - **Source code:** [MIT License](LICENSE) — Copyright © 2026 Reggie Dotson and TorCast Contributors.
-- **Model weights, static feature tables, and documentation:** [CC-BY-4.0](LICENSE-WEIGHTS.md).
+- **Model weights, static feature tables, documentation, and TorCast v2 results/plots:** [CC-BY-4.0](LICENSE-WEIGHTS.md).
 - **Underlying public weather/terrain data:** Public Domain (NOAA/NWS/SPC/IEM/USGS/Natural Earth/Census) and Copernicus Open License (DEM GLO-90, attribution required).

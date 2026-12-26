@@ -17,6 +17,9 @@ secrets/
 
 # Local data caches & outputs
 cache/
+# Keep lightweight TorCast v2 JSON metadata / ablation caches
+!v2/**/cache/
+!v2/**/cache/*.json
 outputs/
 *.grib2
 *.grib2.idx
