@@ -27,7 +27,7 @@ By publishing complete algorithmic details, exact tensor layouts, normalization 
 
 ---
 
-## Plain-English Executive Summary (For Laypersons & Emergency Managers)
+## Executive Summary (For Laypersons & Emergency Managers)
 
 Every year across Mississippi, Alabama, and Tennessee, tornadoes strike rural towns as often as major cities. Official NWS tornado warnings save countless lives, but they carry two persistent operational challenges: (1) large initial warning polygons (**979–1,076 km²** median, roughly 380–415 sq mi) that often alert entire multi-county blocks even when the tornado track is a few hundred yards wide, and (2) uneven human spotter/camera density between metropolitan corridors and rural counties.
 
