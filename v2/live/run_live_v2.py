@@ -48,6 +48,12 @@ from models_ab import (  # noqa: E402
     step_causal_ewma,
 )
 from radar_core import S3_BASE, USER_AGENT, extract_live_volume, list_recent_radar_keys  # noqa: E402
+from communities import (  # noqa: E402
+    enrich_model_feature,
+    enrich_nws_feature,
+    load_gazetteer,
+    prune_episodes,
+)
 
 NWS_ALERTS_URL = "https://api.weather.gov/alerts/active?event=Tornado%20Warning&area=MS,AL,TN"
 CHI = ZoneInfo("America/Chicago")
@@ -119,6 +125,9 @@ def fetch_nws_warnings(timeout: float = 12.0) -> tuple[dict[str, Any], str]:
                     "severity": str(props.get("severity") or "")[:32],
                     "urgency": str(props.get("urgency") or "")[:32],
                     "effective": props.get("effective"),
+                    "onset": props.get("onset"),
+                    "sent": props.get("sent"),
+                    "ends": props.get("ends"),
                     "expires": props.get("expires"),
                     "sender_name": str(props.get("senderName") or "NWS")[:80],
                 },
@@ -361,6 +370,7 @@ def run_pipeline(
     state.setdefault("tracks", {})
     state.setdefault("next_seq", 1)
     state.setdefault("wfr_ring", [])  # list of [ts_utc_s, p_tab_ge_014 (0|1)]
+    state.setdefault("warning_episodes", {})  # per track+model first-issuance continuity
     state.setdefault("ab_shadow_stats", {
         "runs_total": 0,
         "model_a_issuances": 0,
@@ -510,6 +520,22 @@ def run_pipeline(
     state["next_seq"] = next_seq[0]
     state["wfr_ring"] = ring[-2000:]
 
+    # Attach impacted communities, counties, and active timeframes to every warning polygon.
+    communities_status = "ok"
+    try:
+        gaz = load_gazetteer()
+        episodes = state["warning_episodes"] if isinstance(state.get("warning_episodes"), dict) else {}
+        centers = {o["track_id"]: (float(o["lat"]), float(o["lon"])) for o in storm_objects}
+        for feat in polys_a:
+            enrich_model_feature(feat, "model_a", centers.get(feat["properties"].get("track_id")), episodes, gaz, valid_time_utc)
+        for feat in polys_b:
+            enrich_model_feature(feat, "model_b", centers.get(feat["properties"].get("track_id")), episodes, gaz, valid_time_utc)
+        for feat in nws_fc.get("features", []):
+            enrich_nws_feature(feat, gaz)
+        state["warning_episodes"] = prune_episodes(episodes, ref_ts)
+    except Exception as exc:  # never let enrichment break the live feed
+        communities_status = f"unavailable:{type(exc).__name__}"
+
     # Determine domain status
     n_online = sum(1 for r in radar_results if r["status"] in ("online", "replay"))
     n_nws = len(nws_fc["features"])
@@ -542,7 +568,9 @@ def run_pipeline(
     } for r in radar_results]
 
     payload = {
-        "schema_version": "torcast-v2-ab-live-1.0",
+        "schema_version": "torcast-v2-ab-live-1.1",
+        "communities_status": communities_status,
+        "communities_source": "USGS GNIS Populated Places + US Census county boundaries (MS/AL/TN)",
         "generated_at_utc": _utc_iso(now_utc),
         "valid_time_utc": valid_time_utc,
         "valid_time_cst": _cst_label(valid_time_utc),
