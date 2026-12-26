@@ -1,0 +1,10 @@
+# Minimal live 5-minute TorCast v2 Dual-Model A/B dependencies (zero API keys, public NOAA/AWS only)
+--extra-index-url https://download.pytorch.org/whl/cpu
+numpy>=1.26
+scipy>=1.11
+lightgbm>=4.0
+xgboost>=2.1
+torch>=2.2
+requests>=2.31
+eccodes>=1.6
+pyproj>=3.6

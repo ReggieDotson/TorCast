@@ -1,0 +1,24 @@
+# RETIRED: TorCast v1 (30-min regional HRRR grid heatmap) has been replaced by
+# live NEXRAD TorCast v2 Dual-Model A/B (.github/workflows/live-torcast-v2.yml).
+# Automatic schedule removed; manual workflow_dispatch kept solely for archival reproduction.
+name: Live TorCast Nowcast (v1 RETIRED)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: torcast-live-nowcast
+  cancel-in-progress: true
+
+jobs:
+  nowcast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Retirement notice
+        run: |
+          echo "TorCast v1 is retired. Use live-torcast-v2.yml for live NEXRAD Dual-Model A/B inference."
+          exit 0
