@@ -2,7 +2,7 @@
 
 **Open-source, storm-scale multi-modal tornado nowcasting for Mississippi, Alabama, and Tennessee.**
 
-[**Live Radar**](https://vectorworx.io/torcast/live) · [**Project Overview & API Docs**](https://vectorworx.io/torcast) · [**Research Monograph**](docs/TORCAST_DISSERTATION_AND_PRIOR_ART.md) · [**License**](LICENSE)
+[**Live Radar**](https://vectorworx.io/torcast/live) · [**Project Overview & API Docs**](https://vectorworx.io/torcast) · [**Research Monograph**](docs/TORCAST_DISSERTATION_AND_PRIOR_ART.md) · [**Research Roadmap**](ROADMAP.md) · [**License**](LICENSE)
 
 TorCast ingests public NOAA NEXRAD Level-II volume scans, HRRR atmospheric analyses, and terrain covariates every five minutes across all eight MS/AL/TN WSR-88D radars, tracks individual storm cells, and scores two complementary frozen tornado-probability models simultaneously against live official NWS Tornado Warnings. All source code, trained weights, frozen evaluation manifests, and validation outputs are published openly as defensive prior art.
 
@@ -111,6 +111,7 @@ Key frozen artifact digests (full checksum table in Chapter 8 of the monograph):
 | Path | Contents |
 |---|---|
 | `docs/` | Full research monograph and defensive prior-art disclosure. |
+| [`ROADMAP.md`](ROADMAP.md) | Open research directions for future contributors: prospective 2027 live shadow A/B verification, marginal-day and QLCS weak-tornado recall, multi-state domain expansion, and reproducibility. |
 | `v2/live/` | Real-time 5-minute NEXRAD Level-II + HRRR Dual-Model A/B inference pipeline and outbreak replay test. |
 | `v2/phase7/` | Frozen 18-channel Spatial CNN weights, LightGBM/XGBoost tabular models, manifests, and evaluation scorecards. |
 | `v2/phase8/` | Causal prior calibration (`P8A_WinFr14_Uncon`), frozen manifest, missed-tornado size audit, and benchmark outputs. |
