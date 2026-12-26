@@ -1,0 +1,101 @@
+name: Live TorCast v2 Dual-Model A/B
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-torcast-v2
+  cancel-in-progress: false
+
+jobs:
+  live-v2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out main repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-live-v2.txt
+
+      - name: Install system GRIB decoder
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libeccodes-dev
+
+      - name: Install live TorCast v2 dependencies
+        run: |
+          python -m pip install --upgrade pip -q
+          pip install -q -r requirements-live-v2.txt
+
+      - name: Pull persistent state from live-data branch
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/torcast-v2-state /tmp/torcast-v2-out
+          git fetch origin +live-data:refs/remotes/origin/live-data --depth=1 || true
+          if git rev-parse --verify origin/live-data >/dev/null 2>&1; then
+            for f in live_v2_state.json ab_shadow_log.jsonl live_hrrr_cache.json; do
+              git show "origin/live-data:${f}" > "/tmp/torcast-v2-state/${f}" 2>/dev/null || true
+            done
+          fi
+
+      - name: Run live NEXRAD TorCast v2 Dual-Model A/B inference
+        run: |
+          python v2/live/run_live_v2.py \
+            --output-dir /tmp/torcast-v2-out \
+            --state-dir /tmp/torcast-v2-state
+
+      - name: Publish latest_v2.json and shadow A/B state to live-data branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -f /tmp/torcast-v2-out/latest_v2.json
+          PUBLISH_DIR="$(mktemp -d)"
+          git fetch origin +live-data:refs/remotes/origin/live-data --depth=1 || true
+          if git rev-parse --verify origin/live-data >/dev/null 2>&1; then
+            git worktree add "$PUBLISH_DIR" origin/live-data --detach
+          else
+            git init "$PUBLISH_DIR"
+            git -C "$PUBLISH_DIR" checkout --orphan live-data
+          fi
+          cp /tmp/torcast-v2-out/latest_v2.json "$PUBLISH_DIR/latest_v2.json"
+          for f in live_v2_state.json ab_shadow_log.jsonl live_hrrr_cache.json; do
+            if [ -f "/tmp/torcast-v2-state/${f}" ]; then
+              cp "/tmp/torcast-v2-state/${f}" "$PUBLISH_DIR/${f}"
+            fi
+          done
+          cat > "$PUBLISH_DIR/README.md" << 'EOF'
+          # TorCast v2 Live Dual-Model A/B Artifacts
+
+          Auto-published every 5 minutes by `.github/workflows/live-torcast-v2.yml`.
+          TorCast v1 (30-min regional HRRR heatmap) is **retired**.
+
+          - `latest_v2.json` — live 8-radar MS/AL/TN NEXRAD Level-II + HRRR + NWS Tornado Warnings + Dual-Model A/B polygons
+          - `live_v2_state.json` — persistent causal track history, EWMA, anti-blip, and trailing 60-min `w_fr14_1h` ring buffer
+          - `ab_shadow_log.jsonl` — rolling shadow A/B telemetry log (last 2,880 runs / ~10 days)
+          - `live_hrrr_cache.json` — hourly cached 263-cell HRRR environment table
+
+          Experimental research output only. NOT an official NOAA/NWS/SPC warning.
+          Always defer to https://www.weather.gov/ and https://www.spc.noaa.gov/.
+          EOF
+          cd "$PUBLISH_DIR"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add latest_v2.json live_v2_state.json ab_shadow_log.jsonl live_hrrr_cache.json README.md 2>/dev/null || git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+            exit 0
+          fi
+          git commit -m "Publish TorCast v2 live A/B $(date -u +%Y-%m-%dT%H:%MZ)"
+          git remote get-url origin >/dev/null 2>&1 || git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push origin HEAD:refs/heads/live-data

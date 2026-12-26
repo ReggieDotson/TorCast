@@ -1,8 +1,9 @@
-name: Live TorCast Nowcast
+# RETIRED: TorCast v1 (30-min regional HRRR grid heatmap) has been replaced by
+# live NEXRAD TorCast v2 Dual-Model A/B (.github/workflows/live-torcast-v2.yml).
+# Automatic schedule removed; manual workflow_dispatch kept solely for archival reproduction.
+name: Live TorCast Nowcast (v1 RETIRED)
 
 on:
-  schedule:
-    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -17,54 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-          cache: pip
-          cache-dependency-path: requirements-live.txt
-
-      - name: Install system GRIB decoder
+      - name: Retirement notice
         run: |
-          sudo apt-get update
-          sudo apt-get install -y libeccodes-dev
-
-      - name: Install live Python dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements-live.txt
-
-      - name: Run live TorCast inference
-        run: python scripts/run_live_inference.py --output-dir /tmp/torcast-live
-
-      - name: Publish latest nowcast to orphan live-data branch
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          test -f /tmp/torcast-live/latest.json
-          test -f /tmp/torcast-live/latest-heatmap.png
-          PUBLISH_DIR="$(mktemp -d)"
-          cp /tmp/torcast-live/latest.json /tmp/torcast-live/latest-heatmap.png "$PUBLISH_DIR/"
-          cat > "$PUBLISH_DIR/README.md" << 'EOF'
-          # TorCast live nowcast artifacts
-
-          Auto-published every 30 minutes by `.github/workflows/live-nowcast.yml`.
-
-          - `latest.json` — 263-cell MS/AL/TN 1–2 hr and 1–6 hr tornado probabilities
-          - `latest-heatmap.png` — two-panel experimental heatmap
-
-          Experimental research output only. Not a substitute for official NOAA/NWS/SPC warnings.
-          EOF
-          cd "$PUBLISH_DIR"
-          git init
-          git checkout --orphan live-data
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add latest.json latest-heatmap.png README.md
-          git commit -m "Publish TorCast live nowcast $(date -u +%Y-%m-%dT%H:%MZ)"
-          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git push -f origin live-data
+          echo "TorCast v1 is retired. Use live-torcast-v2.yml for live NEXRAD Dual-Model A/B inference."
+          exit 0
