@@ -1,0 +1,940 @@
+{
+  "radars": {
+    "KBMX": [
+      33.1722,
+      -86.7698
+    ],
+    "KHTX": [
+      34.9306,
+      -86.0836
+    ],
+    "KMXX": [
+      32.5367,
+      -85.7897
+    ],
+    "KMOB": [
+      30.6794,
+      -88.2397
+    ],
+    "KGWX": [
+      33.8967,
+      -88.3292
+    ],
+    "KDGX": [
+      32.2797,
+      -90.0803
+    ],
+    "KNQA": [
+      35.3447,
+      -89.8733
+    ],
+    "KOHX": [
+      36.2472,
+      -86.5625
+    ]
+  },
+  "range_km_min": 15.0,
+  "range_km_max": 150.0,
+  "windows": [
+    {
+      "split": "train",
+      "day": "2022-03-31",
+      "radar": "KMOB",
+      "hr_start": 0,
+      "hr_end": 7,
+      "is_tor_day": true,
+      "n_tor_in_win": 17
+    },
+    {
+      "split": "train",
+      "day": "2022-03-31",
+      "radar": "KBMX",
+      "hr_start": 0,
+      "hr_end": 7,
+      "is_tor_day": true,
+      "n_tor_in_win": 11
+    },
+    {
+      "split": "train",
+      "day": "2022-03-31",
+      "radar": "KDGX",
+      "hr_start": 0,
+      "hr_end": 4,
+      "is_tor_day": true,
+      "n_tor_in_win": 9
+    },
+    {
+      "split": "train",
+      "day": "2022-03-22",
+      "radar": "KDGX",
+      "hr_start": 14,
+      "hr_end": 24,
+      "is_tor_day": true,
+      "n_tor_in_win": 26
+    },
+    {
+      "split": "train",
+      "day": "2022-03-22",
+      "radar": "KGWX",
+      "hr_start": 18,
+      "hr_end": 24,
+      "is_tor_day": true,
+      "n_tor_in_win": 7
+    },
+    {
+      "split": "train",
+      "day": "2022-03-22",
+      "radar": "KBMX",
+      "hr_start": 20,
+      "hr_end": 24,
+      "is_tor_day": true,
+      "n_tor_in_win": 4
+    },
+    {
+      "split": "train",
+      "day": "2022-04-05",
+      "radar": "KDGX",
+      "hr_start": 9,
+      "hr_end": 15,
+      "is_tor_day": true,
+      "n_tor_in_win": 12
+    },
+    {
+      "split": "train",
+      "day": "2022-04-05",
+      "radar": "KMXX",
+      "hr_start": 13,
+      "hr_end": 20,
+      "is_tor_day": true,
+      "n_tor_in_win": 10
+    },
+    {
+      "split": "train",
+      "day": "2022-04-05",
+      "radar": "KMOB",
+      "hr_start": 10,
+      "hr_end": 16,
+      "is_tor_day": true,
+      "n_tor_in_win": 6
+    },
+    {
+      "split": "train",
+      "day": "2021-05-04",
+      "radar": "KOHX",
+      "hr_start": 7,
+      "hr_end": 15,
+      "is_tor_day": true,
+      "n_tor_in_win": 14
+    },
+    {
+      "split": "train",
+      "day": "2021-05-04",
+      "radar": "KDGX",
+      "hr_start": 12,
+      "hr_end": 22,
+      "is_tor_day": true,
+      "n_tor_in_win": 7
+    },
+    {
+      "split": "train",
+      "day": "2021-05-04",
+      "radar": "KHTX",
+      "hr_start": 10,
+      "hr_end": 16,
+      "is_tor_day": true,
+      "n_tor_in_win": 4
+    },
+    {
+      "split": "train",
+      "day": "2022-12-14",
+      "radar": "KDGX",
+      "hr_start": 4,
+      "hr_end": 14,
+      "is_tor_day": true,
+      "n_tor_in_win": 20
+    },
+    {
+      "split": "train",
+      "day": "2022-12-14",
+      "radar": "KMOB",
+      "hr_start": 14,
+      "hr_end": 24,
+      "is_tor_day": true,
+      "n_tor_in_win": 9
+    },
+    {
+      "split": "train",
+      "day": "2021-12-11",
+      "radar": "KOHX",
+      "hr_start": 6,
+      "hr_end": 15,
+      "is_tor_day": true,
+      "n_tor_in_win": 12
+    },
+    {
+      "split": "train",
+      "day": "2021-12-11",
+      "radar": "KNQA",
+      "hr_start": 0,
+      "hr_end": 9,
+      "is_tor_day": true,
+      "n_tor_in_win": 8
+    },
+    {
+      "split": "train",
+      "day": "2021-12-11",
+      "radar": "KHTX",
+      "hr_start": 7,
+      "hr_end": 15,
+      "is_tor_day": true,
+      "n_tor_in_win": 5
+    },
+    {
+      "split": "train",
+      "day": "2021-03-17",
+      "radar": "KBMX",
+      "hr_start": 15,
+      "hr_end": 24,
+      "is_tor_day": true,
+      "n_tor_in_win": 15
+    },
+    {
+      "split": "train",
+      "day": "2021-03-17",
+      "radar": "KGWX",
+      "hr_start": 17,
+      "hr_end": 23,
+      "is_tor_day": true,
+      "n_tor_in_win": 6
+    },
+    {
+      "split": "train",
+      "day": "2021-03-17",
+      "radar": "KMXX",
+      "hr_start": 15,
+      "hr_end": 24,
+      "is_tor_day": true,
+      "n_tor_in_win": 5
+    },
+    {
+      "split": "train",
+      "day": "2022-11-30",
+      "radar": "KMXX",
+      "hr_start": 5,
+      "hr_end": 14,
+      "is_tor_day": true,
+      "n_tor_in_win": 6
+    },
+    {
+      "split": "train",
+      "day": "2022-11-30",
+      "radar": "KBMX",
+      "hr_start": 1,
+      "hr_end": 11,
+      "is_tor_day": true,
+      "n_tor_in_win": 6
+    },
+    {
+      "split": "train",
+      "day": "2022-11-30",
+      "radar": "KGWX",
+      "hr_start": 0,
+      "hr_end": 8,
+      "is_tor_day": true,
+      "n_tor_in_win": 5
+    },
+    {
+      "split": "train",
+      "day": "2022-03-30",
+      "radar": "KDGX",
+      "hr_start": 17,
+      "hr_end": 24,
+      "is_tor_day": true,
+      "n_tor_in_win": 8
+    },
+    {
+      "split": "train",
+      "day": "2022-03-30",
+      "radar": "KNQA",
+      "hr_start": 19,
+      "hr_end": 24,
+      "is_tor_day": true,
+      "n_tor_in_win": 4
+    },
+    {
+      "split": "train",
+      "day": "2022-03-30",
+      "radar": "KGWX",
+      "hr_start": 19,
+      "hr_end": 24,
+      "is_tor_day": true,
+      "n_tor_in_win": 2
+    },
+    {
+      "split": "train",
+      "day": "2022-04-14",
+      "radar": "KGWX",
+      "hr_start": 0,
+      "hr_end": 5,
+      "is_tor_day": true,
+      "n_tor_in_win": 8
+    },
+    {
+      "split": "train",
+      "day": "2022-04-14",
+      "radar": "KDGX",
+      "hr_start": 0,
+      "hr_end": 4,
+      "is_tor_day": true,
+      "n_tor_in_win": 7
+    },
+    {
+      "split": "train",
+      "day": "2022-04-14",
+      "radar": "KBMX",
+      "hr_start": 0,
+      "hr_end": 5,
+      "is_tor_day": true,
+      "n_tor_in_win": 3
+    },
+    {
+      "split": "train",
+      "day": "2022-03-18",
+      "radar": "KDGX",
+      "hr_start": 8,
+      "hr_end": 14,
+      "is_tor_day": false,
+      "n_tor_in_win": 0
+    },
+    {
+      "split": "train",
+      "day": "2022-03-18",
+      "radar": "KMOB",
+      "hr_start": 12,
+      "hr_end": 18,
+      "is_tor_day": false,
+      "n_tor_in_win": 0
+    },
+    {
+      "split": "train",
+      "day": "2022-04-16",
+      "radar": "KGWX",
+      "hr_start": 4,
+      "hr_end": 10,
+      "is_tor_day": false,
+      "n_tor_in_win": 0
+    },
+    {
+      "split": "train",
+      "day": "2022-04-16",
+      "radar": "KBMX",
+      "hr_start": 5,
+      "hr_end": 11,
+      "is_tor_day": false,
+      "n_tor_in_win": 0
+    },
+    {
+      "split": "val",
+      "day": "2023-01-12",
+      "radar": "KMXX",
+      "hr_start": 15,
+      "hr_end": 23,
+      "is_tor_day": true,
+      "n_tor_in_win": 8
+    },
+    {
+      "split": "val",
+      "day": "2023-01-12",
+      "radar": "KBMX",
+      "hr_start": 12,
+      "hr_end": 22,
+      "is_tor_day": true,
+      "n_tor_in_win": 7
+    },
+    {
+      "split": "val",
+      "day": "2023-01-12",
+      "radar": "KGWX",
+      "hr_start": 10,
+      "hr_end": 17,
+      "is_tor_day": true,
+      "n_tor_in_win": 5
+    },
+    {
+      "split": "val",
+      "day": "2023-04-01",
+      "radar": "KGWX",
+      "hr_start": 0,
+      "hr_end": 9,
+      "is_tor_day": true,
+      "n_tor_in_win": 10
+    },
+    {
+      "split": "val",
+      "day": "2023-04-01",
+      "radar": "KNQA",
+      "hr_start": 0,
+      "hr_end": 8,
+      "is_tor_day": true,
+      "n_tor_in_win": 9
+    },
+    {
+      "split": "val",
+      "day": "2023-04-01",
+      "radar": "KOHX",
+      "hr_start": 1,
+      "hr_end": 10,
+      "is_tor_day": true,
+      "n_tor_in_win": 5
+    },
+    {
+      "split": "val",
+      "day": "2023-03-25",
+      "radar": "KGWX",
+      "hr_start": 0,
+      "hr_end": 7,
+      "is_tor_day": true,
+      "n_tor_in_win": 10
+    },
+    {
+      "split": "val",
+      "day": "2023-03-25",
+      "radar": "KHTX",
+      "hr_start": 1,
+      "hr_end": 8,
+      "is_tor_day": true,
+      "n_tor_in_win": 9
+    },
+    {
+      "split": "val",
+      "day": "2023-03-25",
+      "radar": "KNQA",
+      "hr_start": 0,
+      "hr_end": 4,
+      "is_tor_day": true,
+      "n_tor_in_win": 6
+    },
+    {
+      "split": "val",
+      "day": "2023-06-19",
+      "radar": "KDGX",
+      "hr_start": 0,
+      "hr_end": 10,
+      "is_tor_day": true,
+      "n_tor_in_win": 14
+    },
+    {
+      "split": "val",
+      "day": "2023-06-19",
+      "radar": "KMOB",
+      "hr_start": 16,
+      "hr_end": 21,
+      "is_tor_day": true,
+      "n_tor_in_win": 2
+    },
+    {
+      "split": "val",
+      "day": "2023-01-03",
+      "radar": "KBMX",
+      "hr_start": 15,
+      "hr_end": 23,
+      "is_tor_day": true,
+      "n_tor_in_win": 9
+    },
+    {
+      "split": "val",
+      "day": "2023-01-03",
+      "radar": "KMXX",
+      "hr_start": 16,
+      "hr_end": 23,
+      "is_tor_day": true,
+      "n_tor_in_win": 8
+    },
+    {
+      "split": "val",
+      "day": "2023-01-03",
+      "radar": "KNQA",
+      "hr_start": 6,
+      "hr_end": 16,
+      "is_tor_day": true,
+      "n_tor_in_win": 3
+    },
+    {
+      "split": "val",
+      "day": "2023-02-16",
+      "radar": "KOHX",
+      "hr_start": 19,
+      "hr_end": 24,
+      "is_tor_day": true,
+      "n_tor_in_win": 3
+    },
+    {
+      "split": "val",
+      "day": "2023-02-16",
+      "radar": "KHTX",
+      "hr_start": 19,
+      "hr_end": 24,
+      "is_tor_day": true,
+      "n_tor_in_win": 3
+    },
+    {
+      "split": "val",
+      "day": "2023-02-16",
+      "radar": "KGWX",
+      "hr_start": 17,
+      "hr_end": 23,
+      "is_tor_day": true,
+      "n_tor_in_win": 3
+    },
+    {
+      "split": "val",
+      "day": "2023-12-09",
+      "radar": "KOHX",
+      "hr_start": 17,
+      "hr_end": 24,
+      "is_tor_day": true,
+      "n_tor_in_win": 6
+    },
+    {
+      "split": "val",
+      "day": "2023-01-25",
+      "radar": "KGWX",
+      "hr_start": 2,
+      "hr_end": 8,
+      "is_tor_day": false,
+      "n_tor_in_win": 0
+    },
+    {
+      "split": "val",
+      "day": "2023-01-25",
+      "radar": "KDGX",
+      "hr_start": 0,
+      "hr_end": 6,
+      "is_tor_day": false,
+      "n_tor_in_win": 0
+    },
+    {
+      "split": "val",
+      "day": "2023-06-26",
+      "radar": "KDGX",
+      "hr_start": 2,
+      "hr_end": 8,
+      "is_tor_day": false,
+      "n_tor_in_win": 0
+    },
+    {
+      "split": "val",
+      "day": "2023-06-26",
+      "radar": "KGWX",
+      "hr_start": 1,
+      "hr_end": 7,
+      "is_tor_day": false,
+      "n_tor_in_win": 0
+    },
+    {
+      "split": "test",
+      "day": "2024-12-29",
+      "radar": "KDGX",
+      "hr_start": 0,
+      "hr_end": 5,
+      "is_tor_day": true,
+      "n_tor_in_win": 30
+    },
+    {
+      "split": "test",
+      "day": "2024-12-29",
+      "radar": "KBMX",
+      "hr_start": 1,
+      "hr_end": 9,
+      "is_tor_day": true,
+      "n_tor_in_win": 18
+    },
+    {
+      "split": "test",
+      "day": "2024-12-29",
+      "radar": "KMXX",
+      "hr_start": 3,
+      "hr_end": 9,
+      "is_tor_day": true,
+      "n_tor_in_win": 13
+    },
+    {
+      "split": "test",
+      "day": "2024-12-29",
+      "radar": "KMOB",
+      "hr_start": 1,
+      "hr_end": 8,
+      "is_tor_day": true,
+      "n_tor_in_win": 8
+    },
+    {
+      "split": "test",
+      "day": "2024-12-29",
+      "radar": "KGWX",
+      "hr_start": 0,
+      "hr_end": 6,
+      "is_tor_day": true,
+      "n_tor_in_win": 6
+    },
+    {
+      "split": "test",
+      "day": "2025-03-15",
+      "radar": "KDGX",
+      "hr_start": 12,
+      "hr_end": 22,
+      "is_tor_day": true,
+      "n_tor_in_win": 15
+    },
+    {
+      "split": "test",
+      "day": "2025-03-15",
+      "radar": "KGWX",
+      "hr_start": 12,
+      "hr_end": 22,
+      "is_tor_day": true,
+      "n_tor_in_win": 9
+    },
+    {
+      "split": "test",
+      "day": "2025-03-15",
+      "radar": "KBMX",
+      "hr_start": 18,
+      "hr_end": 24,
+      "is_tor_day": true,
+      "n_tor_in_win": 5
+    },
+    {
+      "split": "test",
+      "day": "2025-03-15",
+      "radar": "KHTX",
+      "hr_start": 17,
+      "hr_end": 22,
+      "is_tor_day": true,
+      "n_tor_in_win": 2
+    },
+    {
+      "split": "test",
+      "day": "2025-03-16",
+      "radar": "KMXX",
+      "hr_start": 0,
+      "hr_end": 6,
+      "is_tor_day": true,
+      "n_tor_in_win": 9
+    },
+    {
+      "split": "test",
+      "day": "2025-03-16",
+      "radar": "KBMX",
+      "hr_start": 0,
+      "hr_end": 6,
+      "is_tor_day": true,
+      "n_tor_in_win": 6
+    },
+    {
+      "split": "test",
+      "day": "2025-03-16",
+      "radar": "KMOB",
+      "hr_start": 0,
+      "hr_end": 4,
+      "is_tor_day": true,
+      "n_tor_in_win": 3
+    },
+    {
+      "split": "test",
+      "day": "2025-04-06",
+      "radar": "KGWX",
+      "hr_start": 0,
+      "hr_end": 10,
+      "is_tor_day": true,
+      "n_tor_in_win": 8
+    },
+    {
+      "split": "test",
+      "day": "2025-04-06",
+      "radar": "KDGX",
+      "hr_start": 5,
+      "hr_end": 13,
+      "is_tor_day": true,
+      "n_tor_in_win": 8
+    },
+    {
+      "split": "test",
+      "day": "2025-04-06",
+      "radar": "KHTX",
+      "hr_start": 1,
+      "hr_end": 8,
+      "is_tor_day": true,
+      "n_tor_in_win": 4
+    },
+    {
+      "split": "test",
+      "day": "2025-04-06",
+      "radar": "KNQA",
+      "hr_start": 0,
+      "hr_end": 4,
+      "is_tor_day": true,
+      "n_tor_in_win": 3
+    },
+    {
+      "split": "test",
+      "day": "2024-05-09",
+      "radar": "KHTX",
+      "hr_start": 0,
+      "hr_end": 10,
+      "is_tor_day": true,
+      "n_tor_in_win": 21
+    },
+    {
+      "split": "test",
+      "day": "2024-05-09",
+      "radar": "KOHX",
+      "hr_start": 0,
+      "hr_end": 10,
+      "is_tor_day": true,
+      "n_tor_in_win": 9
+    },
+    {
+      "split": "test",
+      "day": "2025-02-16",
+      "radar": "KGWX",
+      "hr_start": 2,
+      "hr_end": 8,
+      "is_tor_day": true,
+      "n_tor_in_win": 12
+    },
+    {
+      "split": "test",
+      "day": "2025-02-16",
+      "radar": "KBMX",
+      "hr_start": 4,
+      "hr_end": 10,
+      "is_tor_day": true,
+      "n_tor_in_win": 6
+    },
+    {
+      "split": "test",
+      "day": "2025-02-16",
+      "radar": "KHTX",
+      "hr_start": 3,
+      "hr_end": 9,
+      "is_tor_day": true,
+      "n_tor_in_win": 4
+    },
+    {
+      "split": "test",
+      "day": "2025-02-16",
+      "radar": "KMXX",
+      "hr_start": 6,
+      "hr_end": 10,
+      "is_tor_day": true,
+      "n_tor_in_win": 3
+    },
+    {
+      "split": "test",
+      "day": "2025-05-20",
+      "radar": "KHTX",
+      "hr_start": 16,
+      "hr_end": 24,
+      "is_tor_day": true,
+      "n_tor_in_win": 9
+    },
+    {
+      "split": "test",
+      "day": "2025-05-20",
+      "radar": "KOHX",
+      "hr_start": 16,
+      "hr_end": 24,
+      "is_tor_day": true,
+      "n_tor_in_win": 5
+    },
+    {
+      "split": "test",
+      "day": "2025-05-20",
+      "radar": "KGWX",
+      "hr_start": 15,
+      "hr_end": 24,
+      "is_tor_day": true,
+      "n_tor_in_win": 5
+    },
+    {
+      "split": "test",
+      "day": "2024-04-10",
+      "radar": "KMOB",
+      "hr_start": 13,
+      "hr_end": 20,
+      "is_tor_day": true,
+      "n_tor_in_win": 11
+    },
+    {
+      "split": "test",
+      "day": "2024-04-10",
+      "radar": "KDGX",
+      "hr_start": 0,
+      "hr_end": 10,
+      "is_tor_day": true,
+      "n_tor_in_win": 3
+    },
+    {
+      "split": "test",
+      "day": "2025-04-05",
+      "radar": "KNQA",
+      "hr_start": 0,
+      "hr_end": 10,
+      "is_tor_day": true,
+      "n_tor_in_win": 8
+    },
+    {
+      "split": "test",
+      "day": "2025-04-05",
+      "radar": "KOHX",
+      "hr_start": 1,
+      "hr_end": 11,
+      "is_tor_day": true,
+      "n_tor_in_win": 4
+    },
+    {
+      "split": "test",
+      "day": "2025-03-31",
+      "radar": "KOHX",
+      "hr_start": 1,
+      "hr_end": 7,
+      "is_tor_day": true,
+      "n_tor_in_win": 6
+    },
+    {
+      "split": "test",
+      "day": "2025-03-31",
+      "radar": "KHTX",
+      "hr_start": 3,
+      "hr_end": 7,
+      "is_tor_day": true,
+      "n_tor_in_win": 2
+    },
+    {
+      "split": "test",
+      "day": "2025-03-31",
+      "radar": "KGWX",
+      "hr_start": 9,
+      "hr_end": 13,
+      "is_tor_day": true,
+      "n_tor_in_win": 2
+    },
+    {
+      "split": "test",
+      "day": "2025-03-31",
+      "radar": "KDGX",
+      "hr_start": 8,
+      "hr_end": 13,
+      "is_tor_day": true,
+      "n_tor_in_win": 2
+    },
+    {
+      "split": "test",
+      "day": "2025-04-03",
+      "radar": "KNQA",
+      "hr_start": 0,
+      "hr_end": 10,
+      "is_tor_day": true,
+      "n_tor_in_win": 8
+    },
+    {
+      "split": "test",
+      "day": "2025-04-03",
+      "radar": "KGWX",
+      "hr_start": 0,
+      "hr_end": 10,
+      "is_tor_day": true,
+      "n_tor_in_win": 3
+    },
+    {
+      "split": "test",
+      "day": "2025-04-03",
+      "radar": "KOHX",
+      "hr_start": 13,
+      "hr_end": 23,
+      "is_tor_day": true,
+      "n_tor_in_win": 2
+    },
+    {
+      "split": "test",
+      "day": "2025-04-03",
+      "radar": "KHTX",
+      "hr_start": 13,
+      "hr_end": 23,
+      "is_tor_day": true,
+      "n_tor_in_win": 2
+    },
+    {
+      "split": "test",
+      "day": "2024-01-12",
+      "radar": "KHTX",
+      "hr_start": 14,
+      "hr_end": 20,
+      "is_tor_day": false,
+      "n_tor_in_win": 0
+    },
+    {
+      "split": "test",
+      "day": "2024-01-12",
+      "radar": "KGWX",
+      "hr_start": 12,
+      "hr_end": 18,
+      "is_tor_day": false,
+      "n_tor_in_win": 0
+    },
+    {
+      "split": "test",
+      "day": "2024-05-17",
+      "radar": "KMOB",
+      "hr_start": 6,
+      "hr_end": 12,
+      "is_tor_day": false,
+      "n_tor_in_win": 0
+    },
+    {
+      "split": "test",
+      "day": "2024-05-17",
+      "radar": "KDGX",
+      "hr_start": 6,
+      "hr_end": 12,
+      "is_tor_day": false,
+      "n_tor_in_win": 0
+    },
+    {
+      "split": "test",
+      "day": "2025-05-16",
+      "radar": "KOHX",
+      "hr_start": 4,
+      "hr_end": 10,
+      "is_tor_day": false,
+      "n_tor_in_win": 0
+    },
+    {
+      "split": "test",
+      "day": "2025-05-16",
+      "radar": "KNQA",
+      "hr_start": 10,
+      "hr_end": 16,
+      "is_tor_day": false,
+      "n_tor_in_win": 0
+    },
+    {
+      "split": "test",
+      "day": "2025-05-17",
+      "radar": "KOHX",
+      "hr_start": 3,
+      "hr_end": 9,
+      "is_tor_day": false,
+      "n_tor_in_win": 0
+    },
+    {
+      "split": "test",
+      "day": "2025-05-17",
+      "radar": "KHTX",
+      "hr_start": 5,
+      "hr_end": 11,
+      "is_tor_day": false,
+      "n_tor_in_win": 0
+    }
+  ]
+}

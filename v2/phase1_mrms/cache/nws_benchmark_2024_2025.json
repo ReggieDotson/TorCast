@@ -1,0 +1,195 @@
+{
+  "point_all_384": {
+    "label": "NWS_touchdown_point_all_384",
+    "n_tornadoes": 384,
+    "n_tor_warned": 281,
+    "n_warnings": 1018,
+    "n_warn_verified": 323,
+    "pod": 0.7317708333333334,
+    "far": 0.6827111984282908,
+    "csi": 0.28423215074202934,
+    "lead_warned_median_min": 17.0,
+    "lead_warned_mean_min": 18.259786476868328,
+    "lead_warned_p25_p75_min": [
+      5.0,
+      29.0
+    ],
+    "lead_all_mean_min": 13.361979166666666,
+    "lead_raw_median_min": 17.0,
+    "init_area_km2_median": 1042.68742699032,
+    "init_area_km2_mean": 1199.4042132049653,
+    "init_area_km2_p25_p75": [
+      635.2362566107951,
+      1623.1231127057276
+    ],
+    "total_warned_km2_hr_in_domain": 249380.6522070419,
+    "warned_km2_hr_per_tornado": 649.4287817891716,
+    "total_dur_min_median": 33.0
+  },
+  "track_all_384": {
+    "label": "NWS_full_track_all_384",
+    "n_tornadoes": 384,
+    "n_tor_warned": 286,
+    "n_warnings": 1018,
+    "n_warn_verified": 323,
+    "pod": 0.7447916666666666,
+    "far": 0.6827111984282908,
+    "csi": 0.28617542642238897,
+    "lead_warned_median_min": 17.0,
+    "lead_warned_mean_min": 18.664335664335663,
+    "lead_warned_p25_p75_min": [
+      5.0,
+      29.75
+    ],
+    "lead_all_mean_min": 13.901041666666666,
+    "lead_raw_median_min": 17.0,
+    "init_area_km2_median": 1042.68742699032,
+    "init_area_km2_mean": 1199.4042132049653,
+    "init_area_km2_p25_p75": [
+      635.2362566107951,
+      1623.1231127057276
+    ],
+    "total_warned_km2_hr_in_domain": 249380.6522070419,
+    "warned_km2_hr_per_tornado": 649.4287817891716,
+    "total_dur_min_median": 33.0
+  },
+  "point_active_363": {
+    "label": "NWS_touchdown_point_active_363",
+    "n_tornadoes": 363,
+    "n_tor_warned": 267,
+    "n_warnings": 1018,
+    "n_warn_verified": 323,
+    "pod": 0.7355371900826446,
+    "far": 0.6827111984282908,
+    "csi": 0.2847985892329945,
+    "lead_warned_median_min": 17.0,
+    "lead_warned_mean_min": 18.8876404494382,
+    "lead_warned_p25_p75_min": [
+      5.0,
+      30.0
+    ],
+    "lead_all_mean_min": 13.892561983471074,
+    "lead_raw_median_min": 17.0,
+    "init_area_km2_median": 1042.68742699032,
+    "init_area_km2_mean": 1199.4042132049653,
+    "init_area_km2_p25_p75": [
+      635.2362566107951,
+      1623.1231127057276
+    ],
+    "total_warned_km2_hr_in_domain": 249380.6522070419,
+    "warned_km2_hr_per_tornado": 686.9990418926774,
+    "total_dur_min_median": 33.0
+  },
+  "track_active_363": {
+    "label": "NWS_full_track_active_363",
+    "n_tornadoes": 363,
+    "n_tor_warned": 272,
+    "n_warnings": 1018,
+    "n_warn_verified": 323,
+    "pod": 0.7493112947658402,
+    "far": 0.6827111984282908,
+    "csi": 0.28684020647166564,
+    "lead_warned_median_min": 17.0,
+    "lead_warned_mean_min": 19.301470588235293,
+    "lead_warned_p25_p75_min": [
+      5.0,
+      30.0
+    ],
+    "lead_all_mean_min": 14.462809917355372,
+    "lead_raw_median_min": 17.0,
+    "init_area_km2_median": 1042.68742699032,
+    "init_area_km2_mean": 1199.4042132049653,
+    "init_area_km2_p25_p75": [
+      635.2362566107951,
+      1623.1231127057276
+    ],
+    "total_warned_km2_hr_in_domain": 249380.6522070419,
+    "warned_km2_hr_per_tornado": 686.9990418926774,
+    "total_dur_min_median": 33.0
+  },
+  "track_ef1_plus": {
+    "label": "NWS_full_track_EF1plus_258",
+    "n_tornadoes": 258,
+    "n_tor_warned": 196,
+    "n_warnings": 1018,
+    "n_warn_verified": 323,
+    "pod": 0.7596899224806202,
+    "far": 0.6827111984282908,
+    "csi": 0.2883481967989652,
+    "lead_warned_median_min": 18.5,
+    "lead_warned_mean_min": 19.551020408163264,
+    "lead_warned_p25_p75_min": [
+      5.75,
+      30.0
+    ],
+    "lead_all_mean_min": 14.852713178294573,
+    "lead_raw_median_min": 18.5,
+    "init_area_km2_median": 1042.68742699032,
+    "init_area_km2_mean": 1199.4042132049653,
+    "init_area_km2_p25_p75": [
+      635.2362566107951,
+      1623.1231127057276
+    ],
+    "total_warned_km2_hr_in_domain": 249380.6522070419,
+    "warned_km2_hr_per_tornado": 966.5916752210926,
+    "total_dur_min_median": 33.0
+  },
+  "by_year_track": {
+    "2024": {
+      "label": "NWS_2024_track",
+      "n_tornadoes": 176,
+      "n_tor_warned": 124,
+      "n_warnings": 353,
+      "n_warn_verified": 123,
+      "pod": 0.7045454545454546,
+      "far": 0.6515580736543909,
+      "csi": 0.30401849784723334,
+      "lead_warned_median_min": 17.0,
+      "lead_warned_mean_min": 17.677419354838708,
+      "lead_warned_p25_p75_min": [
+        5.75,
+        27.0
+      ],
+      "lead_all_mean_min": 12.454545454545455,
+      "lead_raw_median_min": 17.0,
+      "init_area_km2_median": 879.9989267715553,
+      "init_area_km2_mean": 1084.630501224893,
+      "init_area_km2_p25_p75": [
+        552.0374707199691,
+        1463.4784290053744
+      ],
+      "total_warned_km2_hr_in_domain": 80992.0641160873,
+      "warned_km2_hr_per_tornado": 460.1821824777688,
+      "total_dur_min_median": 31.0
+    },
+    "2025": {
+      "label": "NWS_2025_track",
+      "n_tornadoes": 208,
+      "n_tor_warned": 162,
+      "n_warnings": 665,
+      "n_warn_verified": 200,
+      "pod": 0.7788461538461539,
+      "far": 0.6992481203007519,
+      "csi": 0.27708885658086035,
+      "lead_warned_median_min": 16.0,
+      "lead_warned_mean_min": 19.419753086419753,
+      "lead_warned_p25_p75_min": [
+        5.0,
+        32.0
+      ],
+      "lead_all_mean_min": 15.125,
+      "lead_raw_median_min": 16.0,
+      "init_area_km2_median": 1153.5940878831195,
+      "init_area_km2_mean": 1260.3292061808534,
+      "init_area_km2_p25_p75": [
+        737.9922674322917,
+        1675.1719567771092
+      ],
+      "total_warned_km2_hr_in_domain": 168388.58809095458,
+      "warned_km2_hr_per_tornado": 809.5605196680509,
+      "total_dur_min_median": 35.0
+    }
+  },
+  "total_domain_warned_km2_hr_all": 249429.10285167472,
+  "total_domain_warned_km2_hr_mrms_active_only": 224281.99799198416
+}
