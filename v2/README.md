@@ -1,9 +1,42 @@
-# TorCast v2 — Storm-Scale NEXRAD Research (Phases 1–6)
+# TorCast v2 — Storm-Scale NEXRAD Research (Phases 1–7)
 
 > **Live TorCast v1 heatmap:** [vectorworx.io/torcast](https://vectorworx.io/torcast) · [vectorworx.io/torcast/live](https://vectorworx.io/torcast/live)  
 > TorCast v2 is a **research archive**. The live 30-minute operational product remains **TorCast v1** (263-cell MS/AL/TN grid). v2 is **not** an official warning system.
 
 > **Experimental research disclaimer.** TorCast is independent open-source research. It is **not** an official NOAA/NWS/SPC forecast, watch, or warning, and it must never be used for life-safety decisions. Always follow [weather.gov](https://www.weather.gov/) and [spc.noaa.gov](https://www.spc.noaa.gov/).
+
+---
+
+## TorCast v2 Phase 7A–7E Checkpoint (26 December 2026)
+
+Full study, scripts, hash-locked manifests, frozen weights, and figures: [`phase7/`](phase7/README.md). This checkpoint is published as open-science defensive prior art (MIT code, CC-BY-4.0 weights and documentation).
+
+Phase 7 audited the Phase 6 evaluation for causal and leakage issues (7A), expanded the 2017–2023 development archive and fixed close-range mid-level radar sampling (7B), tested causal track smoothing (7C), added an **18-channel spatial radar CNN** fused with the tabular model and a causal EWMA (7D), and ran a **preregistered, zero-retraining confirmatory test** (7E).
+
+| Cohort | System | POD | EF2+ POD | FAR | CSI_r | CSI_c | Median lead (min) | Median cone area (km²) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| **Tier 1 Dev** (2017–2023, 54 days, 656 tornadoes) | **TorCast 7D fusion** | 77.1% | **92.6%** | **50.3%** | **0.4328** | **0.5343** | **24.1** | **517** |
+| | NWS Initial | **81.6%** | 92.6% | 53.5% | 0.4207 | 0.4644 | 16.0 | 979 |
+| **Tier 2 OOS** (2024–2025, 15 days, 205 tornadoes) | **TorCast 7D fusion** | 78.5% | **96.7%** | **53.9%** | **0.4095** | **0.5095** | **24.5** | **512** |
+| | NWS Initial | **82.0%** | 96.7% | 58.2% | 0.3831 | 0.4190 | 17.0 | 1,076 |
+| **Sealed Tier 3** (2025–2026, 43 marginal days, 101 tornadoes) | TorCast 7D fusion | 55.4% | **100.0%** (4/4) | 71.3% | 0.2332 | 0.3060 | **15.2** | **450** |
+| | **NWS Initial** | **69.3%** | 100.0% (4/4) | **65.1%** | **0.3025** | **0.3571** | 15.0 | 794 |
+| **Combined OOS** (Tier 2 + Tier 3, 58 days, 306 tornadoes) | TorCast 7D fusion | 70.9% | **97.1%** | **60.1%** | 0.3427 | **0.4349** | **21.7** | **500** |
+| | NWS Initial | **77.8%** | 97.1% | 60.3% | **0.3570** | 0.3987 | 17.0 | 992 |
+
+![TorCast v2 Phase 7E confirmatory scorecard](phase7/plots/phase7e_scorecard.png)
+
+**What held up**
+
+- **Beat Official NWS Initial Polygons on outbreak-dense days:** Tier 1 CSI_r **0.4328 vs 0.4207**; out-of-sample Tier 2 CSI_r **0.4095 vs 0.3831**, with **+7.5 min** median lead and **−52%** median cone area, and an EF2+ tie at 96.7%.
+- **18-channel spatial radar CNN breakthrough:** the fusion beat the tabular-only model in every cohort (Tier 1, Tier 2, Sealed Tier 3, Combined OOS), including **4/4 vs 1/4** EF2+ tornadoes on Sealed Tier 3.
+- **Close-range `<50 km` blind spot fixed:** lifting the old 2.7° elevation cap restored true 3–5 km mid-level sampling; `<50 km` detection on the original 21 days rose from **40.7% to 67.8%**.
+- **Zero urban bias:** combined out-of-sample NLCD urban/impervious correlation **ρ = −0.0029** across 543,131 detections. Initial cones stayed **43–52% smaller** than NWS Initial.
+
+**What did not hold up**
+
+- **Sealed Tier 3 (marginal days) trailed NWS Initial:** CSI_r **0.2332 vs 0.3025**, POD 55.4% vs 69.3%, FAR **71.3% vs 65.1%**. Thresholds calibrated on outbreak-heavy days over-triggered on weak marginal convection, and integrated warned area-time was about 2.1× NWS Initial even though each cone was smaller. **Frozen Phase 7D did not cleanly beat NWS Initial out of sample.**
+- **Next: Phase 8 marginal-day calibration** — base-rate / environmental-regime threshold calibration using the real-time storm environment, plus more marginal non-tornadic convection in training.
 
 ---
 
@@ -175,7 +208,8 @@ v2/
 ├── phase3_multiradar/                 # Lowest-beam multi-radar fusion
 ├── phase4_fluid_dynamics/             # Twin composites + fluid ratios + SVS merge
 ├── phase5_hrrr_calibration/           # HRRR profiles + smooth calibration
-└── phase6_loyo_ensemble/              # LOYO-frozen 2021–2023 ensemble
+├── phase6_loyo_ensemble/              # LOYO-frozen 2021–2023 ensemble
+└── phase7/                            # Phase 7A–7E checkpoint (spatial CNN, sealed Tier 3)
 ```
 
 Each phase directory keeps:
@@ -202,7 +236,7 @@ Large binary caches (`*.parquet`, `*.npz`, model dumps) are **not** included. Sc
 ## Licensing
 
 - **Source code** (`v2/**/scripts/*.py`): [MIT License](../LICENSE)
-- **Documentation, summaries, JSON results, cache metadata, and plots:** [CC-BY-4.0](../LICENSE-WEIGHTS.md)
+- **Documentation, summaries, JSON results, cache metadata, plots, manifests, and Phase 7 frozen weights:** [CC-BY-4.0](../LICENSE-WEIGHTS.md)
 - **Underlying weather/radar/terrain data:** public NOAA/NWS/SPC/IEM products and the Copernicus DEM license already documented in the root README
 
 Copyright © 2026 Reggie Dotson and TorCast Contributors.

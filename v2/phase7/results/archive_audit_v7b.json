@@ -1,0 +1,86 @@
+{
+  "n_manifest_windows": 138,
+  "n_parquet_present": 138,
+  "missing_parquet": [],
+  "empty_windows": [
+    "tier1_2023-03-27_KMXX_00_10"
+  ],
+  "missing_patch_npz": [
+    "tier1_2023-03-27_KMXX_00_10"
+  ],
+  "n_days": 54,
+  "objs": 559012,
+  "mid_neg": 0,
+  "dp_neg": 0,
+  "mid_nan": 1960,
+  "dp_nan": 0,
+  "patch_rows": 559012,
+  "patch_bytes": 1855994697,
+  "patch_bad": 0,
+  "mid_ts_after_cut": 0,
+  "dp_ts_after_cut": 0,
+  "n_volumes": 8954,
+  "cuts_per_volume_dist": {
+    "1": 1312,
+    "2": 2296,
+    "3": 5074,
+    "4": 272
+  },
+  "frac_volumes_multi_lowcut_ge2": 0.8534733080187625,
+  "frac_volumes_ge3_lowcuts": 0.597051597051597,
+  "mid_level_by_range": {
+    "<25km": {
+      "n": 43678,
+      "mid_ht_km_median": 3.64,
+      "mid_ht_km_p25": 3.29,
+      "mid_ht_km_p75": 4.0,
+      "frac_mid_ht_3_5km": 0.827,
+      "frac_mid_ht_2p5_6km": 0.8857,
+      "mid_el_deg_median": 12.35,
+      "frac_mid_el_gt_2p7": 0.9922
+    },
+    "25-50km": {
+      "n": 60935,
+      "mid_ht_km_median": 3.9,
+      "mid_ht_km_p25": 3.68,
+      "mid_ht_km_p75": 4.16,
+      "frac_mid_ht_3_5km": 0.9858,
+      "frac_mid_ht_2p5_6km": 0.9923,
+      "mid_el_deg_median": 6.37,
+      "frac_mid_el_gt_2p7": 0.9931
+    },
+    "<50km": {
+      "n": 104613,
+      "mid_ht_km_median": 3.81,
+      "mid_ht_km_p25": 3.59,
+      "mid_ht_km_p75": 4.11,
+      "frac_mid_ht_3_5km": 0.9195,
+      "frac_mid_ht_2p5_6km": 0.9478,
+      "mid_el_deg_median": 7.95,
+      "frac_mid_el_gt_2p7": 0.9927
+    },
+    "50-100km": {
+      "n": 156909,
+      "mid_ht_km_median": 4.0,
+      "mid_ht_km_p25": 3.72,
+      "mid_ht_km_p75": 4.23,
+      "frac_mid_ht_3_5km": 0.9947,
+      "frac_mid_ht_2p5_6km": 0.9952,
+      "mid_el_deg_median": 2.46,
+      "frac_mid_el_gt_2p7": 0.4975
+    },
+    ">=100km": {
+      "n": 297490,
+      "mid_ht_km_median": 4.1,
+      "mid_ht_km_p25": 3.81,
+      "mid_ht_km_p75": 4.41,
+      "frac_mid_ht_3_5km": 0.9931,
+      "frac_mid_ht_2p5_6km": 0.9968,
+      "mid_el_deg_median": 1.32,
+      "frac_mid_el_gt_2p7": 0.0
+    }
+  },
+  "disk_free_gb": 38.8,
+  "patch_total_gb": 1.856,
+  "scans_total_gb": 0.157
+}

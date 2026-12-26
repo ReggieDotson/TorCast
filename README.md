@@ -7,7 +7,7 @@
 TorCast ships as two complementary research products:
 
 - **TorCast v1 — Live 30-Minute Operational Grid Model.** A frozen 263-cell MS/AL/TN nowcaster that publishes 1–2 hr and 1–6 hr tornado probabilities every 30 minutes. This is the live site above.
-- **TorCast v2 — Storm-Scale NEXRAD Research (Phases 1–6).** A locked 2024–2025 blind-test archive that tracks individual rotating storms and draws warning-scale cones. Full methods, scripts, JSON, and figures are in [`v2/`](v2/README.md). v2 is **not** the live operational feed.
+- **TorCast v2 — Storm-Scale NEXRAD Research (Phases 1–7).** A locked 2024–2025 blind-test archive that tracks individual rotating storms and draws warning-scale cones. Full methods, scripts, JSON, and figures are in [`v2/`](v2/README.md). v2 is **not** the live operational feed.
 
 > **⚠️ Experimental Research Disclaimer — Not an Official Warning System**  
 > TorCast is an independent, open-source research project designed for scientific experimentation and situational awareness. It is **not** an official forecast product and must **never** be used as a substitute for official **NOAA/NWS/SPC** watches, warnings, or emergency management instructions. For life-safety decisions, always rely on [weather.gov](https://www.weather.gov/) and [spc.noaa.gov](https://www.spc.noaa.gov/).
@@ -43,6 +43,40 @@ Plain-English result from the locked 2024–2025 storm-scale blind test (15 days
 ![TorCast v2 Phase 6 outbreak maps](v2/phase6_loyo_ensemble/plots/v2_phase6_outbreak_maps.png)
 
 The live operational product remains **TorCast v1** at [vectorworx.io/torcast/live](https://vectorworx.io/torcast/live).
+
+---
+
+## TorCast v2 Phase 7A–7E Checkpoint (26 December 2026)
+
+Full study, scripts, hash-locked manifests, frozen weights, and figures: [`v2/phase7/`](v2/phase7/README.md). This checkpoint is published as open-science defensive prior art (MIT code, CC-BY-4.0 weights and documentation).
+
+Phase 7 audited the Phase 6 evaluation for causal and leakage issues (7A), expanded the 2017–2023 development archive and fixed close-range mid-level radar sampling (7B), tested causal track smoothing (7C), added an **18-channel spatial radar CNN** fused with the tabular model and a causal EWMA (7D), and ran a **preregistered, zero-retraining confirmatory test** (7E).
+
+| Cohort | System | POD | EF2+ POD | FAR | CSI_r | CSI_c | Median lead (min) | Median cone area (km²) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| **Tier 1 Dev** (2017–2023, 54 days, 656 tornadoes) | **TorCast 7D fusion** | 77.1% | **92.6%** | **50.3%** | **0.4328** | **0.5343** | **24.1** | **517** |
+| | NWS Initial | **81.6%** | 92.6% | 53.5% | 0.4207 | 0.4644 | 16.0 | 979 |
+| **Tier 2 OOS** (2024–2025, 15 days, 205 tornadoes) | **TorCast 7D fusion** | 78.5% | **96.7%** | **53.9%** | **0.4095** | **0.5095** | **24.5** | **512** |
+| | NWS Initial | **82.0%** | 96.7% | 58.2% | 0.3831 | 0.4190 | 17.0 | 1,076 |
+| **Sealed Tier 3** (2025–2026, 43 marginal days, 101 tornadoes) | TorCast 7D fusion | 55.4% | **100.0%** (4/4) | 71.3% | 0.2332 | 0.3060 | **15.2** | **450** |
+| | **NWS Initial** | **69.3%** | 100.0% (4/4) | **65.1%** | **0.3025** | **0.3571** | 15.0 | 794 |
+| **Combined OOS** (Tier 2 + Tier 3, 58 days, 306 tornadoes) | TorCast 7D fusion | 70.9% | **97.1%** | **60.1%** | 0.3427 | **0.4349** | **21.7** | **500** |
+| | NWS Initial | **77.8%** | 97.1% | 60.3% | **0.3570** | 0.3987 | 17.0 | 992 |
+
+![TorCast v2 Phase 7E confirmatory scorecard](v2/phase7/plots/phase7e_scorecard.png)
+
+**What held up**
+
+- **Beat Official NWS Initial Polygons on outbreak-dense days:** Tier 1 CSI_r **0.4328 vs 0.4207**; out-of-sample Tier 2 CSI_r **0.4095 vs 0.3831**, with **+7.5 min** median lead and **−52%** median cone area, and an EF2+ tie at 96.7%.
+- **18-channel spatial radar CNN breakthrough:** the fusion beat the tabular-only model in every cohort (Tier 1, Tier 2, Sealed Tier 3, Combined OOS), including **4/4 vs 1/4** EF2+ tornadoes on Sealed Tier 3.
+- **Close-range `<50 km` blind spot fixed:** lifting the old 2.7° elevation cap restored true 3–5 km mid-level sampling; `<50 km` detection on the original 21 days rose from **40.7% to 67.8%**.
+- **Zero urban bias:** combined out-of-sample NLCD urban/impervious correlation **ρ = −0.0029** across 543,131 detections. Initial cones stayed **43–52% smaller** than NWS Initial.
+
+**What did not hold up**
+
+- **Sealed Tier 3 (marginal days) trailed NWS Initial:** CSI_r **0.2332 vs 0.3025**, POD 55.4% vs 69.3%, FAR **71.3% vs 65.1%**. Thresholds calibrated on outbreak-heavy days over-triggered on weak marginal convection, and integrated warned area-time was about 2.1× NWS Initial even though each cone was smaller. **Frozen Phase 7D did not cleanly beat NWS Initial out of sample.**
+- **Next: Phase 8 marginal-day calibration** — base-rate / environmental-regime threshold calibration using the real-time storm environment, plus more marginal non-tornadic convection in training.
+
 
 ---
 
@@ -189,7 +223,7 @@ TorCast/
 ├── metrics/                           # Machine-readable test, validation, inventory & bias JSONs
 ├── plots/                             # Blind test, Phase 4, and Phase 3 evaluation charts
 ├── research/                          # Sanitized reproducible Phase 1a–4 & blind-test scripts
-└── v2/                                # TorCast v2 Phases 1–6 storm-scale NEXRAD research
+└── v2/                                # TorCast v2 Phases 1–7 storm-scale NEXRAD research (Phase 7 checkpoint in v2/phase7/)
 ```
 
 ---
@@ -200,6 +234,7 @@ TorCast/
 - **[Model Card (`MODEL_CARD.md`)](MODEL_CARD.md):** Intended/out-of-scope uses, fairness/reporting bias notes, calibration details, and versioned model specs.
 - **[Data Provenance (`docs/DATA_PROVENANCE.md`)](docs/DATA_PROVENANCE.md):** Every verified NOAA/IEM/AWS/USGS/Copernicus endpoint, temporal coverage, and archive gap.
 - **[TorCast v2 Research Archive (`v2/README.md`)](v2/README.md):** Storm-scale Phases 1–6 methods, locked 2024–2025 NWS benchmark, plots, and per-phase scripts/results.
+- **[TorCast v2 Phase 7A–7E Checkpoint (`v2/phase7/README.md`)](v2/phase7/README.md):** Spatial radar CNN fusion, audited causal evaluation, and the preregistered sealed Tier 3 confirmatory test.
 
 ## Licensing
 

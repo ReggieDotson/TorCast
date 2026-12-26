@@ -1,0 +1,340 @@
+{
+  "by_year": {
+    "2025": 9,
+    "2026": 27
+  },
+  "days": [
+    {
+      "day": "2025-06-06",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "SLGT_stratified_1of6",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "LT_0.05",
+      "synoptic_event_id": "T3_EVT_2025-06-06_07",
+      "yr": 2025
+    },
+    {
+      "day": "2025-06-07",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "ENH",
+      "spc_day1_tor_prob": "LT_0.05",
+      "synoptic_event_id": "T3_EVT_2025-06-06_07",
+      "yr": 2025
+    },
+    {
+      "day": "2025-06-18",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "ENH",
+      "spc_day1_tor_prob": "LT_0.05",
+      "synoptic_event_id": "T3_EVT_2025-06-18",
+      "yr": 2025
+    },
+    {
+      "day": "2025-09-23",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "SLGT_stratified_1of6",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "LT_0.05",
+      "synoptic_event_id": "T3_EVT_2025-09-23",
+      "yr": 2025
+    },
+    {
+      "day": "2025-10-18",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "0.05",
+      "synoptic_event_id": "T3_EVT_2025-10-18",
+      "yr": 2025
+    },
+    {
+      "day": "2025-10-25",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "0.05",
+      "synoptic_event_id": "T3_EVT_2025-10-25_26",
+      "yr": 2025
+    },
+    {
+      "day": "2025-10-26",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "0.05",
+      "synoptic_event_id": "T3_EVT_2025-10-25_26",
+      "yr": 2025
+    },
+    {
+      "day": "2025-11-24",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "0.05",
+      "synoptic_event_id": "T3_EVT_2025-11-24_25",
+      "yr": 2025
+    },
+    {
+      "day": "2025-11-25",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "0.05",
+      "synoptic_event_id": "T3_EVT_2025-11-24_25",
+      "yr": 2025
+    },
+    {
+      "day": "2026-01-09",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "0.05",
+      "synoptic_event_id": "T3_EVT_2026-01-09_10",
+      "yr": 2026
+    },
+    {
+      "day": "2026-01-10",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "0.05",
+      "synoptic_event_id": "T3_EVT_2026-01-09_10",
+      "yr": 2026
+    },
+    {
+      "day": "2026-01-25",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "0.05",
+      "synoptic_event_id": "T3_EVT_2026-01-25",
+      "yr": 2026
+    },
+    {
+      "day": "2026-02-14",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "0.05",
+      "synoptic_event_id": "T3_EVT_2026-02-14_15",
+      "yr": 2026
+    },
+    {
+      "day": "2026-02-15",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "0.05",
+      "synoptic_event_id": "T3_EVT_2026-02-14_15",
+      "yr": 2026
+    },
+    {
+      "day": "2026-03-10",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "SLGT_stratified_1of6",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "LT_0.05",
+      "synoptic_event_id": "T3_EVT_2026-03-10_11",
+      "yr": 2026
+    },
+    {
+      "day": "2026-03-11",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "0.05",
+      "synoptic_event_id": "T3_EVT_2026-03-10_11",
+      "yr": 2026
+    },
+    {
+      "day": "2026-03-15",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "ENH",
+      "spc_day1_tor_prob": "0.10",
+      "synoptic_event_id": "T3_EVT_2026-03-15_16",
+      "yr": 2026
+    },
+    {
+      "day": "2026-03-16",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "0.05",
+      "synoptic_event_id": "T3_EVT_2026-03-15_16",
+      "yr": 2026
+    },
+    {
+      "day": "2026-04-02",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "0.05",
+      "synoptic_event_id": "T3_EVT_2026-04-02",
+      "yr": 2026
+    },
+    {
+      "day": "2026-04-24",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "0.05",
+      "synoptic_event_id": "T3_EVT_2026-04-24",
+      "yr": 2026
+    },
+    {
+      "day": "2026-04-27",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "MDT",
+      "spc_day1_tor_prob": "0.15",
+      "synoptic_event_id": "T3_EVT_2026-04-27_28",
+      "yr": 2026
+    },
+    {
+      "day": "2026-04-28",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "ENH",
+      "spc_day1_tor_prob": "0.05",
+      "synoptic_event_id": "T3_EVT_2026-04-27_28",
+      "yr": 2026
+    },
+    {
+      "day": "2026-05-05",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "0.05",
+      "synoptic_event_id": "T3_EVT_2026-05-05_07",
+      "yr": 2026
+    },
+    {
+      "day": "2026-05-06",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "ENH",
+      "spc_day1_tor_prob": "0.10",
+      "synoptic_event_id": "T3_EVT_2026-05-05_07",
+      "yr": 2026
+    },
+    {
+      "day": "2026-05-07",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "0.05",
+      "synoptic_event_id": "T3_EVT_2026-05-05_07",
+      "yr": 2026
+    },
+    {
+      "day": "2026-06-01",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "SLGT_stratified_1of6",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "LT_0.05",
+      "synoptic_event_id": "T3_EVT_2026-06-01",
+      "yr": 2026
+    },
+    {
+      "day": "2026-06-18",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "0.10",
+      "synoptic_event_id": "T3_EVT_2026-06-18",
+      "yr": 2026
+    },
+    {
+      "day": "2026-06-22",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "SLGT_stratified_1of6",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "LT_0.05",
+      "synoptic_event_id": "T3_EVT_2026-06-22",
+      "yr": 2026
+    },
+    {
+      "day": "2026-07-11",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "SLGT_stratified_1of6",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "LT_0.05",
+      "synoptic_event_id": "T3_EVT_2026-07-11",
+      "yr": 2026
+    },
+    {
+      "day": "2026-08-12",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "SLGT_stratified_1of6",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "LT_0.05",
+      "synoptic_event_id": "T3_EVT_2026-08-12",
+      "yr": 2026
+    },
+    {
+      "day": "2026-10-09",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "0.10",
+      "synoptic_event_id": "T3_EVT_2026-10-09",
+      "yr": 2026
+    },
+    {
+      "day": "2026-12-03",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "0.05",
+      "synoptic_event_id": "T3_EVT_2026-12-03",
+      "yr": 2026
+    },
+    {
+      "day": "2026-12-05",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "0.05",
+      "synoptic_event_id": "T3_EVT_2026-12-05_06",
+      "yr": 2026
+    },
+    {
+      "day": "2026-12-06",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "ENH",
+      "spc_day1_tor_prob": "0.05",
+      "synoptic_event_id": "T3_EVT_2026-12-05_06",
+      "yr": 2026
+    },
+    {
+      "day": "2026-12-22",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "0.05",
+      "synoptic_event_id": "T3_EVT_2026-12-22_23",
+      "yr": 2026
+    },
+    {
+      "day": "2026-12-23",
+      "monitoring_protocol": "ALL_CORE8_RADARS_15_150KM_ACTIVE_CONVECTION_WINDOW_FROZEN_PRE_MODEL",
+      "selection_rule": "ENH_or_TOR5pct",
+      "spc_day1_cat": "SLGT",
+      "spc_day1_tor_prob": "0.05",
+      "synoptic_event_id": "T3_EVT_2026-12-22_23",
+      "yr": 2026
+    }
+  ],
+  "locked_at_utc": "2026-12-26T04:08:00Z",
+  "manifest_version": "torcast_v2_phase7b_tier3_v1",
+  "n_days": 36,
+  "n_enh_or_tor5": 29,
+  "n_slgt_stratified": 7,
+  "n_synoptic_events": 24,
+  "outcome_inspection_status": "SEALED_ZERO_OUTCOME_INSPECTION",
+  "selection_rule": "100% pre-event 12/13Z SPC Day-1 Outlook intersecting core-8 domain [-91.2,-85.2]x[30.2,36.8]: ALL (Cat>=ENH or TorProb>=5%) plus every 6th chronological SLGT-only day; >=2 days separated from Tier 2. ZERO tornado or warning outcomes inspected."
+}
