@@ -1,0 +1,5979 @@
+{
+  "generated_by": "torcast_v2_phase8/compute_missed_tornado_sizes.py",
+  "phase8_manifest_sha256": "e80e2b7b6819b9d376e45141433ec4516ef3121f475ef79a93fd15214274e285",
+  "models_audited": [
+    "NWS_Initial_Audited",
+    "7D_Fus_EWMA_Uncon",
+    "P8A_WinFr14_Uncon"
+  ],
+  "path_data_provenance": {
+    "2017_2023": "spc_tier1_2017_2023.parquet (finalized SPC archive, len in miles, wid in yards)",
+    "2024_2025": "spc_official_2024_2025.parquet (finalized SPC archive, len in miles, wid in yards)",
+    "tier3_2025": "Joined by tor_id to spc_official_2024_2025.parquet (finalized len/wid)",
+    "tier3_2026": "Official SPC filtered daily storm reports (filtered_torn.csv); preliminary EF ratings parsed from survey comments; NO finalized len/wid available \u2014 excluded from median/IQR statistics"
+  },
+  "verification_vs_phase8_results_json": [
+    {
+      "cohort": "tier1_all",
+      "model": "NWS_Initial_Audited",
+      "computed_pod": 0.8155,
+      "phase8_pod": 0.8155,
+      "pod_diff": 0.0,
+      "computed_ef2": 0.9259,
+      "phase8_ef2": 0.9259,
+      "ef2_diff": 0.0,
+      "exact_match": true
+    },
+    {
+      "cohort": "tier1_all",
+      "model": "7D_Fus_EWMA_Uncon",
+      "computed_pod": 0.7759,
+      "phase8_pod": 0.7759,
+      "pod_diff": 0.0,
+      "computed_ef2": 0.9259,
+      "phase8_ef2": 0.9259,
+      "ef2_diff": 0.0,
+      "exact_match": true
+    },
+    {
+      "cohort": "tier1_all",
+      "model": "P8A_WinFr14_Uncon",
+      "computed_pod": 0.7439,
+      "phase8_pod": 0.7439,
+      "pod_diff": 0.0,
+      "computed_ef2": 0.9111,
+      "phase8_ef2": 0.9111,
+      "ef2_diff": 0.0,
+      "exact_match": true
+    },
+    {
+      "cohort": "tier2_oos",
+      "model": "NWS_Initial_Audited",
+      "computed_pod": 0.8195,
+      "phase8_pod": 0.8195,
+      "pod_diff": 0.0,
+      "computed_ef2": 0.9667,
+      "phase8_ef2": 0.9667,
+      "ef2_diff": 0.0,
+      "exact_match": true
+    },
+    {
+      "cohort": "tier2_oos",
+      "model": "7D_Fus_EWMA_Uncon",
+      "computed_pod": 0.7854,
+      "phase8_pod": 0.7854,
+      "pod_diff": 0.0,
+      "computed_ef2": 0.9667,
+      "phase8_ef2": 0.9667,
+      "ef2_diff": 0.0,
+      "exact_match": true
+    },
+    {
+      "cohort": "tier2_oos",
+      "model": "P8A_WinFr14_Uncon",
+      "computed_pod": 0.7415,
+      "phase8_pod": 0.7415,
+      "pod_diff": 0.0,
+      "computed_ef2": 0.9333,
+      "phase8_ef2": 0.9333,
+      "ef2_diff": 0.0,
+      "exact_match": true
+    },
+    {
+      "cohort": "tier3_diagnostic_now_seen",
+      "model": "NWS_Initial_Audited",
+      "computed_pod": 0.6931,
+      "phase8_pod": 0.6931,
+      "pod_diff": 0.0,
+      "computed_ef2": 1.0,
+      "phase8_ef2": 1.0,
+      "ef2_diff": 0.0,
+      "exact_match": true
+    },
+    {
+      "cohort": "tier3_diagnostic_now_seen",
+      "model": "7D_Fus_EWMA_Uncon",
+      "computed_pod": 0.5545,
+      "phase8_pod": 0.5545,
+      "pod_diff": 0.0,
+      "computed_ef2": 1.0,
+      "phase8_ef2": 1.0,
+      "ef2_diff": 0.0,
+      "exact_match": true
+    },
+    {
+      "cohort": "tier3_diagnostic_now_seen",
+      "model": "P8A_WinFr14_Uncon",
+      "computed_pod": 0.495,
+      "phase8_pod": 0.495,
+      "pod_diff": 0.0,
+      "computed_ef2": 0.75,
+      "phase8_ef2": 0.75,
+      "ef2_diff": 0.0,
+      "exact_match": true
+    },
+    {
+      "cohort": "combined_oos",
+      "model": "NWS_Initial_Audited",
+      "computed_pod": 0.7778,
+      "phase8_pod": 0.7778,
+      "pod_diff": 0.0,
+      "computed_ef2": 0.9706,
+      "phase8_ef2": 0.9706,
+      "ef2_diff": 0.0,
+      "exact_match": true
+    },
+    {
+      "cohort": "combined_oos",
+      "model": "7D_Fus_EWMA_Uncon",
+      "computed_pod": 0.7092,
+      "phase8_pod": 0.7092,
+      "pod_diff": 0.0,
+      "computed_ef2": 0.9706,
+      "phase8_ef2": 0.9706,
+      "ef2_diff": 0.0,
+      "exact_match": true
+    },
+    {
+      "cohort": "combined_oos",
+      "model": "P8A_WinFr14_Uncon",
+      "computed_pod": 0.6601,
+      "phase8_pod": 0.6601,
+      "pod_diff": 0.0,
+      "computed_ef2": 0.9118,
+      "phase8_ef2": 0.9118,
+      "ef2_diff": 0.0,
+      "exact_match": true
+    }
+  ],
+  "regional_spc_2017_2025_baseline": {
+    "EFU": {
+      "n_tornadoes": 36,
+      "len_mi": {
+        "n": 36,
+        "median": 1.15,
+        "p25": 0.31,
+        "p75": 2.78,
+        "min": 0.01,
+        "max": 7.74
+      },
+      "wid_yd": {
+        "n": 36,
+        "median": 27.5,
+        "p25": 25.0,
+        "p75": 50.0,
+        "min": 1.0,
+        "max": 200.0
+      }
+    },
+    "EF0": {
+      "n_tornadoes": 875,
+      "len_mi": {
+        "n": 875,
+        "median": 1.4,
+        "p25": 0.53,
+        "p75": 3.06,
+        "min": 0.01,
+        "max": 24.84
+      },
+      "wid_yd": {
+        "n": 875,
+        "median": 75.0,
+        "p25": 50.0,
+        "p75": 100.0,
+        "min": 3.0,
+        "max": 1230.0
+      }
+    },
+    "EF1": {
+      "n_tornadoes": 1118,
+      "len_mi": {
+        "n": 1118,
+        "median": 3.48,
+        "p25": 1.61,
+        "p75": 6.57,
+        "min": 0.01,
+        "max": 37.34
+      },
+      "wid_yd": {
+        "n": 1118,
+        "median": 175.0,
+        "p25": 100.0,
+        "p75": 325.0,
+        "min": 1.0,
+        "max": 1800.0
+      }
+    },
+    "EF2": {
+      "n_tornadoes": 279,
+      "len_mi": {
+        "n": 279,
+        "median": 8.81,
+        "p25": 4.21,
+        "p75": 15.25,
+        "min": 0.22,
+        "max": 125.76
+      },
+      "wid_yd": {
+        "n": 279,
+        "median": 475.0,
+        "p25": 250.0,
+        "p75": 800.0,
+        "min": 25.0,
+        "max": 2640.0
+      }
+    },
+    "EF3": {
+      "n_tornadoes": 51,
+      "len_mi": {
+        "n": 51,
+        "median": 19.34,
+        "p25": 10.25,
+        "p75": 37.37,
+        "min": 2.6,
+        "max": 122.62
+      },
+      "wid_yd": {
+        "n": 51,
+        "median": 880.0,
+        "p25": 450.0,
+        "p75": 1500.0,
+        "min": 100.0,
+        "max": 2300.0
+      }
+    },
+    "EF4+": {
+      "n_tornadoes": 10,
+      "len_mi": {
+        "n": 10,
+        "median": 56.49,
+        "p25": 42.29,
+        "p75": 67.89,
+        "min": 8.39,
+        "max": 168.53
+      },
+      "wid_yd": {
+        "n": 10,
+        "median": 1825.0,
+        "p25": 1390.0,
+        "p75": 2190.25,
+        "min": 900.0,
+        "max": 3960.0
+      }
+    }
+  },
+  "cohorts": {
+    "tier1_all": {
+      "label": "Tier 1 Nested LOYO (2017-2023, 54d)",
+      "n_tornadoes": 656,
+      "n_ef2_plus": 135,
+      "n_with_path_data": 656,
+      "n_2026_prelim_no_path_data": 0,
+      "ef_distribution": {
+        "EFU": 5,
+        "EF0": 193,
+        "EF1": 323,
+        "EF2": 111,
+        "EF3": 18,
+        "EF4+": 6
+      },
+      "models": {
+        "NWS_Initial_Audited": {
+          "total": 656,
+          "hits": 535,
+          "misses": 121,
+          "pod": 0.8155,
+          "ef2_plus": {
+            "total": 135,
+            "hits": 125,
+            "misses": 10,
+            "pod": 0.9259,
+            "missed_events": [
+              {
+                "tor_id": "516",
+                "day_utc": "2018-03-20",
+                "ef": "EF2",
+                "len_mi": 15.73,
+                "wid_yd": 2000.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "576",
+                "day_utc": "2018-04-14",
+                "ef": "EF2",
+                "len_mi": 8.49,
+                "wid_yd": 780.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "1168",
+                "day_utc": "2020-03-03",
+                "ef": "EF2",
+                "len_mi": 14.8,
+                "wid_yd": 100.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "1172",
+                "day_utc": "2020-03-03",
+                "ef": "EF3",
+                "len_mi": 60.13,
+                "wid_yd": 1600.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "1220",
+                "day_utc": "2020-04-13",
+                "ef": "EF2",
+                "len_mi": 8.88,
+                "wid_yd": 860.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "1403",
+                "day_utc": "2021-12-11",
+                "ef": "EF2",
+                "len_mi": 15.16,
+                "wid_yd": 600.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "1748",
+                "day_utc": "2022-11-30",
+                "ef": "EF2",
+                "len_mi": 8.42,
+                "wid_yd": 1100.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "2031",
+                "day_utc": "2022-04-05",
+                "ef": "EF2",
+                "len_mi": 9.46,
+                "wid_yd": 800.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "2221",
+                "day_utc": "2023-03-25",
+                "ef": "EF2",
+                "len_mi": 4.94,
+                "wid_yd": 125.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "2230",
+                "day_utc": "2023-03-27",
+                "ef": "EF2",
+                "len_mi": 5.77,
+                "wid_yd": 750.0,
+                "is_2026_prelim": false
+              }
+            ]
+          },
+          "weak_efu_ef0_ef1": {
+            "total": 521,
+            "hits": 410,
+            "misses": 111,
+            "share_of_all_misses": 0.9174
+          },
+          "path_size_coverage": {
+            "hits_with_path_data": 535,
+            "hits_2026_no_path_data": 0,
+            "misses_with_path_data": 121,
+            "misses_2026_no_path_data": 0
+          },
+          "all_hits_len_mi": {
+            "n": 535,
+            "median": 4.8,
+            "p25": 2.33,
+            "p75": 9.05,
+            "min": 0.11,
+            "max": 168.53
+          },
+          "all_misses_len_mi": {
+            "n": 121,
+            "median": 3.14,
+            "p25": 1.11,
+            "p75": 6.6,
+            "min": 0.08,
+            "max": 60.13
+          },
+          "all_hits_wid_yd": {
+            "n": 535,
+            "median": 250.0,
+            "p25": 100.0,
+            "p75": 500.0,
+            "min": 1.0,
+            "max": 3960.0
+          },
+          "all_misses_wid_yd": {
+            "n": 121,
+            "median": 150.0,
+            "p25": 75.0,
+            "p75": 300.0,
+            "min": 10.0,
+            "max": 2000.0
+          },
+          "by_ef": {
+            "EFU": {
+              "total": 5,
+              "hits": 2,
+              "misses": 3,
+              "pod": 0.4,
+              "hit_len_mi": {
+                "n": 2,
+                "median": 2.66,
+                "p25": 1.69,
+                "p75": 3.62,
+                "min": 0.73,
+                "max": 4.58
+              },
+              "miss_len_mi": {
+                "n": 3,
+                "median": 2.83,
+                "p25": 1.63,
+                "p75": 3.34,
+                "min": 0.43,
+                "max": 3.85
+              },
+              "hit_wid_yd": {
+                "n": 2,
+                "median": 125.0,
+                "p25": 87.5,
+                "p75": 162.5,
+                "min": 50.0,
+                "max": 200.0
+              },
+              "miss_wid_yd": {
+                "n": 3,
+                "median": 25.0,
+                "p25": 25.0,
+                "p75": 25.0,
+                "min": 25.0,
+                "max": 25.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF0": {
+              "total": 193,
+              "hits": 137,
+              "misses": 56,
+              "pod": 0.7098,
+              "hit_len_mi": {
+                "n": 137,
+                "median": 2.58,
+                "p25": 1.11,
+                "p75": 4.25,
+                "min": 0.12,
+                "max": 10.95
+              },
+              "miss_len_mi": {
+                "n": 56,
+                "median": 1.81,
+                "p25": 0.86,
+                "p75": 3.35,
+                "min": 0.08,
+                "max": 9.4
+              },
+              "hit_wid_yd": {
+                "n": 137,
+                "median": 90.0,
+                "p25": 50.0,
+                "p75": 150.0,
+                "min": 3.0,
+                "max": 1000.0
+              },
+              "miss_wid_yd": {
+                "n": 56,
+                "median": 90.0,
+                "p25": 50.0,
+                "p75": 150.0,
+                "min": 10.0,
+                "max": 430.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF1": {
+              "total": 323,
+              "hits": 271,
+              "misses": 52,
+              "pod": 0.839,
+              "hit_len_mi": {
+                "n": 271,
+                "median": 4.73,
+                "p25": 2.5,
+                "p75": 8.16,
+                "min": 0.11,
+                "max": 37.34
+              },
+              "miss_len_mi": {
+                "n": 52,
+                "median": 4.65,
+                "p25": 1.8,
+                "p75": 8.41,
+                "min": 0.15,
+                "max": 30.7
+              },
+              "hit_wid_yd": {
+                "n": 271,
+                "median": 275.0,
+                "p25": 150.0,
+                "p75": 492.5,
+                "min": 1.0,
+                "max": 1800.0
+              },
+              "miss_wid_yd": {
+                "n": 52,
+                "median": 237.5,
+                "p25": 100.0,
+                "p75": 450.0,
+                "min": 50.0,
+                "max": 1700.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF2": {
+              "total": 111,
+              "hits": 102,
+              "misses": 9,
+              "pod": 0.9189,
+              "hit_len_mi": {
+                "n": 102,
+                "median": 10.0,
+                "p25": 5.87,
+                "p75": 16.53,
+                "min": 0.99,
+                "max": 43.08
+              },
+              "miss_len_mi": {
+                "n": 9,
+                "median": 8.88,
+                "p25": 8.42,
+                "p75": 14.8,
+                "min": 4.94,
+                "max": 15.73
+              },
+              "hit_wid_yd": {
+                "n": 102,
+                "median": 500.0,
+                "p25": 300.0,
+                "p75": 845.0,
+                "min": 100.0,
+                "max": 1936.0
+              },
+              "miss_wid_yd": {
+                "n": 9,
+                "median": 780.0,
+                "p25": 600.0,
+                "p75": 860.0,
+                "min": 100.0,
+                "max": 2000.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF3": {
+              "total": 18,
+              "hits": 17,
+              "misses": 1,
+              "pod": 0.9444,
+              "hit_len_mi": {
+                "n": 17,
+                "median": 31.06,
+                "p25": 18.63,
+                "p75": 61.19,
+                "min": 5.83,
+                "max": 122.62
+              },
+              "miss_len_mi": {
+                "n": 1,
+                "median": 60.13,
+                "p25": 60.13,
+                "p75": 60.13,
+                "min": 60.13,
+                "max": 60.13
+              },
+              "hit_wid_yd": {
+                "n": 17,
+                "median": 1320.0,
+                "p25": 800.0,
+                "p75": 1500.0,
+                "min": 215.0,
+                "max": 2175.0
+              },
+              "miss_wid_yd": {
+                "n": 1,
+                "median": 1600.0,
+                "p25": 1600.0,
+                "p75": 1600.0,
+                "min": 1600.0,
+                "max": 1600.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF4+": {
+              "total": 6,
+              "hits": 6,
+              "misses": 0,
+              "pod": 1.0,
+              "hit_len_mi": {
+                "n": 6,
+                "median": 53.0,
+                "p25": 26.23,
+                "p75": 67.89,
+                "min": 8.39,
+                "max": 168.53
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 6,
+                "median": 1893.0,
+                "p25": 1662.5,
+                "p75": 2434.0,
+                "min": 900.0,
+                "max": 3960.0
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            }
+          }
+        },
+        "7D_Fus_EWMA_Uncon": {
+          "total": 656,
+          "hits": 509,
+          "misses": 147,
+          "pod": 0.7759,
+          "ef2_plus": {
+            "total": 135,
+            "hits": 125,
+            "misses": 10,
+            "pod": 0.9259,
+            "missed_events": [
+              {
+                "tor_id": "209",
+                "day_utc": "2017-04-30",
+                "ef": "EF2",
+                "len_mi": 19.9,
+                "wid_yd": 880.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "386",
+                "day_utc": "2018-11-01",
+                "ef": "EF2",
+                "len_mi": 0.99,
+                "wid_yd": 200.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "461",
+                "day_utc": "2018-02-25",
+                "ef": "EF2",
+                "len_mi": 9.92,
+                "wid_yd": 100.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "576",
+                "day_utc": "2018-04-14",
+                "ef": "EF2",
+                "len_mi": 8.49,
+                "wid_yd": 780.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "1220",
+                "day_utc": "2020-04-13",
+                "ef": "EF2",
+                "len_mi": 8.88,
+                "wid_yd": 860.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "1469",
+                "day_utc": "2021-03-17",
+                "ef": "EF2",
+                "len_mi": 5.08,
+                "wid_yd": 1000.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "1776",
+                "day_utc": "2022-12-14",
+                "ef": "EF2",
+                "len_mi": 1.06,
+                "wid_yd": 250.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "1900",
+                "day_utc": "2022-03-30",
+                "ef": "EF2",
+                "len_mi": 17.27,
+                "wid_yd": 300.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "1913",
+                "day_utc": "2022-03-30",
+                "ef": "EF2",
+                "len_mi": 10.65,
+                "wid_yd": 1200.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "2230",
+                "day_utc": "2023-03-27",
+                "ef": "EF2",
+                "len_mi": 5.77,
+                "wid_yd": 750.0,
+                "is_2026_prelim": false
+              }
+            ]
+          },
+          "weak_efu_ef0_ef1": {
+            "total": 521,
+            "hits": 384,
+            "misses": 137,
+            "share_of_all_misses": 0.932
+          },
+          "path_size_coverage": {
+            "hits_with_path_data": 509,
+            "hits_2026_no_path_data": 0,
+            "misses_with_path_data": 147,
+            "misses_2026_no_path_data": 0
+          },
+          "all_hits_len_mi": {
+            "n": 509,
+            "median": 5.02,
+            "p25": 2.47,
+            "p75": 9.21,
+            "min": 0.14,
+            "max": 168.53
+          },
+          "all_misses_len_mi": {
+            "n": 147,
+            "median": 2.83,
+            "p25": 1.45,
+            "p75": 6.36,
+            "min": 0.08,
+            "max": 37.34
+          },
+          "all_hits_wid_yd": {
+            "n": 509,
+            "median": 250.0,
+            "p25": 100.0,
+            "p75": 500.0,
+            "min": 10.0,
+            "max": 3960.0
+          },
+          "all_misses_wid_yd": {
+            "n": 147,
+            "median": 150.0,
+            "p25": 75.0,
+            "p75": 300.0,
+            "min": 1.0,
+            "max": 1600.0
+          },
+          "by_ef": {
+            "EFU": {
+              "total": 5,
+              "hits": 3,
+              "misses": 2,
+              "pod": 0.6,
+              "hit_len_mi": {
+                "n": 3,
+                "median": 0.73,
+                "p25": 0.58,
+                "p75": 2.66,
+                "min": 0.43,
+                "max": 4.58
+              },
+              "miss_len_mi": {
+                "n": 2,
+                "median": 3.34,
+                "p25": 3.08,
+                "p75": 3.6,
+                "min": 2.83,
+                "max": 3.85
+              },
+              "hit_wid_yd": {
+                "n": 3,
+                "median": 50.0,
+                "p25": 37.5,
+                "p75": 125.0,
+                "min": 25.0,
+                "max": 200.0
+              },
+              "miss_wid_yd": {
+                "n": 2,
+                "median": 25.0,
+                "p25": 25.0,
+                "p75": 25.0,
+                "min": 25.0,
+                "max": 25.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF0": {
+              "total": 193,
+              "hits": 126,
+              "misses": 67,
+              "pod": 0.6528,
+              "hit_len_mi": {
+                "n": 126,
+                "median": 2.63,
+                "p25": 1.0,
+                "p75": 3.99,
+                "min": 0.14,
+                "max": 10.82
+              },
+              "miss_len_mi": {
+                "n": 67,
+                "median": 1.95,
+                "p25": 1.08,
+                "p75": 3.24,
+                "min": 0.08,
+                "max": 10.95
+              },
+              "hit_wid_yd": {
+                "n": 126,
+                "median": 100.0,
+                "p25": 50.0,
+                "p75": 150.0,
+                "min": 10.0,
+                "max": 660.0
+              },
+              "miss_wid_yd": {
+                "n": 67,
+                "median": 75.0,
+                "p25": 50.0,
+                "p75": 150.0,
+                "min": 3.0,
+                "max": 1000.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF1": {
+              "total": 323,
+              "hits": 255,
+              "misses": 68,
+              "pod": 0.7895,
+              "hit_len_mi": {
+                "n": 255,
+                "median": 5.04,
+                "p25": 2.58,
+                "p75": 8.3,
+                "min": 0.15,
+                "max": 30.32
+              },
+              "miss_len_mi": {
+                "n": 68,
+                "median": 3.98,
+                "p25": 1.9,
+                "p75": 7.71,
+                "min": 0.11,
+                "max": 37.34
+              },
+              "hit_wid_yd": {
+                "n": 255,
+                "median": 275.0,
+                "p25": 125.0,
+                "p75": 500.0,
+                "min": 25.0,
+                "max": 1800.0
+              },
+              "miss_wid_yd": {
+                "n": 68,
+                "median": 250.0,
+                "p25": 146.25,
+                "p75": 442.5,
+                "min": 1.0,
+                "max": 1600.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF2": {
+              "total": 111,
+              "hits": 101,
+              "misses": 10,
+              "pod": 0.9099,
+              "hit_len_mi": {
+                "n": 101,
+                "median": 10.07,
+                "p25": 6.0,
+                "p75": 15.49,
+                "min": 1.21,
+                "max": 43.08
+              },
+              "miss_len_mi": {
+                "n": 10,
+                "median": 8.69,
+                "p25": 5.25,
+                "p75": 10.47,
+                "min": 0.99,
+                "max": 19.9
+              },
+              "hit_wid_yd": {
+                "n": 101,
+                "median": 500.0,
+                "p25": 300.0,
+                "p75": 830.0,
+                "min": 100.0,
+                "max": 2000.0
+              },
+              "miss_wid_yd": {
+                "n": 10,
+                "median": 765.0,
+                "p25": 262.5,
+                "p75": 875.0,
+                "min": 100.0,
+                "max": 1200.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF3": {
+              "total": 18,
+              "hits": 18,
+              "misses": 0,
+              "pod": 1.0,
+              "hit_len_mi": {
+                "n": 18,
+                "median": 33.14,
+                "p25": 18.81,
+                "p75": 60.92,
+                "min": 5.83,
+                "max": 122.62
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 18,
+                "median": 1335.0,
+                "p25": 820.0,
+                "p75": 1575.0,
+                "min": 215.0,
+                "max": 2175.0
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF4+": {
+              "total": 6,
+              "hits": 6,
+              "misses": 0,
+              "pod": 1.0,
+              "hit_len_mi": {
+                "n": 6,
+                "median": 53.0,
+                "p25": 26.23,
+                "p75": 67.89,
+                "min": 8.39,
+                "max": 168.53
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 6,
+                "median": 1893.0,
+                "p25": 1662.5,
+                "p75": 2434.0,
+                "min": 900.0,
+                "max": 3960.0
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            }
+          }
+        },
+        "P8A_WinFr14_Uncon": {
+          "total": 656,
+          "hits": 488,
+          "misses": 168,
+          "pod": 0.7439,
+          "ef2_plus": {
+            "total": 135,
+            "hits": 123,
+            "misses": 12,
+            "pod": 0.9111,
+            "missed_events": [
+              {
+                "tor_id": "209",
+                "day_utc": "2017-04-30",
+                "ef": "EF2",
+                "len_mi": 19.9,
+                "wid_yd": 880.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "386",
+                "day_utc": "2018-11-01",
+                "ef": "EF2",
+                "len_mi": 0.99,
+                "wid_yd": 200.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "461",
+                "day_utc": "2018-02-25",
+                "ef": "EF2",
+                "len_mi": 9.92,
+                "wid_yd": 100.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "576",
+                "day_utc": "2018-04-14",
+                "ef": "EF2",
+                "len_mi": 8.49,
+                "wid_yd": 780.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "1220",
+                "day_utc": "2020-04-13",
+                "ef": "EF2",
+                "len_mi": 8.88,
+                "wid_yd": 860.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "1469",
+                "day_utc": "2021-03-17",
+                "ef": "EF2",
+                "len_mi": 5.08,
+                "wid_yd": 1000.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "1776",
+                "day_utc": "2022-12-14",
+                "ef": "EF2",
+                "len_mi": 1.06,
+                "wid_yd": 250.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "1900",
+                "day_utc": "2022-03-30",
+                "ef": "EF2",
+                "len_mi": 17.27,
+                "wid_yd": 300.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "1913",
+                "day_utc": "2022-03-30",
+                "ef": "EF2",
+                "len_mi": 10.65,
+                "wid_yd": 1200.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "2034",
+                "day_utc": "2022-04-05",
+                "ef": "EF2",
+                "len_mi": 4.36,
+                "wid_yd": 900.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "2230",
+                "day_utc": "2023-03-27",
+                "ef": "EF2",
+                "len_mi": 5.77,
+                "wid_yd": 750.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "2233",
+                "day_utc": "2023-03-27",
+                "ef": "EF2",
+                "len_mi": 15.41,
+                "wid_yd": 1450.0,
+                "is_2026_prelim": false
+              }
+            ]
+          },
+          "weak_efu_ef0_ef1": {
+            "total": 521,
+            "hits": 365,
+            "misses": 156,
+            "share_of_all_misses": 0.9286
+          },
+          "path_size_coverage": {
+            "hits_with_path_data": 488,
+            "hits_2026_no_path_data": 0,
+            "misses_with_path_data": 168,
+            "misses_2026_no_path_data": 0
+          },
+          "all_hits_len_mi": {
+            "n": 488,
+            "median": 5.05,
+            "p25": 2.49,
+            "p75": 9.21,
+            "min": 0.14,
+            "max": 168.53
+          },
+          "all_misses_len_mi": {
+            "n": 168,
+            "median": 2.95,
+            "p25": 1.46,
+            "p75": 6.47,
+            "min": 0.08,
+            "max": 37.34
+          },
+          "all_hits_wid_yd": {
+            "n": 488,
+            "median": 262.5,
+            "p25": 100.0,
+            "p75": 500.0,
+            "min": 10.0,
+            "max": 3960.0
+          },
+          "all_misses_wid_yd": {
+            "n": 168,
+            "median": 150.0,
+            "p25": 75.0,
+            "p75": 350.0,
+            "min": 1.0,
+            "max": 1600.0
+          },
+          "by_ef": {
+            "EFU": {
+              "total": 5,
+              "hits": 3,
+              "misses": 2,
+              "pod": 0.6,
+              "hit_len_mi": {
+                "n": 3,
+                "median": 0.73,
+                "p25": 0.58,
+                "p75": 2.66,
+                "min": 0.43,
+                "max": 4.58
+              },
+              "miss_len_mi": {
+                "n": 2,
+                "median": 3.34,
+                "p25": 3.08,
+                "p75": 3.6,
+                "min": 2.83,
+                "max": 3.85
+              },
+              "hit_wid_yd": {
+                "n": 3,
+                "median": 50.0,
+                "p25": 37.5,
+                "p75": 125.0,
+                "min": 25.0,
+                "max": 200.0
+              },
+              "miss_wid_yd": {
+                "n": 2,
+                "median": 25.0,
+                "p25": 25.0,
+                "p75": 25.0,
+                "min": 25.0,
+                "max": 25.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF0": {
+              "total": 193,
+              "hits": 121,
+              "misses": 72,
+              "pod": 0.6269,
+              "hit_len_mi": {
+                "n": 121,
+                "median": 2.63,
+                "p25": 0.97,
+                "p75": 3.83,
+                "min": 0.14,
+                "max": 10.82
+              },
+              "miss_len_mi": {
+                "n": 72,
+                "median": 2.02,
+                "p25": 1.29,
+                "p75": 3.82,
+                "min": 0.08,
+                "max": 10.95
+              },
+              "hit_wid_yd": {
+                "n": 121,
+                "median": 100.0,
+                "p25": 50.0,
+                "p75": 150.0,
+                "min": 10.0,
+                "max": 660.0
+              },
+              "miss_wid_yd": {
+                "n": 72,
+                "median": 75.0,
+                "p25": 50.0,
+                "p75": 150.0,
+                "min": 3.0,
+                "max": 1000.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF1": {
+              "total": 323,
+              "hits": 241,
+              "misses": 82,
+              "pod": 0.7461,
+              "hit_len_mi": {
+                "n": 241,
+                "median": 5.06,
+                "p25": 2.58,
+                "p75": 8.11,
+                "min": 0.15,
+                "max": 30.32
+              },
+              "miss_len_mi": {
+                "n": 82,
+                "median": 3.96,
+                "p25": 1.87,
+                "p75": 8.42,
+                "min": 0.11,
+                "max": 37.34
+              },
+              "hit_wid_yd": {
+                "n": 241,
+                "median": 275.0,
+                "p25": 150.0,
+                "p75": 500.0,
+                "min": 25.0,
+                "max": 1800.0
+              },
+              "miss_wid_yd": {
+                "n": 82,
+                "median": 250.0,
+                "p25": 117.5,
+                "p75": 450.0,
+                "min": 1.0,
+                "max": 1600.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF2": {
+              "total": 111,
+              "hits": 99,
+              "misses": 12,
+              "pod": 0.8919,
+              "hit_len_mi": {
+                "n": 99,
+                "median": 10.07,
+                "p25": 6.0,
+                "p75": 15.61,
+                "min": 1.21,
+                "max": 43.08
+              },
+              "miss_len_mi": {
+                "n": 12,
+                "median": 8.69,
+                "p25": 4.9,
+                "p75": 11.84,
+                "min": 0.99,
+                "max": 19.9
+              },
+              "hit_wid_yd": {
+                "n": 99,
+                "median": 500.0,
+                "p25": 300.0,
+                "p75": 800.0,
+                "min": 100.0,
+                "max": 2000.0
+              },
+              "miss_wid_yd": {
+                "n": 12,
+                "median": 820.0,
+                "p25": 287.5,
+                "p75": 925.0,
+                "min": 100.0,
+                "max": 1450.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF3": {
+              "total": 18,
+              "hits": 18,
+              "misses": 0,
+              "pod": 1.0,
+              "hit_len_mi": {
+                "n": 18,
+                "median": 33.14,
+                "p25": 18.81,
+                "p75": 60.92,
+                "min": 5.83,
+                "max": 122.62
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 18,
+                "median": 1335.0,
+                "p25": 820.0,
+                "p75": 1575.0,
+                "min": 215.0,
+                "max": 2175.0
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF4+": {
+              "total": 6,
+              "hits": 6,
+              "misses": 0,
+              "pod": 1.0,
+              "hit_len_mi": {
+                "n": 6,
+                "median": 53.0,
+                "p25": 26.23,
+                "p75": 67.89,
+                "min": 8.39,
+                "max": 168.53
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 6,
+                "median": 1893.0,
+                "p25": 1662.5,
+                "p75": 2434.0,
+                "min": 900.0,
+                "max": 3960.0
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            }
+          }
+        }
+      }
+    },
+    "tier2_oos": {
+      "label": "Tier 2 OOS Outbreaks (2024-2025, 15d)",
+      "n_tornadoes": 205,
+      "n_ef2_plus": 30,
+      "n_with_path_data": 205,
+      "n_2026_prelim_no_path_data": 0,
+      "ef_distribution": {
+        "EFU": 1,
+        "EF0": 62,
+        "EF1": 112,
+        "EF2": 22,
+        "EF3": 8,
+        "EF4+": 0
+      },
+      "models": {
+        "NWS_Initial_Audited": {
+          "total": 205,
+          "hits": 168,
+          "misses": 37,
+          "pod": 0.8195,
+          "ef2_plus": {
+            "total": 30,
+            "hits": 29,
+            "misses": 1,
+            "pod": 0.9667,
+            "missed_events": [
+              {
+                "tor_id": "279",
+                "day_utc": "2024-05-09",
+                "ef": "EF2",
+                "len_mi": 5.88,
+                "wid_yd": 600.0,
+                "is_2026_prelim": false
+              }
+            ]
+          },
+          "weak_efu_ef0_ef1": {
+            "total": 175,
+            "hits": 139,
+            "misses": 36,
+            "share_of_all_misses": 0.973
+          },
+          "path_size_coverage": {
+            "hits_with_path_data": 168,
+            "hits_2026_no_path_data": 0,
+            "misses_with_path_data": 37,
+            "misses_2026_no_path_data": 0
+          },
+          "all_hits_len_mi": {
+            "n": 168,
+            "median": 4.58,
+            "p25": 2.27,
+            "p75": 9.13,
+            "min": 0.07,
+            "max": 39.55
+          },
+          "all_misses_len_mi": {
+            "n": 37,
+            "median": 2.67,
+            "p25": 1.37,
+            "p75": 6.01,
+            "min": 0.19,
+            "max": 23.61
+          },
+          "all_hits_wid_yd": {
+            "n": 168,
+            "median": 200.0,
+            "p25": 100.0,
+            "p75": 412.5,
+            "min": 25.0,
+            "max": 1600.0
+          },
+          "all_misses_wid_yd": {
+            "n": 37,
+            "median": 194.0,
+            "p25": 108.0,
+            "p75": 300.0,
+            "min": 25.0,
+            "max": 1760.0
+          },
+          "by_ef": {
+            "EFU": {
+              "total": 1,
+              "hits": 1,
+              "misses": 0,
+              "pod": 1.0,
+              "hit_len_mi": {
+                "n": 1,
+                "median": 2.19,
+                "p25": 2.19,
+                "p75": 2.19,
+                "min": 2.19,
+                "max": 2.19
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 1,
+                "median": 25.0,
+                "p25": 25.0,
+                "p75": 25.0,
+                "min": 25.0,
+                "max": 25.0
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF0": {
+              "total": 62,
+              "hits": 49,
+              "misses": 13,
+              "pod": 0.7903,
+              "hit_len_mi": {
+                "n": 49,
+                "median": 2.3,
+                "p25": 1.62,
+                "p75": 3.8,
+                "min": 0.07,
+                "max": 21.61
+              },
+              "miss_len_mi": {
+                "n": 13,
+                "median": 1.43,
+                "p25": 1.03,
+                "p75": 2.78,
+                "min": 0.69,
+                "max": 7.56
+              },
+              "hit_wid_yd": {
+                "n": 49,
+                "median": 100.0,
+                "p25": 75.0,
+                "p75": 150.0,
+                "min": 25.0,
+                "max": 700.0
+              },
+              "miss_wid_yd": {
+                "n": 13,
+                "median": 150.0,
+                "p25": 100.0,
+                "p75": 200.0,
+                "min": 50.0,
+                "max": 300.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF1": {
+              "total": 112,
+              "hits": 89,
+              "misses": 23,
+              "pod": 0.7946,
+              "hit_len_mi": {
+                "n": 89,
+                "median": 5.23,
+                "p25": 2.57,
+                "p75": 8.71,
+                "min": 0.28,
+                "max": 28.8
+              },
+              "miss_len_mi": {
+                "n": 23,
+                "median": 3.12,
+                "p25": 1.46,
+                "p75": 8.27,
+                "min": 0.19,
+                "max": 23.61
+              },
+              "hit_wid_yd": {
+                "n": 89,
+                "median": 250.0,
+                "p25": 150.0,
+                "p75": 350.0,
+                "min": 25.0,
+                "max": 1500.0
+              },
+              "miss_wid_yd": {
+                "n": 23,
+                "median": 215.0,
+                "p25": 135.0,
+                "p75": 345.0,
+                "min": 25.0,
+                "max": 1760.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF2": {
+              "total": 22,
+              "hits": 21,
+              "misses": 1,
+              "pod": 0.9545,
+              "hit_len_mi": {
+                "n": 21,
+                "median": 12.4,
+                "p25": 6.45,
+                "p75": 16.1,
+                "min": 1.86,
+                "max": 39.48
+              },
+              "miss_len_mi": {
+                "n": 1,
+                "median": 5.88,
+                "p25": 5.88,
+                "p75": 5.88,
+                "min": 5.88,
+                "max": 5.88
+              },
+              "hit_wid_yd": {
+                "n": 21,
+                "median": 500.0,
+                "p25": 300.0,
+                "p75": 900.0,
+                "min": 125.0,
+                "max": 1600.0
+              },
+              "miss_wid_yd": {
+                "n": 1,
+                "median": 600.0,
+                "p25": 600.0,
+                "p75": 600.0,
+                "min": 600.0,
+                "max": 600.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF3": {
+              "total": 8,
+              "hits": 8,
+              "misses": 0,
+              "pod": 1.0,
+              "hit_len_mi": {
+                "n": 8,
+                "median": 22.39,
+                "p25": 12.31,
+                "p75": 26.82,
+                "min": 3.76,
+                "max": 39.55
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 8,
+                "median": 840.0,
+                "p25": 650.0,
+                "p75": 910.0,
+                "min": 228.0,
+                "max": 1200.0
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF4+": {
+              "total": 0,
+              "hits": 0,
+              "misses": 0,
+              "pod": null,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            }
+          }
+        },
+        "7D_Fus_EWMA_Uncon": {
+          "total": 205,
+          "hits": 161,
+          "misses": 44,
+          "pod": 0.7854,
+          "ef2_plus": {
+            "total": 30,
+            "hits": 29,
+            "misses": 1,
+            "pod": 0.9667,
+            "missed_events": [
+              {
+                "tor_id": "73",
+                "day_utc": "2024-12-29",
+                "ef": "EF2",
+                "len_mi": 6.51,
+                "wid_yd": 550.0,
+                "is_2026_prelim": false
+              }
+            ]
+          },
+          "weak_efu_ef0_ef1": {
+            "total": 175,
+            "hits": 132,
+            "misses": 43,
+            "share_of_all_misses": 0.9773
+          },
+          "path_size_coverage": {
+            "hits_with_path_data": 161,
+            "hits_2026_no_path_data": 0,
+            "misses_with_path_data": 44,
+            "misses_2026_no_path_data": 0
+          },
+          "all_hits_len_mi": {
+            "n": 161,
+            "median": 4.35,
+            "p25": 2.22,
+            "p75": 9.4,
+            "min": 0.07,
+            "max": 39.55
+          },
+          "all_misses_len_mi": {
+            "n": 44,
+            "median": 3.83,
+            "p25": 1.74,
+            "p75": 6.74,
+            "min": 0.16,
+            "max": 14.77
+          },
+          "all_hits_wid_yd": {
+            "n": 161,
+            "median": 200.0,
+            "p25": 100.0,
+            "p75": 450.0,
+            "min": 25.0,
+            "max": 1600.0
+          },
+          "all_misses_wid_yd": {
+            "n": 44,
+            "median": 200.0,
+            "p25": 103.75,
+            "p75": 300.0,
+            "min": 25.0,
+            "max": 1760.0
+          },
+          "by_ef": {
+            "EFU": {
+              "total": 1,
+              "hits": 1,
+              "misses": 0,
+              "pod": 1.0,
+              "hit_len_mi": {
+                "n": 1,
+                "median": 2.19,
+                "p25": 2.19,
+                "p75": 2.19,
+                "min": 2.19,
+                "max": 2.19
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 1,
+                "median": 25.0,
+                "p25": 25.0,
+                "p75": 25.0,
+                "min": 25.0,
+                "max": 25.0
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF0": {
+              "total": 62,
+              "hits": 44,
+              "misses": 18,
+              "pod": 0.7097,
+              "hit_len_mi": {
+                "n": 44,
+                "median": 2.25,
+                "p25": 1.02,
+                "p75": 3.6,
+                "min": 0.07,
+                "max": 21.61
+              },
+              "miss_len_mi": {
+                "n": 18,
+                "median": 2.46,
+                "p25": 1.34,
+                "p75": 3.98,
+                "min": 0.16,
+                "max": 9.34
+              },
+              "hit_wid_yd": {
+                "n": 44,
+                "median": 100.0,
+                "p25": 75.0,
+                "p75": 150.0,
+                "min": 25.0,
+                "max": 700.0
+              },
+              "miss_wid_yd": {
+                "n": 18,
+                "median": 150.0,
+                "p25": 100.0,
+                "p75": 200.0,
+                "min": 30.0,
+                "max": 450.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF1": {
+              "total": 112,
+              "hits": 87,
+              "misses": 25,
+              "pod": 0.7768,
+              "hit_len_mi": {
+                "n": 87,
+                "median": 4.54,
+                "p25": 2.55,
+                "p75": 8.85,
+                "min": 0.19,
+                "max": 28.8
+              },
+              "miss_len_mi": {
+                "n": 25,
+                "median": 6.06,
+                "p25": 2.26,
+                "p75": 8.57,
+                "min": 0.42,
+                "max": 14.77
+              },
+              "hit_wid_yd": {
+                "n": 87,
+                "median": 215.0,
+                "p25": 135.0,
+                "p75": 375.0,
+                "min": 25.0,
+                "max": 1500.0
+              },
+              "miss_wid_yd": {
+                "n": 25,
+                "median": 300.0,
+                "p25": 150.0,
+                "p75": 325.0,
+                "min": 25.0,
+                "max": 1760.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF2": {
+              "total": 22,
+              "hits": 21,
+              "misses": 1,
+              "pod": 0.9545,
+              "hit_len_mi": {
+                "n": 21,
+                "median": 12.4,
+                "p25": 5.88,
+                "p75": 16.1,
+                "min": 1.86,
+                "max": 39.48
+              },
+              "miss_len_mi": {
+                "n": 1,
+                "median": 6.51,
+                "p25": 6.51,
+                "p75": 6.51,
+                "min": 6.51,
+                "max": 6.51
+              },
+              "hit_wid_yd": {
+                "n": 21,
+                "median": 500.0,
+                "p25": 300.0,
+                "p75": 900.0,
+                "min": 125.0,
+                "max": 1600.0
+              },
+              "miss_wid_yd": {
+                "n": 1,
+                "median": 550.0,
+                "p25": 550.0,
+                "p75": 550.0,
+                "min": 550.0,
+                "max": 550.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF3": {
+              "total": 8,
+              "hits": 8,
+              "misses": 0,
+              "pod": 1.0,
+              "hit_len_mi": {
+                "n": 8,
+                "median": 22.39,
+                "p25": 12.31,
+                "p75": 26.82,
+                "min": 3.76,
+                "max": 39.55
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 8,
+                "median": 840.0,
+                "p25": 650.0,
+                "p75": 910.0,
+                "min": 228.0,
+                "max": 1200.0
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF4+": {
+              "total": 0,
+              "hits": 0,
+              "misses": 0,
+              "pod": null,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            }
+          }
+        },
+        "P8A_WinFr14_Uncon": {
+          "total": 205,
+          "hits": 152,
+          "misses": 53,
+          "pod": 0.7415,
+          "ef2_plus": {
+            "total": 30,
+            "hits": 28,
+            "misses": 2,
+            "pod": 0.9333,
+            "missed_events": [
+              {
+                "tor_id": "60",
+                "day_utc": "2024-12-29",
+                "ef": "EF2",
+                "len_mi": 9.08,
+                "wid_yd": 900.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "73",
+                "day_utc": "2024-12-29",
+                "ef": "EF2",
+                "len_mi": 6.51,
+                "wid_yd": 550.0,
+                "is_2026_prelim": false
+              }
+            ]
+          },
+          "weak_efu_ef0_ef1": {
+            "total": 175,
+            "hits": 124,
+            "misses": 51,
+            "share_of_all_misses": 0.9623
+          },
+          "path_size_coverage": {
+            "hits_with_path_data": 152,
+            "hits_2026_no_path_data": 0,
+            "misses_with_path_data": 53,
+            "misses_2026_no_path_data": 0
+          },
+          "all_hits_len_mi": {
+            "n": 152,
+            "median": 4.37,
+            "p25": 2.23,
+            "p75": 9.94,
+            "min": 0.19,
+            "max": 39.55
+          },
+          "all_misses_len_mi": {
+            "n": 53,
+            "median": 3.52,
+            "p25": 1.63,
+            "p75": 6.77,
+            "min": 0.07,
+            "max": 14.77
+          },
+          "all_hits_wid_yd": {
+            "n": 152,
+            "median": 200.0,
+            "p25": 100.0,
+            "p75": 500.0,
+            "min": 25.0,
+            "max": 1600.0
+          },
+          "all_misses_wid_yd": {
+            "n": 53,
+            "median": 175.0,
+            "p25": 100.0,
+            "p75": 300.0,
+            "min": 25.0,
+            "max": 1760.0
+          },
+          "by_ef": {
+            "EFU": {
+              "total": 1,
+              "hits": 1,
+              "misses": 0,
+              "pod": 1.0,
+              "hit_len_mi": {
+                "n": 1,
+                "median": 2.19,
+                "p25": 2.19,
+                "p75": 2.19,
+                "min": 2.19,
+                "max": 2.19
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 1,
+                "median": 25.0,
+                "p25": 25.0,
+                "p75": 25.0,
+                "min": 25.0,
+                "max": 25.0
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF0": {
+              "total": 62,
+              "hits": 42,
+              "misses": 20,
+              "pod": 0.6774,
+              "hit_len_mi": {
+                "n": 42,
+                "median": 2.29,
+                "p25": 1.48,
+                "p75": 3.73,
+                "min": 0.26,
+                "max": 21.61
+              },
+              "miss_len_mi": {
+                "n": 20,
+                "median": 2.11,
+                "p25": 1.09,
+                "p75": 3.67,
+                "min": 0.07,
+                "max": 9.34
+              },
+              "hit_wid_yd": {
+                "n": 42,
+                "median": 100.0,
+                "p25": 75.0,
+                "p75": 150.0,
+                "min": 25.0,
+                "max": 700.0
+              },
+              "miss_wid_yd": {
+                "n": 20,
+                "median": 150.0,
+                "p25": 71.25,
+                "p75": 200.0,
+                "min": 25.0,
+                "max": 450.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF1": {
+              "total": 112,
+              "hits": 81,
+              "misses": 31,
+              "pod": 0.7232,
+              "hit_len_mi": {
+                "n": 81,
+                "median": 4.54,
+                "p25": 2.56,
+                "p75": 9.3,
+                "min": 0.19,
+                "max": 28.8
+              },
+              "miss_len_mi": {
+                "n": 31,
+                "median": 5.81,
+                "p25": 2.32,
+                "p75": 8.54,
+                "min": 0.42,
+                "max": 14.77
+              },
+              "hit_wid_yd": {
+                "n": 81,
+                "median": 250.0,
+                "p25": 150.0,
+                "p75": 450.0,
+                "min": 25.0,
+                "max": 1500.0
+              },
+              "miss_wid_yd": {
+                "n": 31,
+                "median": 215.0,
+                "p25": 150.0,
+                "p75": 300.0,
+                "min": 25.0,
+                "max": 1760.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF2": {
+              "total": 22,
+              "hits": 20,
+              "misses": 2,
+              "pod": 0.9091,
+              "hit_len_mi": {
+                "n": 20,
+                "median": 12.43,
+                "p25": 5.81,
+                "p75": 16.62,
+                "min": 1.86,
+                "max": 39.48
+              },
+              "miss_len_mi": {
+                "n": 2,
+                "median": 7.79,
+                "p25": 7.15,
+                "p75": 8.44,
+                "min": 6.51,
+                "max": 9.08
+              },
+              "hit_wid_yd": {
+                "n": 20,
+                "median": 500.0,
+                "p25": 300.0,
+                "p75": 800.0,
+                "min": 125.0,
+                "max": 1600.0
+              },
+              "miss_wid_yd": {
+                "n": 2,
+                "median": 725.0,
+                "p25": 637.5,
+                "p75": 812.5,
+                "min": 550.0,
+                "max": 900.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF3": {
+              "total": 8,
+              "hits": 8,
+              "misses": 0,
+              "pod": 1.0,
+              "hit_len_mi": {
+                "n": 8,
+                "median": 22.39,
+                "p25": 12.31,
+                "p75": 26.82,
+                "min": 3.76,
+                "max": 39.55
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 8,
+                "median": 840.0,
+                "p25": 650.0,
+                "p75": 910.0,
+                "min": 228.0,
+                "max": 1200.0
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF4+": {
+              "total": 0,
+              "hits": 0,
+              "misses": 0,
+              "pod": null,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            }
+          }
+        }
+      }
+    },
+    "tier3_diagnostic_now_seen": {
+      "label": "Tier 3 Diagnostic Now-Seen (2025-2026, 43d)",
+      "n_tornadoes": 101,
+      "n_ef2_plus": 4,
+      "n_with_path_data": 10,
+      "n_2026_prelim_no_path_data": 91,
+      "ef_distribution": {
+        "EFU": 22,
+        "EF0": 32,
+        "EF1": 43,
+        "EF2": 3,
+        "EF3": 1,
+        "EF4+": 0
+      },
+      "models": {
+        "NWS_Initial_Audited": {
+          "total": 101,
+          "hits": 70,
+          "misses": 31,
+          "pod": 0.6931,
+          "ef2_plus": {
+            "total": 4,
+            "hits": 4,
+            "misses": 0,
+            "pod": 1.0,
+            "missed_events": []
+          },
+          "weak_efu_ef0_ef1": {
+            "total": 97,
+            "hits": 66,
+            "misses": 31,
+            "share_of_all_misses": 1.0
+          },
+          "path_size_coverage": {
+            "hits_with_path_data": 5,
+            "hits_2026_no_path_data": 65,
+            "misses_with_path_data": 5,
+            "misses_2026_no_path_data": 26
+          },
+          "all_hits_len_mi": {
+            "n": 5,
+            "median": 3.12,
+            "p25": 2.18,
+            "p75": 4.63,
+            "min": 1.71,
+            "max": 31.24
+          },
+          "all_misses_len_mi": {
+            "n": 5,
+            "median": 0.75,
+            "p25": 0.6,
+            "p75": 2.6,
+            "min": 0.25,
+            "max": 6.56
+          },
+          "all_hits_wid_yd": {
+            "n": 5,
+            "median": 175.0,
+            "p25": 100.0,
+            "p75": 200.0,
+            "min": 100.0,
+            "max": 600.0
+          },
+          "all_misses_wid_yd": {
+            "n": 5,
+            "median": 70.0,
+            "p25": 50.0,
+            "p75": 200.0,
+            "min": 25.0,
+            "max": 300.0
+          },
+          "by_ef": {
+            "EFU": {
+              "total": 22,
+              "hits": 17,
+              "misses": 5,
+              "pod": 0.7727,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 5
+            },
+            "EF0": {
+              "total": 32,
+              "hits": 23,
+              "misses": 9,
+              "pod": 0.7188,
+              "hit_len_mi": {
+                "n": 4,
+                "median": 3.88,
+                "p25": 2.89,
+                "p75": 11.28,
+                "min": 2.18,
+                "max": 31.24
+              },
+              "miss_len_mi": {
+                "n": 4,
+                "median": 1.68,
+                "p25": 0.71,
+                "p75": 3.59,
+                "min": 0.6,
+                "max": 6.56
+              },
+              "hit_wid_yd": {
+                "n": 4,
+                "median": 187.5,
+                "p25": 156.25,
+                "p75": 300.0,
+                "min": 100.0,
+                "max": 600.0
+              },
+              "miss_wid_yd": {
+                "n": 4,
+                "median": 135.0,
+                "p25": 58.75,
+                "p75": 225.0,
+                "min": 25.0,
+                "max": 300.0
+              },
+              "miss_n_2026_no_path_data": 5
+            },
+            "EF1": {
+              "total": 43,
+              "hits": 26,
+              "misses": 17,
+              "pod": 0.6047,
+              "hit_len_mi": {
+                "n": 1,
+                "median": 1.71,
+                "p25": 1.71,
+                "p75": 1.71,
+                "min": 1.71,
+                "max": 1.71
+              },
+              "miss_len_mi": {
+                "n": 1,
+                "median": 0.25,
+                "p25": 0.25,
+                "p75": 0.25,
+                "min": 0.25,
+                "max": 0.25
+              },
+              "hit_wid_yd": {
+                "n": 1,
+                "median": 100.0,
+                "p25": 100.0,
+                "p75": 100.0,
+                "min": 100.0,
+                "max": 100.0
+              },
+              "miss_wid_yd": {
+                "n": 1,
+                "median": 50.0,
+                "p25": 50.0,
+                "p75": 50.0,
+                "min": 50.0,
+                "max": 50.0
+              },
+              "miss_n_2026_no_path_data": 16
+            },
+            "EF2": {
+              "total": 3,
+              "hits": 3,
+              "misses": 0,
+              "pod": 1.0,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF3": {
+              "total": 1,
+              "hits": 1,
+              "misses": 0,
+              "pod": 1.0,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF4+": {
+              "total": 0,
+              "hits": 0,
+              "misses": 0,
+              "pod": null,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            }
+          }
+        },
+        "7D_Fus_EWMA_Uncon": {
+          "total": 101,
+          "hits": 56,
+          "misses": 45,
+          "pod": 0.5545,
+          "ef2_plus": {
+            "total": 4,
+            "hits": 4,
+            "misses": 0,
+            "pod": 1.0,
+            "missed_events": []
+          },
+          "weak_efu_ef0_ef1": {
+            "total": 97,
+            "hits": 52,
+            "misses": 45,
+            "share_of_all_misses": 1.0
+          },
+          "path_size_coverage": {
+            "hits_with_path_data": 3,
+            "hits_2026_no_path_data": 53,
+            "misses_with_path_data": 7,
+            "misses_2026_no_path_data": 38
+          },
+          "all_hits_len_mi": {
+            "n": 3,
+            "median": 2.18,
+            "p25": 1.39,
+            "p75": 2.65,
+            "min": 0.6,
+            "max": 3.12
+          },
+          "all_misses_len_mi": {
+            "n": 7,
+            "median": 2.6,
+            "p25": 1.23,
+            "p75": 5.59,
+            "min": 0.25,
+            "max": 31.24
+          },
+          "all_hits_wid_yd": {
+            "n": 3,
+            "median": 175.0,
+            "p25": 100.0,
+            "p75": 187.5,
+            "min": 25.0,
+            "max": 200.0
+          },
+          "all_misses_wid_yd": {
+            "n": 7,
+            "median": 100.0,
+            "p25": 85.0,
+            "p75": 250.0,
+            "min": 50.0,
+            "max": 600.0
+          },
+          "by_ef": {
+            "EFU": {
+              "total": 22,
+              "hits": 14,
+              "misses": 8,
+              "pod": 0.6364,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 8
+            },
+            "EF0": {
+              "total": 32,
+              "hits": 17,
+              "misses": 15,
+              "pod": 0.5312,
+              "hit_len_mi": {
+                "n": 3,
+                "median": 2.18,
+                "p25": 1.39,
+                "p75": 2.65,
+                "min": 0.6,
+                "max": 3.12
+              },
+              "miss_len_mi": {
+                "n": 5,
+                "median": 4.63,
+                "p25": 2.6,
+                "p75": 6.56,
+                "min": 0.75,
+                "max": 31.24
+              },
+              "hit_wid_yd": {
+                "n": 3,
+                "median": 175.0,
+                "p25": 100.0,
+                "p75": 187.5,
+                "min": 25.0,
+                "max": 200.0
+              },
+              "miss_wid_yd": {
+                "n": 5,
+                "median": 200.0,
+                "p25": 100.0,
+                "p75": 300.0,
+                "min": 70.0,
+                "max": 600.0
+              },
+              "miss_n_2026_no_path_data": 10
+            },
+            "EF1": {
+              "total": 43,
+              "hits": 21,
+              "misses": 22,
+              "pod": 0.4884,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 2,
+                "median": 0.98,
+                "p25": 0.61,
+                "p75": 1.34,
+                "min": 0.25,
+                "max": 1.71
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 2,
+                "median": 75.0,
+                "p25": 62.5,
+                "p75": 87.5,
+                "min": 50.0,
+                "max": 100.0
+              },
+              "miss_n_2026_no_path_data": 20
+            },
+            "EF2": {
+              "total": 3,
+              "hits": 3,
+              "misses": 0,
+              "pod": 1.0,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF3": {
+              "total": 1,
+              "hits": 1,
+              "misses": 0,
+              "pod": 1.0,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF4+": {
+              "total": 0,
+              "hits": 0,
+              "misses": 0,
+              "pod": null,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            }
+          }
+        },
+        "P8A_WinFr14_Uncon": {
+          "total": 101,
+          "hits": 50,
+          "misses": 51,
+          "pod": 0.495,
+          "ef2_plus": {
+            "total": 4,
+            "hits": 3,
+            "misses": 1,
+            "pod": 0.75,
+            "missed_events": [
+              {
+                "tor_id": "100239",
+                "day_utc": "2026-12-06",
+                "ef": "EF2",
+                "len_mi": null,
+                "wid_yd": null,
+                "is_2026_prelim": true
+              }
+            ]
+          },
+          "weak_efu_ef0_ef1": {
+            "total": 97,
+            "hits": 47,
+            "misses": 50,
+            "share_of_all_misses": 0.9804
+          },
+          "path_size_coverage": {
+            "hits_with_path_data": 2,
+            "hits_2026_no_path_data": 48,
+            "misses_with_path_data": 8,
+            "misses_2026_no_path_data": 43
+          },
+          "all_hits_len_mi": {
+            "n": 2,
+            "median": 2.65,
+            "p25": 2.42,
+            "p75": 2.89,
+            "min": 2.18,
+            "max": 3.12
+          },
+          "all_misses_len_mi": {
+            "n": 8,
+            "median": 2.16,
+            "p25": 0.71,
+            "p75": 5.11,
+            "min": 0.25,
+            "max": 31.24
+          },
+          "all_hits_wid_yd": {
+            "n": 2,
+            "median": 187.5,
+            "p25": 181.25,
+            "p75": 193.75,
+            "min": 175.0,
+            "max": 200.0
+          },
+          "all_misses_wid_yd": {
+            "n": 8,
+            "median": 100.0,
+            "p25": 65.0,
+            "p75": 225.0,
+            "min": 25.0,
+            "max": 600.0
+          },
+          "by_ef": {
+            "EFU": {
+              "total": 22,
+              "hits": 14,
+              "misses": 8,
+              "pod": 0.6364,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 8
+            },
+            "EF0": {
+              "total": 32,
+              "hits": 13,
+              "misses": 19,
+              "pod": 0.4062,
+              "hit_len_mi": {
+                "n": 2,
+                "median": 2.65,
+                "p25": 2.42,
+                "p75": 2.89,
+                "min": 2.18,
+                "max": 3.12
+              },
+              "miss_len_mi": {
+                "n": 6,
+                "median": 3.62,
+                "p25": 1.21,
+                "p75": 6.08,
+                "min": 0.6,
+                "max": 31.24
+              },
+              "hit_wid_yd": {
+                "n": 2,
+                "median": 187.5,
+                "p25": 181.25,
+                "p75": 193.75,
+                "min": 175.0,
+                "max": 200.0
+              },
+              "miss_wid_yd": {
+                "n": 6,
+                "median": 150.0,
+                "p25": 77.5,
+                "p75": 275.0,
+                "min": 25.0,
+                "max": 600.0
+              },
+              "miss_n_2026_no_path_data": 13
+            },
+            "EF1": {
+              "total": 43,
+              "hits": 20,
+              "misses": 23,
+              "pod": 0.4651,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 2,
+                "median": 0.98,
+                "p25": 0.61,
+                "p75": 1.34,
+                "min": 0.25,
+                "max": 1.71
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 2,
+                "median": 75.0,
+                "p25": 62.5,
+                "p75": 87.5,
+                "min": 50.0,
+                "max": 100.0
+              },
+              "miss_n_2026_no_path_data": 21
+            },
+            "EF2": {
+              "total": 3,
+              "hits": 2,
+              "misses": 1,
+              "pod": 0.6667,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 1
+            },
+            "EF3": {
+              "total": 1,
+              "hits": 1,
+              "misses": 0,
+              "pod": 1.0,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF4+": {
+              "total": 0,
+              "hits": 0,
+              "misses": 0,
+              "pod": null,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            }
+          }
+        }
+      }
+    },
+    "combined_oos": {
+      "label": "Combined OOS (Tier 2 + Tier 3, 58d)",
+      "n_tornadoes": 306,
+      "n_ef2_plus": 34,
+      "n_with_path_data": 215,
+      "n_2026_prelim_no_path_data": 91,
+      "ef_distribution": {
+        "EFU": 23,
+        "EF0": 94,
+        "EF1": 155,
+        "EF2": 25,
+        "EF3": 9,
+        "EF4+": 0
+      },
+      "models": {
+        "NWS_Initial_Audited": {
+          "total": 306,
+          "hits": 238,
+          "misses": 68,
+          "pod": 0.7778,
+          "ef2_plus": {
+            "total": 34,
+            "hits": 33,
+            "misses": 1,
+            "pod": 0.9706,
+            "missed_events": [
+              {
+                "tor_id": "279",
+                "day_utc": "2024-05-09",
+                "ef": "EF2",
+                "len_mi": 5.88,
+                "wid_yd": 600.0,
+                "is_2026_prelim": false
+              }
+            ]
+          },
+          "weak_efu_ef0_ef1": {
+            "total": 272,
+            "hits": 205,
+            "misses": 67,
+            "share_of_all_misses": 0.9853
+          },
+          "path_size_coverage": {
+            "hits_with_path_data": 173,
+            "hits_2026_no_path_data": 65,
+            "misses_with_path_data": 42,
+            "misses_2026_no_path_data": 26
+          },
+          "all_hits_len_mi": {
+            "n": 173,
+            "median": 2.84,
+            "p25": 1.4,
+            "p75": 5.39,
+            "min": 0.01,
+            "max": 41.93
+          },
+          "all_misses_len_mi": {
+            "n": 42,
+            "median": 1.9,
+            "p25": 0.77,
+            "p75": 5.98,
+            "min": 0.19,
+            "max": 23.61
+          },
+          "all_hits_wid_yd": {
+            "n": 173,
+            "median": 150.0,
+            "p25": 75.0,
+            "p75": 250.0,
+            "min": 15.0,
+            "max": 1545.0
+          },
+          "all_misses_wid_yd": {
+            "n": 42,
+            "median": 150.0,
+            "p25": 100.0,
+            "p75": 241.25,
+            "min": 25.0,
+            "max": 1760.0
+          },
+          "by_ef": {
+            "EFU": {
+              "total": 23,
+              "hits": 18,
+              "misses": 5,
+              "pod": 0.7826,
+              "hit_len_mi": {
+                "n": 1,
+                "median": 7.31,
+                "p25": 7.31,
+                "p75": 7.31,
+                "min": 7.31,
+                "max": 7.31
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 1,
+                "median": 200.0,
+                "p25": 200.0,
+                "p75": 200.0,
+                "min": 200.0,
+                "max": 200.0
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 5
+            },
+            "EF0": {
+              "total": 94,
+              "hits": 72,
+              "misses": 22,
+              "pod": 0.766,
+              "hit_len_mi": {
+                "n": 53,
+                "median": 2.23,
+                "p25": 1.27,
+                "p75": 4.23,
+                "min": 0.16,
+                "max": 31.24
+              },
+              "miss_len_mi": {
+                "n": 17,
+                "median": 1.2,
+                "p25": 0.75,
+                "p75": 2.78,
+                "min": 0.47,
+                "max": 12.94
+              },
+              "hit_wid_yd": {
+                "n": 53,
+                "median": 125.0,
+                "p25": 95.0,
+                "p75": 200.0,
+                "min": 25.0,
+                "max": 600.0
+              },
+              "miss_wid_yd": {
+                "n": 17,
+                "median": 150.0,
+                "p25": 70.0,
+                "p75": 200.0,
+                "min": 25.0,
+                "max": 450.0
+              },
+              "miss_n_2026_no_path_data": 5
+            },
+            "EF1": {
+              "total": 155,
+              "hits": 115,
+              "misses": 40,
+              "pod": 0.7419,
+              "hit_len_mi": {
+                "n": 90,
+                "median": 3.41,
+                "p25": 1.43,
+                "p75": 6.72,
+                "min": 0.06,
+                "max": 41.93
+              },
+              "miss_len_mi": {
+                "n": 24,
+                "median": 2.56,
+                "p25": 0.78,
+                "p75": 7.7,
+                "min": 0.19,
+                "max": 23.61
+              },
+              "hit_wid_yd": {
+                "n": 90,
+                "median": 150.0,
+                "p25": 75.0,
+                "p75": 300.0,
+                "min": 15.0,
+                "max": 1545.0
+              },
+              "miss_wid_yd": {
+                "n": 24,
+                "median": 137.5,
+                "p25": 100.0,
+                "p75": 236.25,
+                "min": 25.0,
+                "max": 1760.0
+              },
+              "miss_n_2026_no_path_data": 16
+            },
+            "EF2": {
+              "total": 25,
+              "hits": 24,
+              "misses": 1,
+              "pod": 0.96,
+              "hit_len_mi": {
+                "n": 21,
+                "median": 4.25,
+                "p25": 1.45,
+                "p75": 6.51,
+                "min": 0.01,
+                "max": 12.88
+              },
+              "miss_len_mi": {
+                "n": 1,
+                "median": 5.88,
+                "p25": 5.88,
+                "p75": 5.88,
+                "min": 5.88,
+                "max": 5.88
+              },
+              "hit_wid_yd": {
+                "n": 21,
+                "median": 120.0,
+                "p25": 75.0,
+                "p75": 200.0,
+                "min": 25.0,
+                "max": 900.0
+              },
+              "miss_wid_yd": {
+                "n": 1,
+                "median": 600.0,
+                "p25": 600.0,
+                "p75": 600.0,
+                "min": 600.0,
+                "max": 600.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF3": {
+              "total": 9,
+              "hits": 9,
+              "misses": 0,
+              "pod": 1.0,
+              "hit_len_mi": {
+                "n": 8,
+                "median": 2.51,
+                "p25": 1.2,
+                "p75": 4.15,
+                "min": 0.5,
+                "max": 12.34
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 8,
+                "median": 150.0,
+                "p25": 68.75,
+                "p75": 316.0,
+                "min": 40.0,
+                "max": 880.0
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF4+": {
+              "total": 0,
+              "hits": 0,
+              "misses": 0,
+              "pod": null,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            }
+          }
+        },
+        "7D_Fus_EWMA_Uncon": {
+          "total": 306,
+          "hits": 217,
+          "misses": 89,
+          "pod": 0.7092,
+          "ef2_plus": {
+            "total": 34,
+            "hits": 33,
+            "misses": 1,
+            "pod": 0.9706,
+            "missed_events": [
+              {
+                "tor_id": "73",
+                "day_utc": "2024-12-29",
+                "ef": "EF2",
+                "len_mi": 6.51,
+                "wid_yd": 550.0,
+                "is_2026_prelim": false
+              }
+            ]
+          },
+          "weak_efu_ef0_ef1": {
+            "total": 272,
+            "hits": 184,
+            "misses": 88,
+            "share_of_all_misses": 0.9888
+          },
+          "path_size_coverage": {
+            "hits_with_path_data": 164,
+            "hits_2026_no_path_data": 53,
+            "misses_with_path_data": 51,
+            "misses_2026_no_path_data": 38
+          },
+          "all_hits_len_mi": {
+            "n": 164,
+            "median": 2.73,
+            "p25": 1.23,
+            "p75": 5.29,
+            "min": 0.01,
+            "max": 41.93
+          },
+          "all_misses_len_mi": {
+            "n": 51,
+            "median": 2.7,
+            "p25": 1.21,
+            "p75": 6.44,
+            "min": 0.14,
+            "max": 31.24
+          },
+          "all_hits_wid_yd": {
+            "n": 164,
+            "median": 150.0,
+            "p25": 75.0,
+            "p75": 200.0,
+            "min": 15.0,
+            "max": 1545.0
+          },
+          "all_misses_wid_yd": {
+            "n": 51,
+            "median": 150.0,
+            "p25": 100.0,
+            "p75": 300.0,
+            "min": 25.0,
+            "max": 1760.0
+          },
+          "by_ef": {
+            "EFU": {
+              "total": 23,
+              "hits": 15,
+              "misses": 8,
+              "pod": 0.6522,
+              "hit_len_mi": {
+                "n": 1,
+                "median": 7.31,
+                "p25": 7.31,
+                "p75": 7.31,
+                "min": 7.31,
+                "max": 7.31
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 1,
+                "median": 200.0,
+                "p25": 200.0,
+                "p75": 200.0,
+                "min": 200.0,
+                "max": 200.0
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 8
+            },
+            "EF0": {
+              "total": 94,
+              "hits": 61,
+              "misses": 33,
+              "pod": 0.6489,
+              "hit_len_mi": {
+                "n": 47,
+                "median": 2.09,
+                "p25": 0.95,
+                "p75": 2.79,
+                "min": 0.26,
+                "max": 10.87
+              },
+              "miss_len_mi": {
+                "n": 23,
+                "median": 2.7,
+                "p25": 1.25,
+                "p75": 5.86,
+                "min": 0.16,
+                "max": 31.24
+              },
+              "hit_wid_yd": {
+                "n": 47,
+                "median": 100.0,
+                "p25": 75.0,
+                "p75": 170.0,
+                "min": 25.0,
+                "max": 350.0
+              },
+              "miss_wid_yd": {
+                "n": 23,
+                "median": 200.0,
+                "p25": 125.0,
+                "p75": 275.0,
+                "min": 30.0,
+                "max": 600.0
+              },
+              "miss_n_2026_no_path_data": 10
+            },
+            "EF1": {
+              "total": 155,
+              "hits": 108,
+              "misses": 47,
+              "pod": 0.6968,
+              "hit_len_mi": {
+                "n": 87,
+                "median": 3.47,
+                "p25": 1.4,
+                "p75": 7.19,
+                "min": 0.06,
+                "max": 41.93
+              },
+              "miss_len_mi": {
+                "n": 27,
+                "median": 2.66,
+                "p25": 1.13,
+                "p75": 6.61,
+                "min": 0.14,
+                "max": 14.77
+              },
+              "hit_wid_yd": {
+                "n": 87,
+                "median": 150.0,
+                "p25": 95.0,
+                "p75": 350.0,
+                "min": 15.0,
+                "max": 1545.0
+              },
+              "miss_wid_yd": {
+                "n": 27,
+                "median": 100.0,
+                "p25": 75.0,
+                "p75": 275.0,
+                "min": 25.0,
+                "max": 1760.0
+              },
+              "miss_n_2026_no_path_data": 20
+            },
+            "EF2": {
+              "total": 25,
+              "hits": 24,
+              "misses": 1,
+              "pod": 0.96,
+              "hit_len_mi": {
+                "n": 21,
+                "median": 4.25,
+                "p25": 1.45,
+                "p75": 5.88,
+                "min": 0.01,
+                "max": 12.88
+              },
+              "miss_len_mi": {
+                "n": 1,
+                "median": 6.51,
+                "p25": 6.51,
+                "p75": 6.51,
+                "min": 6.51,
+                "max": 6.51
+              },
+              "hit_wid_yd": {
+                "n": 21,
+                "median": 120.0,
+                "p25": 75.0,
+                "p75": 200.0,
+                "min": 25.0,
+                "max": 900.0
+              },
+              "miss_wid_yd": {
+                "n": 1,
+                "median": 550.0,
+                "p25": 550.0,
+                "p75": 550.0,
+                "min": 550.0,
+                "max": 550.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF3": {
+              "total": 9,
+              "hits": 9,
+              "misses": 0,
+              "pod": 1.0,
+              "hit_len_mi": {
+                "n": 8,
+                "median": 2.51,
+                "p25": 1.2,
+                "p75": 4.15,
+                "min": 0.5,
+                "max": 12.34
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 8,
+                "median": 150.0,
+                "p25": 68.75,
+                "p75": 316.0,
+                "min": 40.0,
+                "max": 880.0
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF4+": {
+              "total": 0,
+              "hits": 0,
+              "misses": 0,
+              "pod": null,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            }
+          }
+        },
+        "P8A_WinFr14_Uncon": {
+          "total": 306,
+          "hits": 202,
+          "misses": 104,
+          "pod": 0.6601,
+          "ef2_plus": {
+            "total": 34,
+            "hits": 31,
+            "misses": 3,
+            "pod": 0.9118,
+            "missed_events": [
+              {
+                "tor_id": "60",
+                "day_utc": "2024-12-29",
+                "ef": "EF2",
+                "len_mi": 9.08,
+                "wid_yd": 900.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "73",
+                "day_utc": "2024-12-29",
+                "ef": "EF2",
+                "len_mi": 6.51,
+                "wid_yd": 550.0,
+                "is_2026_prelim": false
+              },
+              {
+                "tor_id": "100239",
+                "day_utc": "2026-12-06",
+                "ef": "EF2",
+                "len_mi": null,
+                "wid_yd": null,
+                "is_2026_prelim": true
+              }
+            ]
+          },
+          "weak_efu_ef0_ef1": {
+            "total": 272,
+            "hits": 171,
+            "misses": 101,
+            "share_of_all_misses": 0.9712
+          },
+          "path_size_coverage": {
+            "hits_with_path_data": 154,
+            "hits_2026_no_path_data": 48,
+            "misses_with_path_data": 61,
+            "misses_2026_no_path_data": 43
+          },
+          "all_hits_len_mi": {
+            "n": 154,
+            "median": 2.73,
+            "p25": 1.29,
+            "p75": 5.27,
+            "min": 0.01,
+            "max": 41.93
+          },
+          "all_misses_len_mi": {
+            "n": 61,
+            "median": 2.7,
+            "p25": 1.11,
+            "p75": 6.51,
+            "min": 0.14,
+            "max": 31.24
+          },
+          "all_hits_wid_yd": {
+            "n": 154,
+            "median": 150.0,
+            "p25": 76.25,
+            "p75": 218.75,
+            "min": 15.0,
+            "max": 1545.0
+          },
+          "all_misses_wid_yd": {
+            "n": 61,
+            "median": 150.0,
+            "p25": 75.0,
+            "p75": 250.0,
+            "min": 25.0,
+            "max": 1760.0
+          },
+          "by_ef": {
+            "EFU": {
+              "total": 23,
+              "hits": 15,
+              "misses": 8,
+              "pod": 0.6522,
+              "hit_len_mi": {
+                "n": 1,
+                "median": 7.31,
+                "p25": 7.31,
+                "p75": 7.31,
+                "min": 7.31,
+                "max": 7.31
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 1,
+                "median": 200.0,
+                "p25": 200.0,
+                "p75": 200.0,
+                "min": 200.0,
+                "max": 200.0
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 8
+            },
+            "EF0": {
+              "total": 94,
+              "hits": 55,
+              "misses": 39,
+              "pod": 0.5851,
+              "hit_len_mi": {
+                "n": 44,
+                "median": 2.09,
+                "p25": 0.96,
+                "p75": 2.86,
+                "min": 0.26,
+                "max": 10.87
+              },
+              "miss_len_mi": {
+                "n": 26,
+                "median": 2.68,
+                "p25": 1.13,
+                "p75": 5.43,
+                "min": 0.16,
+                "max": 31.24
+              },
+              "hit_wid_yd": {
+                "n": 44,
+                "median": 100.0,
+                "p25": 90.0,
+                "p75": 175.0,
+                "min": 25.0,
+                "max": 350.0
+              },
+              "miss_wid_yd": {
+                "n": 26,
+                "median": 150.0,
+                "p25": 77.5,
+                "p75": 250.0,
+                "min": 25.0,
+                "max": 600.0
+              },
+              "miss_n_2026_no_path_data": 13
+            },
+            "EF1": {
+              "total": 155,
+              "hits": 101,
+              "misses": 54,
+              "pod": 0.6516,
+              "hit_len_mi": {
+                "n": 81,
+                "median": 3.47,
+                "p25": 1.41,
+                "p75": 7.13,
+                "min": 0.06,
+                "max": 41.93
+              },
+              "miss_len_mi": {
+                "n": 33,
+                "median": 2.66,
+                "p25": 1.04,
+                "p75": 6.84,
+                "min": 0.14,
+                "max": 14.77
+              },
+              "hit_wid_yd": {
+                "n": 81,
+                "median": 160.0,
+                "p25": 100.0,
+                "p75": 400.0,
+                "min": 15.0,
+                "max": 1545.0
+              },
+              "miss_wid_yd": {
+                "n": 33,
+                "median": 100.0,
+                "p25": 75.0,
+                "p75": 250.0,
+                "min": 25.0,
+                "max": 1760.0
+              },
+              "miss_n_2026_no_path_data": 21
+            },
+            "EF2": {
+              "total": 25,
+              "hits": 22,
+              "misses": 3,
+              "pod": 0.88,
+              "hit_len_mi": {
+                "n": 20,
+                "median": 4.1,
+                "p25": 1.44,
+                "p75": 5.66,
+                "min": 0.01,
+                "max": 12.88
+              },
+              "miss_len_mi": {
+                "n": 2,
+                "median": 7.79,
+                "p25": 7.15,
+                "p75": 8.44,
+                "min": 6.51,
+                "max": 9.08
+              },
+              "hit_wid_yd": {
+                "n": 20,
+                "median": 110.0,
+                "p25": 75.0,
+                "p75": 200.0,
+                "min": 25.0,
+                "max": 600.0
+              },
+              "miss_wid_yd": {
+                "n": 2,
+                "median": 725.0,
+                "p25": 637.5,
+                "p75": 812.5,
+                "min": 550.0,
+                "max": 900.0
+              },
+              "miss_n_2026_no_path_data": 1
+            },
+            "EF3": {
+              "total": 9,
+              "hits": 9,
+              "misses": 0,
+              "pod": 1.0,
+              "hit_len_mi": {
+                "n": 8,
+                "median": 2.51,
+                "p25": 1.2,
+                "p75": 4.15,
+                "min": 0.5,
+                "max": 12.34
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 8,
+                "median": 150.0,
+                "p25": 68.75,
+                "p75": 316.0,
+                "min": 40.0,
+                "max": 880.0
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF4+": {
+              "total": 0,
+              "hits": 0,
+              "misses": 0,
+              "pod": null,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "tier3_year_split": {
+    "2025": {
+      "n_tornadoes": 10,
+      "has_finalized_path_data": true,
+      "models": {
+        "NWS_Initial_Audited": {
+          "total": 10,
+          "hits": 5,
+          "misses": 5,
+          "pod": 0.5,
+          "ef2_plus": {
+            "total": 0,
+            "hits": 0,
+            "misses": 0,
+            "pod": null,
+            "missed_events": []
+          },
+          "weak_efu_ef0_ef1": {
+            "total": 10,
+            "hits": 5,
+            "misses": 5,
+            "share_of_all_misses": 1.0
+          },
+          "path_size_coverage": {
+            "hits_with_path_data": 5,
+            "hits_2026_no_path_data": 0,
+            "misses_with_path_data": 5,
+            "misses_2026_no_path_data": 0
+          },
+          "all_hits_len_mi": {
+            "n": 5,
+            "median": 3.12,
+            "p25": 2.18,
+            "p75": 4.63,
+            "min": 1.71,
+            "max": 31.24
+          },
+          "all_misses_len_mi": {
+            "n": 5,
+            "median": 0.75,
+            "p25": 0.6,
+            "p75": 2.6,
+            "min": 0.25,
+            "max": 6.56
+          },
+          "all_hits_wid_yd": {
+            "n": 5,
+            "median": 175.0,
+            "p25": 100.0,
+            "p75": 200.0,
+            "min": 100.0,
+            "max": 600.0
+          },
+          "all_misses_wid_yd": {
+            "n": 5,
+            "median": 70.0,
+            "p25": 50.0,
+            "p75": 200.0,
+            "min": 25.0,
+            "max": 300.0
+          },
+          "by_ef": {
+            "EFU": {
+              "total": 0,
+              "hits": 0,
+              "misses": 0,
+              "pod": null,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF0": {
+              "total": 8,
+              "hits": 4,
+              "misses": 4,
+              "pod": 0.5,
+              "hit_len_mi": {
+                "n": 4,
+                "median": 3.88,
+                "p25": 2.89,
+                "p75": 11.28,
+                "min": 2.18,
+                "max": 31.24
+              },
+              "miss_len_mi": {
+                "n": 4,
+                "median": 1.68,
+                "p25": 0.71,
+                "p75": 3.59,
+                "min": 0.6,
+                "max": 6.56
+              },
+              "hit_wid_yd": {
+                "n": 4,
+                "median": 187.5,
+                "p25": 156.25,
+                "p75": 300.0,
+                "min": 100.0,
+                "max": 600.0
+              },
+              "miss_wid_yd": {
+                "n": 4,
+                "median": 135.0,
+                "p25": 58.75,
+                "p75": 225.0,
+                "min": 25.0,
+                "max": 300.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF1": {
+              "total": 2,
+              "hits": 1,
+              "misses": 1,
+              "pod": 0.5,
+              "hit_len_mi": {
+                "n": 1,
+                "median": 1.71,
+                "p25": 1.71,
+                "p75": 1.71,
+                "min": 1.71,
+                "max": 1.71
+              },
+              "miss_len_mi": {
+                "n": 1,
+                "median": 0.25,
+                "p25": 0.25,
+                "p75": 0.25,
+                "min": 0.25,
+                "max": 0.25
+              },
+              "hit_wid_yd": {
+                "n": 1,
+                "median": 100.0,
+                "p25": 100.0,
+                "p75": 100.0,
+                "min": 100.0,
+                "max": 100.0
+              },
+              "miss_wid_yd": {
+                "n": 1,
+                "median": 50.0,
+                "p25": 50.0,
+                "p75": 50.0,
+                "min": 50.0,
+                "max": 50.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF2": {
+              "total": 0,
+              "hits": 0,
+              "misses": 0,
+              "pod": null,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF3": {
+              "total": 0,
+              "hits": 0,
+              "misses": 0,
+              "pod": null,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF4+": {
+              "total": 0,
+              "hits": 0,
+              "misses": 0,
+              "pod": null,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            }
+          }
+        },
+        "7D_Fus_EWMA_Uncon": {
+          "total": 10,
+          "hits": 3,
+          "misses": 7,
+          "pod": 0.3,
+          "ef2_plus": {
+            "total": 0,
+            "hits": 0,
+            "misses": 0,
+            "pod": null,
+            "missed_events": []
+          },
+          "weak_efu_ef0_ef1": {
+            "total": 10,
+            "hits": 3,
+            "misses": 7,
+            "share_of_all_misses": 1.0
+          },
+          "path_size_coverage": {
+            "hits_with_path_data": 3,
+            "hits_2026_no_path_data": 0,
+            "misses_with_path_data": 7,
+            "misses_2026_no_path_data": 0
+          },
+          "all_hits_len_mi": {
+            "n": 3,
+            "median": 2.18,
+            "p25": 1.39,
+            "p75": 2.65,
+            "min": 0.6,
+            "max": 3.12
+          },
+          "all_misses_len_mi": {
+            "n": 7,
+            "median": 2.6,
+            "p25": 1.23,
+            "p75": 5.59,
+            "min": 0.25,
+            "max": 31.24
+          },
+          "all_hits_wid_yd": {
+            "n": 3,
+            "median": 175.0,
+            "p25": 100.0,
+            "p75": 187.5,
+            "min": 25.0,
+            "max": 200.0
+          },
+          "all_misses_wid_yd": {
+            "n": 7,
+            "median": 100.0,
+            "p25": 85.0,
+            "p75": 250.0,
+            "min": 50.0,
+            "max": 600.0
+          },
+          "by_ef": {
+            "EFU": {
+              "total": 0,
+              "hits": 0,
+              "misses": 0,
+              "pod": null,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF0": {
+              "total": 8,
+              "hits": 3,
+              "misses": 5,
+              "pod": 0.375,
+              "hit_len_mi": {
+                "n": 3,
+                "median": 2.18,
+                "p25": 1.39,
+                "p75": 2.65,
+                "min": 0.6,
+                "max": 3.12
+              },
+              "miss_len_mi": {
+                "n": 5,
+                "median": 4.63,
+                "p25": 2.6,
+                "p75": 6.56,
+                "min": 0.75,
+                "max": 31.24
+              },
+              "hit_wid_yd": {
+                "n": 3,
+                "median": 175.0,
+                "p25": 100.0,
+                "p75": 187.5,
+                "min": 25.0,
+                "max": 200.0
+              },
+              "miss_wid_yd": {
+                "n": 5,
+                "median": 200.0,
+                "p25": 100.0,
+                "p75": 300.0,
+                "min": 70.0,
+                "max": 600.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF1": {
+              "total": 2,
+              "hits": 0,
+              "misses": 2,
+              "pod": 0.0,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 2,
+                "median": 0.98,
+                "p25": 0.61,
+                "p75": 1.34,
+                "min": 0.25,
+                "max": 1.71
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 2,
+                "median": 75.0,
+                "p25": 62.5,
+                "p75": 87.5,
+                "min": 50.0,
+                "max": 100.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF2": {
+              "total": 0,
+              "hits": 0,
+              "misses": 0,
+              "pod": null,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF3": {
+              "total": 0,
+              "hits": 0,
+              "misses": 0,
+              "pod": null,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF4+": {
+              "total": 0,
+              "hits": 0,
+              "misses": 0,
+              "pod": null,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            }
+          }
+        },
+        "P8A_WinFr14_Uncon": {
+          "total": 10,
+          "hits": 2,
+          "misses": 8,
+          "pod": 0.2,
+          "ef2_plus": {
+            "total": 0,
+            "hits": 0,
+            "misses": 0,
+            "pod": null,
+            "missed_events": []
+          },
+          "weak_efu_ef0_ef1": {
+            "total": 10,
+            "hits": 2,
+            "misses": 8,
+            "share_of_all_misses": 1.0
+          },
+          "path_size_coverage": {
+            "hits_with_path_data": 2,
+            "hits_2026_no_path_data": 0,
+            "misses_with_path_data": 8,
+            "misses_2026_no_path_data": 0
+          },
+          "all_hits_len_mi": {
+            "n": 2,
+            "median": 2.65,
+            "p25": 2.42,
+            "p75": 2.89,
+            "min": 2.18,
+            "max": 3.12
+          },
+          "all_misses_len_mi": {
+            "n": 8,
+            "median": 2.16,
+            "p25": 0.71,
+            "p75": 5.11,
+            "min": 0.25,
+            "max": 31.24
+          },
+          "all_hits_wid_yd": {
+            "n": 2,
+            "median": 187.5,
+            "p25": 181.25,
+            "p75": 193.75,
+            "min": 175.0,
+            "max": 200.0
+          },
+          "all_misses_wid_yd": {
+            "n": 8,
+            "median": 100.0,
+            "p25": 65.0,
+            "p75": 225.0,
+            "min": 25.0,
+            "max": 600.0
+          },
+          "by_ef": {
+            "EFU": {
+              "total": 0,
+              "hits": 0,
+              "misses": 0,
+              "pod": null,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF0": {
+              "total": 8,
+              "hits": 2,
+              "misses": 6,
+              "pod": 0.25,
+              "hit_len_mi": {
+                "n": 2,
+                "median": 2.65,
+                "p25": 2.42,
+                "p75": 2.89,
+                "min": 2.18,
+                "max": 3.12
+              },
+              "miss_len_mi": {
+                "n": 6,
+                "median": 3.62,
+                "p25": 1.21,
+                "p75": 6.08,
+                "min": 0.6,
+                "max": 31.24
+              },
+              "hit_wid_yd": {
+                "n": 2,
+                "median": 187.5,
+                "p25": 181.25,
+                "p75": 193.75,
+                "min": 175.0,
+                "max": 200.0
+              },
+              "miss_wid_yd": {
+                "n": 6,
+                "median": 150.0,
+                "p25": 77.5,
+                "p75": 275.0,
+                "min": 25.0,
+                "max": 600.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF1": {
+              "total": 2,
+              "hits": 0,
+              "misses": 2,
+              "pod": 0.0,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 2,
+                "median": 0.98,
+                "p25": 0.61,
+                "p75": 1.34,
+                "min": 0.25,
+                "max": 1.71
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 2,
+                "median": 75.0,
+                "p25": 62.5,
+                "p75": 87.5,
+                "min": 50.0,
+                "max": 100.0
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF2": {
+              "total": 0,
+              "hits": 0,
+              "misses": 0,
+              "pod": null,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF3": {
+              "total": 0,
+              "hits": 0,
+              "misses": 0,
+              "pod": null,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF4+": {
+              "total": 0,
+              "hits": 0,
+              "misses": 0,
+              "pod": null,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            }
+          }
+        }
+      }
+    },
+    "2026": {
+      "n_tornadoes": 91,
+      "has_finalized_path_data": false,
+      "models": {
+        "NWS_Initial_Audited": {
+          "total": 91,
+          "hits": 65,
+          "misses": 26,
+          "pod": 0.7143,
+          "ef2_plus": {
+            "total": 4,
+            "hits": 4,
+            "misses": 0,
+            "pod": 1.0,
+            "missed_events": []
+          },
+          "weak_efu_ef0_ef1": {
+            "total": 87,
+            "hits": 61,
+            "misses": 26,
+            "share_of_all_misses": 1.0
+          },
+          "path_size_coverage": {
+            "hits_with_path_data": 0,
+            "hits_2026_no_path_data": 65,
+            "misses_with_path_data": 0,
+            "misses_2026_no_path_data": 26
+          },
+          "all_hits_len_mi": {
+            "n": 0,
+            "median": null,
+            "p25": null,
+            "p75": null,
+            "min": null,
+            "max": null
+          },
+          "all_misses_len_mi": {
+            "n": 0,
+            "median": null,
+            "p25": null,
+            "p75": null,
+            "min": null,
+            "max": null
+          },
+          "all_hits_wid_yd": {
+            "n": 0,
+            "median": null,
+            "p25": null,
+            "p75": null,
+            "min": null,
+            "max": null
+          },
+          "all_misses_wid_yd": {
+            "n": 0,
+            "median": null,
+            "p25": null,
+            "p75": null,
+            "min": null,
+            "max": null
+          },
+          "by_ef": {
+            "EFU": {
+              "total": 22,
+              "hits": 17,
+              "misses": 5,
+              "pod": 0.7727,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 5
+            },
+            "EF0": {
+              "total": 24,
+              "hits": 19,
+              "misses": 5,
+              "pod": 0.7917,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 5
+            },
+            "EF1": {
+              "total": 41,
+              "hits": 25,
+              "misses": 16,
+              "pod": 0.6098,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 16
+            },
+            "EF2": {
+              "total": 3,
+              "hits": 3,
+              "misses": 0,
+              "pod": 1.0,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF3": {
+              "total": 1,
+              "hits": 1,
+              "misses": 0,
+              "pod": 1.0,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF4+": {
+              "total": 0,
+              "hits": 0,
+              "misses": 0,
+              "pod": null,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            }
+          }
+        },
+        "7D_Fus_EWMA_Uncon": {
+          "total": 91,
+          "hits": 53,
+          "misses": 38,
+          "pod": 0.5824,
+          "ef2_plus": {
+            "total": 4,
+            "hits": 4,
+            "misses": 0,
+            "pod": 1.0,
+            "missed_events": []
+          },
+          "weak_efu_ef0_ef1": {
+            "total": 87,
+            "hits": 49,
+            "misses": 38,
+            "share_of_all_misses": 1.0
+          },
+          "path_size_coverage": {
+            "hits_with_path_data": 0,
+            "hits_2026_no_path_data": 53,
+            "misses_with_path_data": 0,
+            "misses_2026_no_path_data": 38
+          },
+          "all_hits_len_mi": {
+            "n": 0,
+            "median": null,
+            "p25": null,
+            "p75": null,
+            "min": null,
+            "max": null
+          },
+          "all_misses_len_mi": {
+            "n": 0,
+            "median": null,
+            "p25": null,
+            "p75": null,
+            "min": null,
+            "max": null
+          },
+          "all_hits_wid_yd": {
+            "n": 0,
+            "median": null,
+            "p25": null,
+            "p75": null,
+            "min": null,
+            "max": null
+          },
+          "all_misses_wid_yd": {
+            "n": 0,
+            "median": null,
+            "p25": null,
+            "p75": null,
+            "min": null,
+            "max": null
+          },
+          "by_ef": {
+            "EFU": {
+              "total": 22,
+              "hits": 14,
+              "misses": 8,
+              "pod": 0.6364,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 8
+            },
+            "EF0": {
+              "total": 24,
+              "hits": 14,
+              "misses": 10,
+              "pod": 0.5833,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 10
+            },
+            "EF1": {
+              "total": 41,
+              "hits": 21,
+              "misses": 20,
+              "pod": 0.5122,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 20
+            },
+            "EF2": {
+              "total": 3,
+              "hits": 3,
+              "misses": 0,
+              "pod": 1.0,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF3": {
+              "total": 1,
+              "hits": 1,
+              "misses": 0,
+              "pod": 1.0,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF4+": {
+              "total": 0,
+              "hits": 0,
+              "misses": 0,
+              "pod": null,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            }
+          }
+        },
+        "P8A_WinFr14_Uncon": {
+          "total": 91,
+          "hits": 48,
+          "misses": 43,
+          "pod": 0.5275,
+          "ef2_plus": {
+            "total": 4,
+            "hits": 3,
+            "misses": 1,
+            "pod": 0.75,
+            "missed_events": [
+              {
+                "tor_id": "100239",
+                "day_utc": "2026-12-06",
+                "ef": "EF2",
+                "len_mi": null,
+                "wid_yd": null,
+                "is_2026_prelim": true
+              }
+            ]
+          },
+          "weak_efu_ef0_ef1": {
+            "total": 87,
+            "hits": 45,
+            "misses": 42,
+            "share_of_all_misses": 0.9767
+          },
+          "path_size_coverage": {
+            "hits_with_path_data": 0,
+            "hits_2026_no_path_data": 48,
+            "misses_with_path_data": 0,
+            "misses_2026_no_path_data": 43
+          },
+          "all_hits_len_mi": {
+            "n": 0,
+            "median": null,
+            "p25": null,
+            "p75": null,
+            "min": null,
+            "max": null
+          },
+          "all_misses_len_mi": {
+            "n": 0,
+            "median": null,
+            "p25": null,
+            "p75": null,
+            "min": null,
+            "max": null
+          },
+          "all_hits_wid_yd": {
+            "n": 0,
+            "median": null,
+            "p25": null,
+            "p75": null,
+            "min": null,
+            "max": null
+          },
+          "all_misses_wid_yd": {
+            "n": 0,
+            "median": null,
+            "p25": null,
+            "p75": null,
+            "min": null,
+            "max": null
+          },
+          "by_ef": {
+            "EFU": {
+              "total": 22,
+              "hits": 14,
+              "misses": 8,
+              "pod": 0.6364,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 8
+            },
+            "EF0": {
+              "total": 24,
+              "hits": 11,
+              "misses": 13,
+              "pod": 0.4583,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 13
+            },
+            "EF1": {
+              "total": 41,
+              "hits": 20,
+              "misses": 21,
+              "pod": 0.4878,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 21
+            },
+            "EF2": {
+              "total": 3,
+              "hits": 2,
+              "misses": 1,
+              "pod": 0.6667,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 1
+            },
+            "EF3": {
+              "total": 1,
+              "hits": 1,
+              "misses": 0,
+              "pod": 1.0,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            },
+            "EF4+": {
+              "total": 0,
+              "hits": 0,
+              "misses": 0,
+              "pod": null,
+              "hit_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_len_mi": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "hit_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_wid_yd": {
+                "n": 0,
+                "median": null,
+                "p25": null,
+                "p75": null,
+                "min": null,
+                "max": null
+              },
+              "miss_n_2026_no_path_data": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "runtime_s": 84.1
+}

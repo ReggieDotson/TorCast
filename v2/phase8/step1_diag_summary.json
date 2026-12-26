@@ -1,0 +1,10 @@
+{
+  "tier1_n": 559012,
+  "tier1_pos": 19925,
+  "tier1_base_rate": 0.03564,
+  "tier1_pred_fus_ewma": 0.03436,
+  "tier2_base_rate": 0.02934,
+  "tier2_pred_fus_ewma": 0.03508,
+  "tier3_diag_base_rate": 0.00538,
+  "tier3_diag_pred_fus_ewma": 0.01229
+}
