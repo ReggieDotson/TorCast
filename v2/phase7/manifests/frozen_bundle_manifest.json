@@ -1,0 +1,218 @@
+{
+  "protocol": "TorCast v2 Phase 7E — Preregistered Out-of-Sample Confirmatory Benchmark",
+  "frozen_at_utc": "2026-12-26T06:43:26.938Z",
+  "zero_retraining": true,
+  "zero_threshold_tuning": true,
+  "tier3_unlock_timestamp_utc": "2026-12-26T06:43:26.938Z",
+  "tier3_locked_manifest_sha256": "a2341d469b6c9a52e69b4fe7ff70e8ab881a3d4924d2a7d154c7fc309c8a112c",
+  "tier3_expected_prefix_suffix_verified": true,
+  "model_sha256": {
+    "/workspace/tornado-research/torcast_v2_phase7d/frozen_model/spatial_cnn_seed42.pt": "565c932e24dd7e413bd434dd286bc428bb3427e2194df757e39e5ed97e165168",
+    "/workspace/tornado-research/torcast_v2_phase7d/frozen_model/spatial_cnn_seed137.pt": "efc65b57cd197146efcb3b80a88136283ddc65400945f30bb09c044214e2ec44",
+    "/workspace/tornado-research/torcast_v2_phase7d/frozen_model/spatial_cnn_meta.json": "8c1bf6b98d82acef693fd7a56fb1bac354643e868f578fbc6c8b8a38daef5f17",
+    "/workspace/tornado-research/torcast_v2_phase7d/frozen_model/tabular_lgb_tier1_v7d.txt": "cd2da8c1308457c2f60f53cec371987dc0d53c884ad92a3f50b8153ce57f23ef",
+    "/workspace/tornado-research/torcast_v2_phase7d/frozen_model/tabular_xgb_tier1_v7d.json": "d46063e77545102f3cd9c9edf00b1c5a1c2641f3a07d5abd4abbb24c25c0684c",
+    "/workspace/tornado-research/torcast_v2_phase7d/frozen_model/tabular_features_v7d.json": "4873161fbcb002703af50d7d7c4585a730e95efb4e9851cd79938f39146b9fd2",
+    "/workspace/tornado-research/torcast_v2_phase7d/phase7d_results.json": "4e1af873f0fab9c8563586b13c16b13ead4b1f23b9e7025faf2f64900eceeb66",
+    "/workspace/tornado-research/torcast_v2_phase7b/tier3_locked_manifest.json": "a2341d469b6c9a52e69b4fe7ff70e8ab881a3d4924d2a7d154c7fc309c8a112c",
+    "/workspace/tornado-research/torcast_v2_phase7b/archive_manifest_v7b.json": "9df05b165efbe8bdf97cb91b8a21a433368018f040223ca2633cdc55cb79bdeb"
+  },
+  "fusion_coefficients_frozen": {
+    "input": "logit(p_tab_p6), logit_sp_cnn -> logistic -> causal_ewma(halflife_s=270)",
+    "w_tab": 0.676784,
+    "w_sp": 0.317592,
+    "intercept": 0.284443,
+    "C": 1
+  },
+  "temporal_smoother": {
+    "type": "causal_ewma",
+    "halflife_s": 270,
+    "note": "strictly backward-looking per fused_track_id, applied to fused probability before antiblip hysteresis"
+  },
+  "frozen_thresholds": {
+    "7D_Fus_EWMA_Uncon": {
+      "role": "PRIMARY",
+      "tuple_format": "[t_enter, t_cont, t_init, k_quorum]",
+      "tier1_chosen_by_yr": {
+        "2017": [
+          0.14,
+          0.11,
+          0.36,
+          2
+        ],
+        "2018": [
+          0.15,
+          0.12,
+          0.38,
+          2
+        ],
+        "2019": [
+          0.14,
+          0.11,
+          0.36,
+          2
+        ],
+        "2020": [
+          0.14,
+          0.11,
+          0.36,
+          2
+        ],
+        "2021": [
+          0.14,
+          0.11,
+          0.36,
+          2
+        ],
+        "2022": [
+          0.14,
+          0.11,
+          0.36,
+          2
+        ],
+        "2023": [
+          0.12,
+          0.1,
+          0.32,
+          2
+        ]
+      },
+      "frozen_median": [
+        0.14,
+        0.11,
+        0.36,
+        2
+      ],
+      "selection_rule": "exact median across 7 Tier-1 nested-LOYO folds (also 5/7 modal consensus)"
+    },
+    "7D_Fus_EWMA_MatchB": {
+      "role": "SECONDARY_BURDEN_MATCHED",
+      "tuple_format": "[t_enter, t_cont, t_init, k_quorum]",
+      "tier1_chosen_by_yr": {
+        "2017": [
+          0.3,
+          0.24,
+          0.58,
+          2
+        ],
+        "2018": [
+          0.3,
+          0.24,
+          0.58,
+          2
+        ],
+        "2019": [
+          0.3,
+          0.24,
+          0.58,
+          2
+        ],
+        "2020": [
+          0.27,
+          0.21,
+          0.54,
+          2
+        ],
+        "2021": [
+          0.3,
+          0.24,
+          0.58,
+          2
+        ],
+        "2022": [
+          0.27,
+          0.21,
+          0.54,
+          2
+        ],
+        "2023": [
+          0.27,
+          0.21,
+          0.54,
+          2
+        ]
+      },
+      "frozen_median": [
+        0.3,
+        0.24,
+        0.58,
+        2
+      ],
+      "selection_rule": "exact median across 7 Tier-1 nested-LOYO folds (also 4/7 modal consensus)"
+    },
+    "7B_Tab_C0_Uncon": {
+      "role": "ABLATION_REFERENCE",
+      "tuple_format": "[t_enter, t_cont, t_init, k_quorum]",
+      "tier1_chosen_by_yr": {
+        "2017": [
+          0.11,
+          0.09,
+          0.3,
+          2
+        ],
+        "2018": [
+          0.13,
+          0.1,
+          0.34,
+          2
+        ],
+        "2019": [
+          0.11,
+          0.09,
+          0.3,
+          2
+        ],
+        "2020": [
+          0.13,
+          0.1,
+          0.34,
+          2
+        ],
+        "2021": [
+          0.13,
+          0.1,
+          0.34,
+          2
+        ],
+        "2022": [
+          0.13,
+          0.1,
+          0.34,
+          2
+        ],
+        "2023": [
+          0.13,
+          0.1,
+          0.34,
+          2
+        ]
+      },
+      "frozen_median": [
+        0.13,
+        0.1,
+        0.34,
+        2
+      ],
+      "selection_rule": "exact median across 7 Tier-1 nested-LOYO folds (also 5/7 modal consensus)"
+    }
+  },
+  "tabular_ensemble": {
+    "lgb_weight": 0.5,
+    "xgb_weight": 0.5,
+    "n_features": 162,
+    "raw_logit_transform": "logit(clip(p_tab, 1e-6, 1-1e-6))"
+  },
+  "spatial_cnn": {
+    "seeds": [
+      42,
+      137
+    ],
+    "architecture": "TorCastSpatialCNN(in_ch=18, c1=24, c2=36, c3=48, drop_mlp=0.35), 51697 params",
+    "tta_rot4": true,
+    "combination": "equal average of calibrated logits from seed42 and seed137"
+  },
+  "cone_policy": {
+    "cone_mode": "fixed",
+    "note": "exact same evaluate_causal_p7 cone geometry used in Phase 7D"
+  }
+}

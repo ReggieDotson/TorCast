@@ -1,0 +1,36 @@
+{
+  "years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "n_rows": 559012,
+  "n_pos": 19925,
+  "epochs": 10,
+  "neg_mult": 3,
+  "seeds": [
+    42,
+    137
+  ],
+  "channels": [
+    "REF_low",
+    "VEL_low",
+    "AZSHR_low",
+    "CC_low",
+    "ZDR_low",
+    "KDP_low",
+    "REF_mid",
+    "VEL_mid",
+    "AZSHR_mid"
+  ],
+  "rot_aug": true,
+  "tta_rot4": true,
+  "models": [
+    "spatial_cnn_seed42.pt",
+    "spatial_cnn_seed137.pt"
+  ]
+}

@@ -6,7 +6,7 @@ The trained model weights (`models/*.joblib`), static geographic/climatology
 lookup tables (`data/static/*`), sample fixtures (`examples/*`), metrics
 (`metrics/*`), plots (`plots/*`), TorCast v2 research results and figures
 (`v2/**/results.json`, `v2/**/summary.md`, `v2/**/cache/*.json`, `v2/**/plots/*`),
-and documentation (`docs/*`, `MODEL_CARD.md`, `README.md`, `v2/README.md`) in
+Phase 7 frozen weights, manifests, and reports (`v2/phase7/frozen_model/*`, `v2/phase7/manifests/*`, `v2/phase7/reports/*`), and documentation (`docs/*`, `MODEL_CARD.md`, `README.md`, `v2/README.md`, `v2/phase7/README.md`) in
 this repository are licensed under the **Creative Commons Attribution 4.0
 International License (CC-BY-4.0)**.
 
