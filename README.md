@@ -1,13 +1,33 @@
 # TorCast
 
-> **Live Interactive Heatmap & Demo:** [**vectorworx.io/torcast**](https://vectorworx.io/torcast) (MLOps overview & March 15, 2025 outbreak demo) · [**vectorworx.io/torcast/live**](https://vectorworx.io/torcast/live) (Live 30-minute MS/AL/TN nowcast)
+> **Live product:** [**vectorworx.io/torcast/live**](https://vectorworx.io/torcast/live) — live 5-minute NEXRAD TorCast v2 Dual-Model A/B radar · [**vectorworx.io/torcast**](https://vectorworx.io/torcast) — project overview, research results & public API reference
 
-**Open-source probabilistic tornado nowcasting trained entirely on public NOAA weather, radar, satellite, and terrain data.**
+**Open-source, storm-scale tornado nowcasting built entirely on public NOAA NEXRAD Level-II radar, HRRR atmospheric analyses, and terrain data (MS/AL/TN).**
 
-TorCast ships as two complementary research products:
+### What ships today
 
-- **TorCast v1 — Live 30-Minute Operational Grid Model.** A frozen 263-cell MS/AL/TN nowcaster that publishes 1–2 hr and 1–6 hr tornado probabilities every 30 minutes. This is the live site above.
-- **TorCast v2 — Storm-Scale NEXRAD Research (Phases 1–8).** A locked 2024–2025 blind-test archive that tracks individual rotating storms and draws warning-scale cones. Full methods, scripts, JSON, and figures are in [`v2/`](v2/README.md). v2 is **not** the live operational feed.
+1. **Live 5-minute NEXRAD TorCast v2 Dual-Model A/B pipeline.** [`.github/workflows/live-torcast-v2.yml`](.github/workflows/live-torcast-v2.yml) runs automatically on GitHub Actions every 5 minutes (`*/5 * * * *`, plus manual `workflow_dispatch`). It decodes the latest Level-II volume scans from all 8 MS/AL/TN WSR-88D radars, adds live HRRR environment fields, tracks individual storm cells with one shared frozen backbone (Phase 7D 18-channel Spatial CNN + 162-feature tabular ensemble), and scores two frozen heads side by side:
+   - **Model A — `7D_Fus_EWMA_Uncon` (High-Recall / life-safety mode)**
+   - **Model B — `P8A_WinFr14_Uncon` (Low-False-Alarm / marginal-day-calibrated mode)**
+
+   Official live **NWS Tornado Warnings** are overlaid for comparison. Each run publishes `latest_v2.json` plus persistent causal A/B state to the orphan [`live-data`](https://github.com/ReggieDotson/TorCast/tree/live-data) branch. The live map is at [vectorworx.io/torcast/live](https://vectorworx.io/torcast/live). Runner details: [`v2/live/`](v2/live/README.md).
+
+2. **Public, CORS-open Open-Science API.** Read-only (`GET`/`HEAD`/`OPTIONS`), no API key, usable from any web app, mobile app, GIS client, or script:
+   - [`GET https://vectorworx.io/api/torcast`](https://vectorworx.io/api/torcast) — full live Dual-Model A/B feed (radar freshness, tracked storm cells, Model A & B scores and polygons, live NWS warnings).
+   - [`GET https://vectorworx.io/api/torcast/polygons?model=all`](https://vectorworx.io/api/torcast/polygons?model=all) — GeoJSON `FeatureCollection` (`model=a|b|both|nws|all`).
+   - [`GET https://vectorworx.io/api/torcast/point?lat=35.090&lon=-86.472`](https://vectorworx.io/api/torcast/point?lat=35.090&lon=-86.472) — point check: whether Model A, Model B, or NWS has an active polygon over that coordinate, plus the nearest tracked storm cell.
+
+   ```bash
+   curl -s https://vectorworx.io/api/torcast | jq '.status, .generated_at_utc, .summary'
+   curl -s "https://vectorworx.io/api/torcast/polygons?model=all" | jq '.metadata'
+   curl -s "https://vectorworx.io/api/torcast/point?lat=35.090&lon=-86.472" | jq '.'
+   ```
+
+   API responses are experimental research output, **not** official NOAA/NWS/SPC warnings (see the disclaimer below).
+
+3. **Permanent PhD-caliber research monograph & defensive prior-art disclosure.** [`docs/TORCAST_DISSERTATION_AND_PRIOR_ART.md`](docs/TORCAST_DISSERTATION_AND_PRIOR_ART.md) documents Phases 1–8 in full. Code is released under **MIT**; the manuscript, trained weights, manifests, and figures under **CC-BY-4.0**. The locked Phase 1–8 research archive lives in [`v2/`](v2/README.md).
+
+4. **TorCast v1 is retired.** The former 30-minute regional 263-cell HRRR grid heatmap is kept only for historical reproducibility. Its 30-minute schedule was removed from [`.github/workflows/live-nowcast.yml`](.github/workflows/live-nowcast.yml) (manual `workflow_dispatch` only), and it has been replaced by the live NEXRAD v2 pipeline above.
 
 > **⚠️ Experimental Research Disclaimer — Not an Official Warning System**  
 > TorCast is an independent, open-source research project designed for scientific experimentation and situational awareness. It is **not** an official forecast product and must **never** be used as a substitute for official **NOAA/NWS/SPC** watches, warnings, or emergency management instructions. For life-safety decisions, always rely on [weather.gov](https://www.weather.gov/) and [spc.noaa.gov](https://www.spc.noaa.gov/).
@@ -45,7 +65,7 @@ Plain-English result from the locked 2024–2025 storm-scale blind test (15 days
 
 ![TorCast v2 Phase 6 outbreak maps](v2/phase6_loyo_ensemble/plots/v2_phase6_outbreak_maps.png)
 
-The live operational product remains **TorCast v1** at [vectorworx.io/torcast/live](https://vectorworx.io/torcast/live).
+The live product is now the **5-minute NEXRAD TorCast v2 Dual-Model A/B** pipeline at [vectorworx.io/torcast/live](https://vectorworx.io/torcast/live); TorCast v1 is retired.
 
 ---
 
@@ -154,15 +174,18 @@ To pull live public ASOS observations, NWS warning metadata, and AWS S3 object m
 python scripts/live_nowcast.py --time 2025-03-15T21:00Z --output-dir outputs/live_sample --dry-run
 ```
 
-### 3b. Run the 30-minute live nowcast
-Install the live extras, then score the latest available UTC hour from public NOAA/IEM/AWS feeds:
+### 3b. Run the live 5-minute NEXRAD TorCast v2 Dual-Model A/B runner
+Install the live v2 dependencies (CPU PyTorch, LightGBM, XGBoost, eccodes), then run one live cycle:
 
 ```bash
-pip install -r requirements-live.txt
-python scripts/run_live_inference.py --output-dir /tmp/torcast-live
+sudo apt-get install -y libeccodes-dev   # system GRIB decoder used by the HRRR reader
+pip install -r requirements-live-v2.txt
+python v2/live/run_live_v2.py --output-dir /tmp/torcast-v2-out --state-dir /tmp/torcast-v2-state
 ```
 
-This writes `latest.json` (263 MS/AL/TN cells) and `latest-heatmap.png`. The GitHub Actions workflow `.github/workflows/live-nowcast.yml` repeats that job every 30 minutes and publishes both files to the orphan `live-data` branch.
+This writes `latest_v2.json` (8-radar status, tracked storm cells, Model A / Model B scores and polygons, live NWS Tornado Warnings) and updates the causal state files in the state directory. The GitHub Actions workflow [`.github/workflows/live-torcast-v2.yml`](.github/workflows/live-torcast-v2.yml) repeats this every 5 minutes and publishes the results to the orphan `live-data` branch. See [`v2/live/README.md`](v2/live/README.md).
+
+*TorCast v1 (retired):* `scripts/run_live_inference.py` and `requirements-live.txt` remain in the repository only so the archived 30-minute 263-cell grid nowcast can be reproduced by hand.
 
 ### 4. Use TorCast in Python
 ```python
@@ -208,7 +231,8 @@ TorCast/
 ├── LICENSE-WEIGHTS.md                 # CC-BY-4.0 (trained weights, static tables, docs)
 ├── pyproject.toml                     # Installable Python package (torcast)
 ├── requirements.txt
-├── requirements-live.txt
+├── requirements-live.txt              # Retired v1 live dependencies (archival reproduction)
+├── requirements-live-v2.txt           # Live v2 Dual-Model A/B dependencies
 ├── models/
 │   ├── torcast_1_6h_p4_4.joblib       # Frozen 1–6 hr champion (P4_4, 622 features, 7.2 MB)
 │   ├── torcast_1_2h_p4_0.joblib       # Frozen 1–2 hr champion (P4_0, 577 features, 10.6 MB)
@@ -217,16 +241,17 @@ TorCast/
 ├── scripts/
 │   ├── predict.py                     # Offline inference & parity verification CLI
 │   ├── live_nowcast.py                # Live public NOAA feed check & manifest puller
-│   └── run_live_inference.py          # 30-minute live NOAA nowcast runner
+│   └── run_live_inference.py          # Retired v1 30-minute grid nowcast runner (archival)
 ├── data/static/                       # 263-cell grid, terrain, NLCD, station/HRRR lookups, ≤2021 priors
 ├── examples/                          # Real 2-hour sample fixture + reference predictions
 ├── docs/
 │   ├── REPORT.md                      # Full scientific evaluation report (2015–2025)
-│   └── DATA_PROVENANCE.md             # Complete public endpoint, coverage, and gap audit
+│   ├── DATA_PROVENANCE.md             # Complete public endpoint, coverage, and gap audit
+│   └── TORCAST_DISSERTATION_AND_PRIOR_ART.md  # PhD-caliber monograph & defensive prior-art disclosure
 ├── metrics/                           # Machine-readable test, validation, inventory & bias JSONs
 ├── plots/                             # Blind test, Phase 4, and Phase 3 evaluation charts
 ├── research/                          # Sanitized reproducible Phase 1a–4 & blind-test scripts
-└── v2/                                # TorCast v2 Phases 1–7 storm-scale NEXRAD research (Phase 7 checkpoint in v2/phase7/)
+└── v2/                                # TorCast v2 Phases 1–8 storm-scale NEXRAD research + v2/live/ 5-minute Dual-Model A/B runner
 ```
 
 ---
@@ -236,7 +261,9 @@ TorCast/
 - **[Full Scientific Report (`docs/REPORT.md`)](docs/REPORT.md):** Complete methodology, anti-leakage protocol, 5-day block bootstrap tests, outbreak case studies, full feature inventory, and spotter-bias audit.
 - **[Model Card (`MODEL_CARD.md`)](MODEL_CARD.md):** Intended/out-of-scope uses, fairness/reporting bias notes, calibration details, and versioned model specs.
 - **[Data Provenance (`docs/DATA_PROVENANCE.md`)](docs/DATA_PROVENANCE.md):** Every verified NOAA/IEM/AWS/USGS/Copernicus endpoint, temporal coverage, and archive gap.
-- **[TorCast v2 Research Archive (`v2/README.md`)](v2/README.md):** Storm-scale Phases 1–6 methods, locked 2024–2025 NWS benchmark, plots, and per-phase scripts/results.
+- **[PhD-Caliber Monograph & Defensive Prior Art (`docs/TORCAST_DISSERTATION_AND_PRIOR_ART.md`)](docs/TORCAST_DISSERTATION_AND_PRIOR_ART.md):** Full Phases 1–8 disclosure, equations, SHA-256 manifests, paired statistical tests, and threats to validity.
+- **[Live v2 Dual-Model A/B Runner (`v2/live/README.md`)](v2/live/README.md):** 5-minute NEXRAD Level-II pipeline, frozen Model A / Model B heads, and public data feeds.
+- **[TorCast v2 Research Archive (`v2/README.md`)](v2/README.md):** Storm-scale Phases 1–8 methods, locked 2024–2025 NWS benchmark, plots, and per-phase scripts/results.
 - **[TorCast v2 Phase 7A–7E Checkpoint (`v2/phase7/README.md`)](v2/phase7/README.md):** Spatial radar CNN fusion, audited causal evaluation, and the preregistered sealed Tier 3 confirmatory test.
 
 ## Licensing

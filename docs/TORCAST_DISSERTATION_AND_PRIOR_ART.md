@@ -9,6 +9,7 @@
 **Author:** Reggie Dotson — TorCast Open-Science Project  
 **Repository:** [https://github.com/ReggieDotson/TorCast](https://github.com/ReggieDotson/TorCast)  
 **Live Operational Research Feed (v1):** [https://vectorworx.io/torcast](https://vectorworx.io/torcast) · [https://vectorworx.io/torcast/live](https://vectorworx.io/torcast/live)  
+**Status update (December 26, 2026):** TorCast v1 (the 30-minute regional grid feed) is **retired**. The live product is now the **5-minute NEXRAD TorCast v2 Dual-Model A/B pipeline** at [https://vectorworx.io/torcast/live](https://vectorworx.io/torcast/live), published every 5 minutes by `.github/workflows/live-torcast-v2.yml` and served through the public API at [https://vectorworx.io/api/torcast](https://vectorworx.io/api/torcast). References below to v1 running live (§3.6, §7.1) describe the deployment state at the time of writing and are retained for the historical record.  
 **Licensing:** **MIT License** (all source code) · **CC-BY-4.0** (this manuscript, trained model weights, manifests, results, and figures)  
 **Geographic Study Domain:** Mississippi, Alabama, and Tennessee (EPSG:5070 Albers Equal Area)  
 **Temporal Archive:** 2015–2023 development / training · 2024–2025 out-of-sample outbreaks · 2025–2026 marginal/mixed cohort
