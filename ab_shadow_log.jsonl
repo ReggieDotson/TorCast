@@ -413,3 +413,4 @@
 {"ts_utc":"2026-12-28T20:45:09Z","valid_utc":"2026-12-28T20:42:38Z","status":"MONITORING","radars_online":8,"n_obj":0,"n_a":0,"n_b":0,"n_nws":0,"w_fr14_1h":0.0,"max_p_a":0.0,"max_p_b":0.0,"runtime_s":4.9}
 {"ts_utc":"2026-12-28T20:51:46Z","valid_utc":"2026-12-28T20:48:11Z","status":"MONITORING","radars_online":8,"n_obj":0,"n_a":0,"n_b":0,"n_nws":0,"w_fr14_1h":0.0,"max_p_a":0.0,"max_p_b":0.0,"runtime_s":3.08}
 {"ts_utc":"2026-12-28T20:58:05Z","valid_utc":"2026-12-28T20:54:56Z","status":"MONITORING","radars_online":8,"n_obj":0,"n_a":0,"n_b":0,"n_nws":0,"w_fr14_1h":0.0,"max_p_a":0.0,"max_p_b":0.0,"runtime_s":9.53}
+{"ts_utc":"2026-12-28T21:08:24Z","valid_utc":"2026-12-28T21:04:20Z","status":"MONITORING","radars_online":8,"n_obj":0,"n_a":0,"n_b":0,"n_nws":0,"w_fr14_1h":0.0,"max_p_a":0.0,"max_p_b":0.0,"runtime_s":3.18}
