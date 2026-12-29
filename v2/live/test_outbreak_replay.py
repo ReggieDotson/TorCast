@@ -22,10 +22,12 @@ if str(THIS_DIR) not in sys.path:
     sys.path.insert(0, str(THIS_DIR))
 
 from radar_core import NS, S3_BASE, USER_AGENT  # noqa: E402
+from test_dual_pol import main as test_dual_pol  # noqa: E402
 from run_live_v2 import run_pipeline  # noqa: E402
 
 
 def main():
+    test_dual_pol()
     prefix = "2025/04/03/KNQA/"
     url = f"{S3_BASE}/?list-type=2&prefix={prefix}"
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})

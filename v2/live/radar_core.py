@@ -849,8 +849,8 @@ def extract_live_volume(radar: str, rlat: float, rlon: float, raw_bytes: bytes, 
     low_vel = [s for s in sweeps if b"VEL" in s["moments"] and s["el_mean"] <= 2.2]
     dp_buf = [
         s for s in sweeps
-        if (b"ZDR" in s["moments"] or b"RHO" in s["moments"] or b"REF" in s["moments"])
-        and s["el_mean"] <= 2.2
+        if (b"ZDR" in s["moments"] or b"RHO" in s["moments"])
+        and s["el_mean"] <= 0.85
     ]
     mid_buf = {}
     for s in sweeps:
@@ -862,7 +862,7 @@ def extract_live_volume(radar: str, rlat: float, rlon: float, raw_bytes: bytes, 
         return [], [], max_dbz, float(sweeps[-1]["ts_mid"])
     vsw = max(low_vel, key=lambda s: s["ts_mid"])
     cut_ts = float(vsw["ts_mid"])
-    dp_cands = [s for s in dp_buf if s["ts_mid"] <= cut_ts]
+    dp_cands = [s for s in dp_buf if 0.0 <= (cut_ts - s["ts_mid"]) <= 360.0]
     dp_sw = max(dp_cands, key=lambda s: s["ts_mid"]) if dp_cands else None
     mid_causal = {k: v for k, v in mid_buf.items() if float(v["ts_mid"]) <= cut_ts}
     rows, patches = process_single_cut_v7b(
